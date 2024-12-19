@@ -1,14 +1,5 @@
 <%@ include file="/init.jsp" %>
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Header and Tabs</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
     <style>
         body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -393,9 +384,6 @@
             }
         }
     </style>
-</head>
-
-<body>
     <div class="outer-main">
         <div class="gaur-dashboard-header">
             <div class="inside-head">
@@ -698,6 +686,3 @@
         });
     });
     </script>
-</body>
-
-</html>
