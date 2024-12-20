@@ -1,0 +1,4 @@
+Bundle-Name: com.gaurs.dashboard.web
+Bundle-SymbolicName: com.gaurs.dashboard.web
+Bundle-Version: 1.0.0
+Export-Package: com.gaurs.dashboard.web.constants
