@@ -1,5 +1,6 @@
-<%@ include file="/init.jsp" %>
 
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css">
     <style>
         body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -7,11 +8,86 @@
             margin: 0;
             padding: 0;
         }
+        .dash-outer-space{
+            display: flex;
 
-        .outer-main {
-            max-width: 1366px;
-            margin: auto;
+        }
+
+        .app-container .left-side-bar {
+            width: 250px;
+            padding: 20px;
+            border-right: 1px solid #ccc;
+            background-color: #fff;
+            height: 100%;
+        }
+
+        .app-container .left-side-bar .sidebar-section {
+            margin-bottom: 20px;
+        }
+
+        .app-container .left-side-bar .sidebar-section h2 {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+            margin-bottom: 10px;
+            border-left: 2px solid #000000;
             padding: 10px;
+        }
+
+        .app-container .left-side-bar .sidebar-section h2 img {
+            width: 25px;
+            height: 25px;
+            margin-right: 8px;
+        }
+
+        .app-container .left-side-bar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            position: relative;
+        }
+
+        .app-container .left-side-bar ul::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: #ccc;
+        }
+
+        .app-container .left-side-bar ul li {
+            font-size: 16px;
+            color: #333;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .app-container .left-side-bar ul li::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            width: 15px;
+            height: 1px;
+            background-color: #ccc;
+            transform: translateY(-50%);
+        }
+
+        .app-container .left-side-bar ul li:last-child {
+            margin-bottom: 0;
+        }
+
+        .app-container .left-side-bar ul li:hover {
+            color: #000;
+        }
+        .outer-main{
+            width: 100%;
+            background: #f9f9f9;
         }
 
         .gaur-dashboard-header {
@@ -85,6 +161,7 @@
             font-size: 14px;
             font-weight: 500;
             border: none;
+            background:none;
         }
 
         .gaur-dashboard-tabs .nav-link.active {
@@ -102,9 +179,9 @@
 
         .dashboard-box {
             position: relative;
-            padding: 15px;
+            padding: 25px;
             background-color: #fff;
-            max-width: 310px;
+            max-width: 389px;
             width: 100%;
         }
 
@@ -116,17 +193,17 @@
         }
 
         .dashboard-total-projects {
-            background-image: url(./images/bgggg.png);
+            background-image: url(/documents/d/guest/bgggg);
             background-position: bottom right;
             background-repeat: no-repeat;
         }
 
-        .icon-image {
+        .dashboard-boxes .icon-image {
             width: 32px;
             height: 32px;
         }
 
-        .box-head {
+        .dashboard-boxes .box-head {
             display: flex;
             justify-content: space-between;
         }
@@ -154,13 +231,12 @@
             max-width: 115px;
         }
 
-        .chart-calendar-wrapper {
+        .chart-calendar-space {
             display: flex;
             justify-content: space-between;
             gap: 20px;
             border-radius: 8px;
             margin-top: 20px;
-            max-height: 400px;
         }
 
         .chart-section {
@@ -187,6 +263,7 @@
             align-items: center;
             width: 100%;
             margin-bottom: 10px;
+            padding:20px;
         }
 
         .calendar-header h2 {
@@ -206,8 +283,7 @@
         }
 
         #calendar {
-            width: 100%;
-            font-size: 12px;
+            font-size: 14px;
             color: #444;
         }
 
@@ -236,7 +312,8 @@
             font-size: 11px;
             color: #666;
         }
-        .fc .fc-daygrid-day-top{
+
+        .fc .fc-daygrid-day-top {
             display: flex;
             justify-content: center;
         }
@@ -257,7 +334,8 @@
             padding: 2px 4px;
             font-size: 10px;
         }
-        .fc .fc-daygrid-day-number{
+
+        .fc .fc-daygrid-day-number {
             color: #000000;
             font-size: 14px;
             font-weight: 500;
@@ -266,10 +344,12 @@
 
 
         }
-        .fc .fc-scroller-liquid-absolute{
+
+        .fc .fc-scroller-liquid-absolute {
             position: inherit;
         }
-        .fc .fc-col-header-cell-cushion{
+
+        .fc .fc-col-header-cell-cushion {
             color: #000000;
             font-size: 14px;
             font-weight: 700;
@@ -277,6 +357,7 @@
             text-decoration: none;
 
         }
+
         /* Modal Scoped Styling */
         .project-request-modal .modal-content {
             border-radius: 8px;
@@ -295,7 +376,8 @@
             font-weight: bold;
             font-size: 1.5rem;
         }
-        .project-request-modal .modal-title img{
+
+        .project-request-modal .modal-title img {
             height: 65px;
         }
 
@@ -309,8 +391,8 @@
             display: block;
         }
 
-        .project-request-modal input, 
-        .project-request-modal textarea, 
+        .project-request-modal input,
+        .project-request-modal textarea,
         .project-request-modal select {
             border-radius: 6px;
             border: 1px solid #ccc;
@@ -365,7 +447,12 @@
         .project-request-modal .btn.disabled {
             opacity: 0.6;
         }
-
+		
+		canvas {
+		    width: 100% !important;
+		    height: 100% !important;
+		}
+				
 
         @media (max-width: 768px) {
             .gaur-dashboard-header {
@@ -384,138 +471,188 @@
             }
         }
     </style>
-    <div class="outer-main">
-        <div class="gaur-dashboard-header">
-            <div class="inside-head">
-                <h4>Hello Brooklyn Simmons</h4>
-                <p>Good Morning</p>
+    <div class="dash-outer-space">
+        <div class="app-container">
+            <div class="left-side-bar">
+                <div class="sidebar-section">
+                    <h2>
+                        <img src="/documents/d/guest/tick-2_svgrepo-com" alt="Active Projects Icon">
+                        Active Projects
+                    </h2>
+                    <ul>
+                        <li>1 Project</li>
+                        <li>2 Project</li>
+                        <li>3 Project</li>
+                        <li>4 Project</li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h2>
+                        <img src="/documents/d/guest/archive_svgrepo-com" alt="Archived Projects Icon">
+                        Archived Projects
+                    </h2>
+                    <ul>
+                        <li>1 Project</li>
+                        <li>2 Project</li>
+                        <li>3 Project</li>
+                        <li>4 Project</li>
+                    </ul>
+                </div>
             </div>
-            <div class="head-btn-here">
-                <button class="create-btn" id="openModalBtn">
+        </div>
+        <div class="outer-main">
+            <div class="gaur-dashboard-header">
+                <div class="inside-head">
+                    <h4>Hello Brooklyn Simmons</h4>
+                    <p>Good Morning</p>
+                </div>
+                <div class="head-btn-here">
+                    <button class="create-btn" id="openModalBtn">
                     Create <span><img src="/documents/d/guest/plus-circle" alt="plus-circle"></span>
                 </button>
                 <button class="month-btn">
                     <span><img src="/documents/d/guest/calendar-days_svgrepo-com" alt="calendar-days"></span>
                     This Month <span><img src="/documents/d/guest/arrow-1" alt="arrow"></span>
                 </button>
+                </div>
             </div>
-        </div>
 
-        <div class="gaur-dashboard-tabs">
-            <ul class="nav nav-tabs" id="dashboardTabs" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="design-tab" data-bs-toggle="tab" data-bs-target="#design"
-                        type="button" role="tab">Design</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="planning-tab" data-bs-toggle="tab" data-bs-target="#planning"
-                        type="button" role="tab">Planning</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="architecture-tab" data-bs-toggle="tab" data-bs-target="#architecture"
-                        type="button" role="tab">Architecture</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="procurement-tab" data-bs-toggle="tab" data-bs-target="#procurement"
-                        type="button" role="tab">Procurement</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="execution-tab" data-bs-toggle="tab" data-bs-target="#execution"
-                        type="button" role="tab">Execution</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="delivery-tab" data-bs-toggle="tab" data-bs-target="#delivery"
-                        type="button" role="tab">Delivery</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="maintenance-tab" data-bs-toggle="tab" data-bs-target="#maintenance"
-                        type="button" role="tab">Maintenance</button>
-                </li>
-            </ul>
-        </div>
+            <div class="gaur-dashboard-tabs">
+                <ul class="nav nav-tabs" id="dashboardTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="design-tab" data-bs-toggle="tab" data-bs-target="#design"
+                            type="button" role="tab">Design</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="planning-tab" data-bs-toggle="tab" data-bs-target="#planning"
+                            type="button" role="tab">Planning</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="architecture-tab" data-bs-toggle="tab"
+                            data-bs-target="#architecture" type="button" role="tab">Architecture</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="procurement-tab" data-bs-toggle="tab" data-bs-target="#procurement"
+                            type="button" role="tab">Procurement</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="execution-tab" data-bs-toggle="tab" data-bs-target="#execution"
+                            type="button" role="tab">Execution</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="delivery-tab" data-bs-toggle="tab" data-bs-target="#delivery"
+                            type="button" role="tab">Delivery</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="maintenance-tab" data-bs-toggle="tab" data-bs-target="#maintenance"
+                            type="button" role="tab">Maintenance</button>
+                    </li>
+                </ul>
+            </div>
 
-        <div class="tab-content">
-            <div class="tab-pane fade show active" id="design" role="tabpanel">
-                <div class="dashboard-boxes">
-                    <div class="dashboard-box dashboard-total-projects">
-                        <div class="box-head">
-                            <p>Total Projects</p>
-                             <div class="icon-image"><img src="/documents/d/guest/sett" alt="project-icon"></div>
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="design" role="tabpanel">
+                    <div class="dashboard-boxes">
+                        <div class="dashboard-box dashboard-total-projects">
+                            <div class="box-head">
+                                <p>Total Projects</p>
+                                <div class="icon-image"><img src="/documents/d/guest/sett" alt="project-icon"></div>
+                            </div>
+                            <div class="box-content">
+                                <h2>120+</h2>
+                                <p>5 more to break last month record</p>
+                            </div>
                         </div>
-                        <div class="box-content">
-                            <h2>120+</h2>
-                            <p>5 more to break last month record</p>
+                        <div class="dashboard-box dashboard-deadline">
+                            <div class="box-head">
+                                <p>Projects Near Deadline</p>
+                                <div class="icon-image"><img src="/documents/d/guest/project-20px-fill-arrow_svgrepo-com" alt="project-icon"></div>
+                            </div>
+                            <div class="box-content">
+                                <h2>5 Projects</h2>
+                                <p>Due This Week</p>
+                            </div>
+                        </div>
+                        <div class="dashboard-box dashboard-distribution">
+                            <div class="box-head">
+                                <p>Stage-wise Project Distribution</p>
+                                <div class="icon-image"><img src="/documents/d/guest/sett" alt="project-icon"></div>
+                            </div>
+                            <div class="box-content">
+                                <p><strong>Design:</strong> 3</p>
+                                <p><strong>Execution:</strong> 8</p>
+                                <p><strong>Delivery:</strong> 2</p>
+                            </div>
+                        </div>
+                        <div class="dashboard-box dashboard-tasks">
+                            <div class="box-head">
+                                <p>Pending Tasks</p>
+                                <div class="icon-image"><img src="/documents/d/guest/project-20px-fill-arrow_svgrepo-com" alt="project-icon"></div>
+                            </div>
+                            <div class="box-content">
+                                <h2>23</h2>
+                                <p>Pending Tasks</p>
+                            </div>
                         </div>
                     </div>
-                    <div class="dashboard-box dashboard-deadline">
-                        <div class="box-head">
-                            <p>Projects Near Deadline</p>
-                            <div class="icon-image"><img src="/documents/d/guest/project-20px-fill-arrow_svgrepo-com" alt="project-icon"></div>
+                    <div class="chart-calendar-space">
+                        <!-- Chart -->
+                        <div class="chart-section">
+                            <canvas id="chart"></canvas>
                         </div>
-                        <div class="box-content">
-                            <h2>5 Projects</h2>
-                            <p>Due This Week</p>
-                        </div>
-                    </div>
-                    <div class="dashboard-box dashboard-distribution">
-                        <div class="box-head">
-                            <p>Stage-wise Project Distribution</p>
-                            <div class="icon-image"><img src="/documents/d/guest/sett" alt="project-icon"></div>
-                        </div>
-                        <div class="box-content">
-                            <p><strong>Design:</strong> 3</p>
-                            <p><strong>Execution:</strong> 8</p>
-                            <p><strong>Delivery:</strong> 2</p>
-                        </div>
-                    </div>
-                    <div class="dashboard-box dashboard-tasks">
-                        <div class="box-head">
-                            <p>Pending Tasks</p>
-                            <div class="icon-image"><img src="/documents/d/guest/project-20px-fill-arrow_svgrepo-com" alt="project-icon"></div>
-                        </div>
-                        <div class="box-content">
-                            <h2>23</h2>
-                            <p>Pending Tasks</p>
+
+                        <!-- Calendar -->
+                        <div class="calendar-section">
+                            <div class="calendar-header">
+                                <h2>Calendar</h2>
+                                <a href="#">View More</a>
+                            </div>
+                            <div id="calendar"></div>
                         </div>
                     </div>
                 </div>
-                <div class="chart-calendar-wrapper">
-                    <!-- Chart -->
-                    <div class="chart-section">
-                        <canvas id="chart"></canvas>
-                    </div>
-
-                    <!-- Calendar -->
-                    <div class="calendar-section">
-                        <div class="calendar-header">
-                            <h2>Calendar</h2>
-                            <a href="#">View More</a>
-                        </div>
-                        <div id="calendar"></div>
-                    </div>
+                <div class="tab-pane fade" id="planning" role="tabpanel">
+                    <p>Dummy content for Planning tab.</p>
+                </div>
+                <div class="tab-pane fade" id="architecture" role="tabpanel">
+                    <p>Dummy content for Architecture tab.</p>
+                </div>
+                <div class="tab-pane fade" id="procurement" role="tabpanel">
+                    <p>Dummy content for Procurement tab.</p>
+                </div>
+                <div class="tab-pane fade" id="execution" role="tabpanel">
+                    <p>Dummy content for Execution tab.</p>
+                </div>
+                <div class="tab-pane fade" id="delivery" role="tabpanel">
+                    <p>Dummy content for Delivery tab.</p>
+                </div>
+                <div class="tab-pane fade" id="maintenance" role="tabpanel">
+                    <p>Dummy content for Maintenance tab.</p>
                 </div>
             </div>
-            <div class="tab-pane fade" id="planning" role="tabpanel">
-                <p>Dummy content for Planning tab.</p>
-            </div>
-            <div class="tab-pane fade" id="architecture" role="tabpanel">
-                <p>Dummy content for Architecture tab.</p>
-            </div>
-            <div class="tab-pane fade" id="procurement" role="tabpanel">
-                <p>Dummy content for Procurement tab.</p>
-            </div>
-            <div class="tab-pane fade" id="execution" role="tabpanel">
-                <p>Dummy content for Execution tab.</p>
-            </div>
-            <div class="tab-pane fade" id="delivery" role="tabpanel">
-                <p>Dummy content for Delivery tab.</p>
-            </div>
-            <div class="tab-pane fade" id="maintenance" role="tabpanel">
-                <p>Dummy content for Maintenance tab.</p>
+                <div class="tab-pane fade" id="planning" role="tabpanel">
+                    <p>Dummy content for Planning tab.</p>
+                </div>
+                <div class="tab-pane fade" id="architecture" role="tabpanel">
+                    <p>Dummy content for Architecture tab.</p>
+                </div>
+                <div class="tab-pane fade" id="procurement" role="tabpanel">
+                    <p>Dummy content for Procurement tab.</p>
+                </div>
+                <div class="tab-pane fade" id="execution" role="tabpanel">
+                    <p>Dummy content for Execution tab.</p>
+                </div>
+                <div class="tab-pane fade" id="delivery" role="tabpanel">
+                    <p>Dummy content for Delivery tab.</p>
+                </div>
+                <div class="tab-pane fade" id="maintenance" role="tabpanel">
+                    <p>Dummy content for Maintenance tab.</p>
+                </div>
             </div>
         </div>
     </div>
-    <div class="modal fade project-request-modal" id="projectRequestModal" tabindex="-1" aria-labelledby="projectRequestLabel" aria-hidden="true">
+    <div class="modal fade project-request-modal" id="projectRequestModal" tabindex="-1"
+        aria-labelledby="projectRequestLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -597,8 +734,8 @@
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
@@ -625,7 +762,7 @@
                         backgroundColor: 'rgba(0, 255, 0, 0.1)',
                         fill: true,
                         tension: 0.4,
-                        pointRadius:4,
+                        pointRadius: 4,
                     },
                 ],
             },
@@ -681,8 +818,8 @@
             calendar.render();
         });
         $(document).ready(function () {
-        $('#openModalBtn').click(function () {
-            $('#projectRequestModal').modal('show');
+            $('#openModalBtn').click(function () {
+                $('#projectRequestModal').modal('show');
+            });
         });
-    });
     </script>
