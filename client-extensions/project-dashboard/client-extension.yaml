@@ -1,0 +1,14 @@
+assemble:
+  - from: build/static
+    into: static
+gaur-admin-dashboard:
+  friendlyURLMapping: gaur-admin-dashboard
+  htmlElementName: gaur-admin-dashboard
+  name: 'Gaur Infra Admin Dashboard'
+  instanceable: false
+  portletCategoryName: category.client-extensions
+  liferay.virtual.instance.id: 55876606151955
+  type: customElement
+  urls:
+    - js/main.*.js
+  useESM: true
