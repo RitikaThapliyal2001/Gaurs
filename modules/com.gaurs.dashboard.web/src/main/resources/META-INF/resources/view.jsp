@@ -480,10 +480,10 @@
                         Active Projects
                     </h2>
                     <ul>
-                        <li>1 Project</li>
-                        <li>2 Project</li>
-                        <li>3 Project</li>
-                        <li>4 Project</li>
+                        <li><a href="/project-dashboard">Project 1</a></li>
+                        <li><a href="/project-dashboard">Project 2</a></li>
+                        <li><a href="/project-dashboard">Project 3</a></li>
+                        <li><a href="/project-dashboard">Project 4</a></li>
                     </ul>
                 </div>
                 <div class="sidebar-section">
@@ -492,10 +492,10 @@
                         Archived Projects
                     </h2>
                     <ul>
-                        <li>1 Project</li>
-                        <li>2 Project</li>
-                        <li>3 Project</li>
-                        <li>4 Project</li>
+                        <li><a href="/project-dashboard">Project 1</a></li>
+                        <li><a href="/project-dashboard">Project 2</a></li>
+                        <li><a href="/project-dashboard">Project 3</a></li>
+                        <li><a href="/project-dashboard">Project 4</a></li>
                     </ul>
                 </div>
             </div>
