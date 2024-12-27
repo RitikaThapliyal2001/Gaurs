@@ -66,6 +66,12 @@
             position: relative;
             margin-bottom: 8px;
         }
+        .app-container .left-side-bar ul li a{
+          color: inherit;
+          text-decoration: none;
+
+         
+        }
 
         .app-container .left-side-bar ul li::before {
             content: '';
@@ -369,21 +375,29 @@
             border-bottom: none;
             text-align: center;
             display: block;
-            padding: 1.5rem;
+            position: relative;
+        }
+        .project-request-modal .modal-header .btn-close{
+         position: absolute;
+		    top: 20px;
+		    right: 20px;
         }
 
         .project-request-modal .modal-title {
-            font-weight: bold;
-            font-size: 1.5rem;
+            font-weight: 600;
+            font-size: 16px;
         }
 
         .project-request-modal .modal-title img {
-            height: 65px;
+            height: 42px;
         }
 
         .project-request-modal .modal-body {
             padding: 2rem;
+            border: none;
+            
         }
+        
 
         .project-request-modal form label {
             font-weight: 500;
@@ -657,7 +671,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title text-center" id="projectRequestLabel">
-                        <img src="./images/gaurs logo.png" alt="GAURS Logo" class="mb-2"><br>
+                        <img src="/documents/d/guest/gaurs-logo" alt="GAURS Logo"><br>
                         Project Request Form
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

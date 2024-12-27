@@ -1,0 +1,13 @@
+section.portlet {
+    margin-bottom: 0;
+    .portlet-content {
+        background-color: transparent;
+        border: 0;
+        .portlet-header {
+            margin: 0;
+            .portlet-title-text {
+                display: none;
+            }
+        }
+    }
+}

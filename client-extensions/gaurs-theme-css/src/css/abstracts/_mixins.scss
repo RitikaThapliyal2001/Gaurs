@@ -1,0 +1,232 @@
+@mixin createCSSVariables($variableMap, $const) {
+    @each $name, $value in $variableMap {
+        --#{$const}-#{$name}: #{$value};
+        @debug --#{$const}-#{$name};
+    }
+}
+
+@mixin controlPanelCSS {
+    body.has-control-menu {
+        @content;
+    }
+}
+
+@mixin editModeCss {
+    body.has-edit-mode-menu {
+        @content;
+    }
+}
+
+@mixin includeFont($fonts) {
+    @each $font in $fonts {
+        $name: map-get(
+            $map: $font,
+            $key: 'font-name',
+        );
+        $files: map-get(
+            $map: $font,
+            $key: 'files',
+        );
+        $weights: map-get(
+            $map: $font,
+            $key: 'weights',
+        );
+
+        @each $file in $files {
+            $weight: nth(
+                $list: $weights,
+                $n:
+                    index(
+                        $list: $files,
+                        $value: $file,
+                    ),
+            );
+
+            @font-face {
+                font-family: $name;
+                src: url('../fonts/' + $file + '.eot');
+                src: url('../fonts/' + $file + '?#iefix')
+                        format('embedded-opentype'),
+                    url('../fonts/' + $file + '.woff2') format('woff2'),
+                    url('../fonts/' + $file + '.woff') format('woff'),
+                    url('../fonts/' + $file + '.ttf') format('truetype'),
+                    url('../fonts/' + $file + '.svg#' + $file) format('svg');
+                font-weight: $weight;
+                font-style: normal;
+                font-display: swap;
+            }
+        }
+    }
+}
+
+@mixin customscrollbar($thumb-color, $track-color) {
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background-color: $track-color;
+        border-radius: 8px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: $thumb-color;
+        border-radius: 8px;
+    }
+}
+
+@mixin button(
+    $type: normal,
+    $bg-color,
+    $text-color,
+    $hover-bg-color,
+    $hover-text-color,
+    $clicked-bg-color,
+    $clicked-text-color,
+    $disabled-bg-color,
+    $disabled-text-color,
+    $border-radius,
+    $padding-x,
+    $padding-y,
+    $font-size,
+    $border-width: 1px,
+    $border-style: solid,
+    $border-color,
+    $border-hover-color,
+    $border-clicked-color,
+    $border-disabled-color
+){
+    display: inline-block;
+    padding: $padding-y $padding-x;
+    font-size: $font-size;
+    text-align: center;
+    border-radius: $border-radius;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    font-weight: 600;
+    line-height: 16.8px;
+    .currency-text{
+        font-size: var(--font-size-l1);
+        line-height: 14.4px;
+    }
+
+    @if $type == normal {
+        border: $border-width solid $border-color;
+        background-color: $bg-color;
+        color: $text-color;
+
+        &:hover {
+            background-color: $hover-bg-color;
+            color: $hover-text-color;
+            border-color: $border-hover-color;
+        }
+
+        &:active {
+            background-color: $clicked-bg-color;
+            color:$clicked-text-color;
+            border-color: $border-clicked-color;
+        }
+
+        &:disabled {
+            background-color: $disabled-bg-color;
+            color: $disabled-text-color;
+            cursor: not-allowed;
+            border-color: $border-disabled-color;
+        }
+    }
+
+    @else if $type == bordered {
+        border: $border-width solid $border-color;
+        background-color: $bg-color;
+        color: $text-color;
+        @if $border-style == bottom{
+            border:0;
+            border-bottom: $border-width solid $border-color;
+        }
+
+        &:hover {
+            background-color: $hover-bg-color;
+            color: $hover-text-color;
+            border-color: $border-hover-color;
+            @if $border-style == bottom{
+                border:0;
+                border-bottom: $border-width solid $border-hover-color;
+            }
+        }
+
+        &:active {
+            background-color: $clicked-bg-color;
+            color:$clicked-text-color;
+            border-color: $border-clicked-color;
+            @if $border-style == bottom{
+                border:0;
+                border-bottom: $border-width solid $border-clicked-color;
+            }
+        }
+
+        &:disabled {
+            background-color: $disabled-bg-color;
+            color: $disabled-text-color;
+            cursor: not-allowed;
+            border-color: $border-disabled-color;
+            @if $border-style == bottom{
+                border:0;
+                border-bottom: $border-width solid $border-disabled-color;
+            }
+        }
+    }
+}
+
+@mixin custom-nav-pills($default-color, $clicked-color, $disabled-color, $text-color, $clicked-text-color, $disabled-text, $border-type: none) {
+    // Default state
+    .nav-link {
+      background-color: $default-color;
+      color: $text-color;
+      border: $border-type;
+      &:hover {
+        background-color: $clicked-color;
+      }
+    }
+  
+    // Clicked state
+    .nav-link.active,
+    .nav-link:active {
+      background-color: $clicked-color;
+      color: $clicked-text-color;
+      &:hover {
+        background-color: darken($clicked-color, 10%);
+      }
+    }
+  
+    // Disabled state
+    .nav-link.disabled,
+    .nav-link[disabled] {
+      background-color: $disabled-color;
+      color: $disabled-text-color;
+      cursor: not-allowed;
+    }
+  }
+  
+  
+
+@mixin for-phone-only {
+    @media (max-width: 767px) {
+        @content;
+    }
+}
+@mixin for-tablet-portrait-up {
+    @media (min-width: 767px) and (max-width: 991px) {
+        @content;
+    }
+}
+@mixin for-tablet-landscape-up {
+    @media (min-width: 992px) {
+        @content;
+    }
+}
+@mixin for-desktop-up {
+    @media (min-width: 1200px) {
+        @content;
+    }
+}

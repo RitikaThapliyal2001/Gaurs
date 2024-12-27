@@ -1,0 +1,191 @@
+.rgi_primary_bright_bg_btn {
+    @include button(
+        normal,
+        var(--brand-color-2),
+        var(--black),
+        var(--primary-yellow-shade-10),
+        var(--black),
+        var(--primary-yellow-shade-20),
+        var(--white),
+        var(--gray-200),
+        var(--gray-600),
+        8px,
+        20px,
+        10px,
+        var(--font-size-b3),
+        1px,
+        solid,
+        transparent,
+        transparent,
+        transparent,
+        transparent
+    );
+}
+
+.rgi_primary_dark_bg_btn {
+    @include button(
+        normal,
+        var(--brand-color-2),
+        var(--black),
+        var(--primary-yellow-shade-10),
+        var(--black),
+        var(--primary-yellow-shade-20),
+        var(--white),
+        var(--gray-800),
+        var(--gray-500),
+        8px,
+        8px,
+        12px,
+        var(--font-size-b3),
+        1px,
+        solid,
+        transparent,
+        transparent,
+        transparent,
+        transparent
+    );
+}
+
+.rgi_secondary_bright_bg_btn {
+    @include button(
+        bordered,
+        var(--white),
+        var(--black),
+        var(--primary-yellow-tint-20),
+        var(--black),
+        var(--primary-yellow-tint-50),
+        var(--black),
+        var(--white),
+        var(--gray-400),
+        8px,
+        20px,
+        10px,
+        var(--font-size-b3),
+        1px,
+        solid,
+        var(--brand-color-2),
+        var(--brand-color-2),
+        var(--grayscale-gray-100),
+        var(--primary-yellow-7)
+    );
+}
+
+.rgi_secondary_dark_bg_btn {
+    @include button(
+        bordered,
+        var(--black),
+        var(--brand-color-2),
+        var(--gray-900),
+        var(--brand-color-2),
+        var(--gray-900),
+        var(--brand-color-2),
+        var(--black),
+        var(--gray-700),
+        8px,
+        8px,
+        12px,
+        var(--font-size-b3),
+        1px,
+        solid,
+        var(--brand-color-2),
+        var(--brand-color-2),
+        var(--grayscale-gray-100),
+        var(--primary-yellow-4)
+    );
+}
+
+.rgi_secondary_other_bg_btn {
+    @include button(
+        bordered,
+        var(--primary-yellow-tint-20),
+        var(--black),
+        var(--primary-yellow-tint-30),
+        var(--black),
+        var(--primary-yellow-tint-50),
+        var(--black),
+        var(--primary-yellow-tint-20),
+        var(--gray-500),
+        8px,
+        8px,
+        12px,
+        var(--font-size-b3),
+        1px,
+        solid,
+        var(--gray-400),
+        var(--gray-900),
+        var(--black),
+        var(--gray-500)
+    );
+}
+
+.rgi_tertiary_bright_bg_btn {
+    @include button(
+        bordered,
+        transparent,
+        var(--black),
+        transparent,
+        var(--gray-800),
+        transparent,
+        var(--gray-600),
+        transparent,
+        var(--gray-300),
+        0px,
+        0px,
+        2px,
+        var(--font-size-b3),
+        1px,
+        bottom,
+        var(--black),
+        var(--gray-800),
+        var(--gray-600),
+        var(--gray-300)
+    );
+}
+
+.rgi_tertiary_dark_bg_btn {
+    @include button(
+        bordered,
+        transparent,
+        var(--brand-color-2),
+        transparent,
+        var(--primary-yellow-shade-30),
+        transparent,
+        var(--primary-yellow-shade-40),
+        transparent,
+        var(--gray-800),
+        0px,
+        0px,
+        2px,
+        var(--font-size-b3),
+        1px,
+        bottom,
+        var(--brand-color-2),
+        var(--primary-yellow-shade-30),
+        var(--primary-yellow-shade-40),
+        var(--gray-800)
+    );
+}
+
+.rgi_tertiary_other_bg_btn {
+    @include button(
+        bordered,
+        transparent,
+        var(--black),
+        transparent,
+        var(--gray-800),
+        transparent,
+        var(--gray-600),
+        transparent,
+        var(--gray-300),
+        0px,
+        0px,
+        2px,
+        var(--font-size-b3),
+        1px,
+        bottom,
+        var(--black),
+        var(--gray-800),
+        var(--gray-600),
+        var(--gray-300)
+    );
+}

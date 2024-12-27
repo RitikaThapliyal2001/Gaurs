@@ -1,0 +1,45 @@
+@include editModeCss {
+    .pf-circle{
+     display: block;
+     h6 {
+         color: var(--black);
+         font-size: var(--font-size-h4);
+         font-weight: 800;
+         line-height: 29px;
+         letter-spacing: 0.03em;
+         text-align: center;
+     }
+     p {
+        font-size: var(--font-size-l1);
+         font-weight: 700;
+         line-height: 14px;
+         letter-spacing: 0.03em;
+         text-align: center;
+         color: var(--black);
+     }
+     &:hover {
+         height: 132px;
+         width: 132px;
+         background: var(--secondary-color-3);
+         h6 {
+             color: var(--black);
+             font-size: var(--font-size-h4);
+             font-weight: 800;
+             line-height: 29px;
+             letter-spacing: 0.03em;
+             text-align: center;
+         }
+         p {
+            font-size: var(--font-size-l1);
+             font-weight: 700;
+             line-height: 14px;
+             letter-spacing: 0.03em;
+             text-align: center;
+             color: var(--black);
+         }
+         &::after {
+             border: none;
+         }
+     }
+    }
+ }
