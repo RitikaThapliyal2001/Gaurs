@@ -1,48 +1,50 @@
-import React from "react";
+import React from 'react'
 import { ActivityIcon, Add, CalendarIcon, Connected, Court4, Document, Expenses, FeeReceived, Next, Notes, TeamIcon, Timesheet, Update } from "./icons";
-import caseStyle from "./caseview.module.css";
+import './App.css';
 import Marquee from "react-fast-marquee";
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 
-const App = () => {
+export default function App() {
   return (
     <div className="container-fluid">
-      <section className={caseStyle.caseSec}>
+      <section className="caseSec">
         <div className="row mb-4">
           <div className="col-md-5">
-            <h2 className={caseStyle.caseheading}>
-              Appeal Proceedings AD190924002846R / 2024
+            <h2 className="caseheading">
+            Passport Studios
             </h2>
           </div>
           <div className="col-lg-4">
-            <div className={caseStyle.casegrey}>
-              <span className={caseStyle.casebar}>
+            <div className="casegrey">
+              <span className="casebar">
                 <span>
                   <Next />
                 </span>
-                Next Hearing
+                Latest Updates
               </span>
               <Marquee>
-                I can be a React component, multiple React components, or just
-                some text.
+              The current version (2.0) of the document is under review and may have limited functionality. Please stay tuned for updates.
               </Marquee>
             </div>
           </div>
           <div className="col-lg-3">
-            <div className={caseStyle.casecalender}>
-              <span className={caseStyle.casespan}>
+            <div className="casecalender">
+              <span className="casespan">
                 <CalendarIcon />
-                <h2 className={caseStyle.casecal}>Case Calendar</h2>
+                <h2 className="casecal">Project Calendar</h2>
               </span>
-              <span className={caseStyle.casespan}>
+              <span className="casespan">
                 <CalendarIcon />
-                <h2 className={caseStyle.casecal}>Case Documents</h2>
+                <h2 className="casecal">Project Documents</h2>
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      <section className={caseStyle.caseacc}>
+      <section className="caseacc">
         <div className="row pb-4">
           <div className="col-lg-4">
             <div className="accordion" id="accordionExample">
@@ -56,7 +58,7 @@ const App = () => {
                     aria-expanded="true"
                     aria-controls="collapseOne"
                   >
-                    Case Information
+                    Project Information
                   </button>
                 </h2>
                 <div
@@ -68,90 +70,70 @@ const App = () => {
                   <div class="accordion-body px-0">
                     <div className="row g-0">
                       <div className="col border">
-                        <div className={caseStyle.caseName}>
-                          File Number:
-                        </div>
+                        <div className="caseName">Location:</div>
                       </div>
                       <div className="col border">
-                        <div className={caseStyle.caseNumber}>217</div>
-                      </div>
-                    </div>
-                    <div className="row g-0">
-                      <div className="col border">
-                        <div className={caseStyle.caseName}>Court:</div>
-                      </div>
-                      <div className="col border">
-                        <div className={caseStyle.caseNumber}>
-                          Department
+                        <div className="caseNumber">
+                          Ajantapuram , Ghaziabad
                         </div>
                       </div>
                     </div>
                     <div className="row g-0">
                       <div className="col border">
-                        <div className={caseStyle.caseName}>
-                          Department:
+                        <div className="caseName">
+                          Appartment Type:
                         </div>
                       </div>
                       <div className="col border">
-                        <div className={caseStyle.caseNumber}>
-                          Department
-                        </div>
-                      </div>
-                    </div>
-                    <div className="row g-0">
-                      <div className="col border">
-                        <div className={caseStyle.caseName}>
-                          Authorities:
-                        </div>
-                      </div>
-                      <div className="col border">
-                        <div className={caseStyle.caseNumber}>
-                          GST Appellate Authority
+                        <div className="caseNumber">
+                          Studios
                         </div>
                       </div>
                     </div>
                     <div className="row g-0">
                       <div className="col border">
-                        <div className={caseStyle.caseName}>
-                          Appearing Model:
+                        <div className="caseName">
+                          Cost:
                         </div>
                       </div>
                       <div className="col border">
-                        <div className={caseStyle.caseNumber}>
-                          Petitioner - Respondent
-                        </div>
-                      </div>
-                    </div>
-                    <div className="row g-0">
-                      <div className="col border">
-                        <div className={caseStyle.caseName}>
-                          Petitioner #:
-                        </div>
-                      </div>
-                      <div className="col border">
-                        <div className={caseStyle.caseNumber}>
-                          PFL WB
+                        <div className="caseNumber">
+                        30.37 Lakhs Onwards*
                         </div>
                       </div>
                     </div>
                     <div className="row g-0">
                       <div className="col border">
-                        <div className={caseStyle.caseName}>
-                          Is the affidavit/vakalath filed?:
+                        <div className="caseName">
+                        Current Status:
                         </div>
                       </div>
                       <div className="col border">
-                        <div className={caseStyle.caseNumber}>Yes</div>
+                        <div className="caseNumber">
+                          Under Construction
+                        </div>
                       </div>
                     </div>
                     <div className="row g-0">
                       <div className="col border">
-                        <div className={caseStyle.caseName}>
-                          Affidavit Filing Date:
+                        <div className="caseName">
+                          Total Number of Units:
                         </div>
                       </div>
                       <div className="col border">
-                        <div className={caseStyle.caseNumber}></div>
+                        <div className="caseNumber">
+                          270 Units
+                        </div>
+                      </div>
+                    </div>
+                    <div className="row g-0">
+                      <div className="col border">
+                        <div className="caseName">
+                          Total Numbers of Floor:
+                        </div>
+                      </div>
+                      <div className="col border">
+                        <div className="caseNumber">10</div>
                       </div>
                     </div>
                   </div>
@@ -167,7 +149,7 @@ const App = () => {
                     aria-expanded="false"
                     aria-controls="collapseTwo"
                   >
-                    Case Type
+                    Project Type
                   </button>
                 </h2>
                 <div
@@ -179,25 +161,13 @@ const App = () => {
                   <div class="accordion-body px-0">
                     <div className="row g-0">
                       <div className="col border">
-                        <div className={caseStyle.caseName}>
-                          Case Type:
+                        <div className="caseName">
+                          Type:
                         </div>
                       </div>
                       <div className="col border">
-                        <div className={caseStyle.caseNumber}>
-                          Appeal Proceedings
-                        </div>
-                      </div>
-                    </div>
-                    <div className="row g-0">
-                      <div className="col border">
-                        <div className={caseStyle.caseName}>
-                          Classifications:
-                        </div>
-                      </div>
-                      <div className="col border">
-                        <div className={caseStyle.caseNumber}>
-                          "PFL WB Refund Appeal July Aug 2021
+                        <div className="caseNumber">
+                          Residential
                         </div>
                       </div>
                     </div>
@@ -214,7 +184,7 @@ const App = () => {
                     aria-expanded="false"
                     aria-controls="collapseThree"
                   >
-                    Case Stage
+                    Specification
                   </button>
                 </h2>
                 <div
@@ -226,65 +196,11 @@ const App = () => {
                   <div class="accordion-body px-0">
                     <div className="row g-0">
                       <div className="col border">
-                        <div className={caseStyle.caseName}>Stage:</div>
+                        <div className="caseName">Lift:</div>
                       </div>
                       <div className="col border">
-                        <div className={caseStyle.caseNumber}>
-                          Appeal Proceedings
-                        </div>
-                      </div>
-                    </div>
-                    <div className="row g-0">
-                      <div className="col border">
-                        <div className={caseStyle.caseName}>
-                          Posted For:
-                        </div>
-                      </div>
-                      <div className="col border">
-                        <div className={caseStyle.caseNumber}>
-                          PFL WB Refund Appeal July Aug 201
-                        </div>
-                      </div>
-                    </div>
-                    <div className="row g-0">
-                      <div className="col border">
-                        <div className={caseStyle.caseName}>
-                          Last Action Taken:
-                        </div>
-                      </div>
-                      <div className="col border">
-                        <div className={caseStyle.caseNumber}></div>
-                      </div>
-                    </div>
-                    <div className="row g-0">
-                      <div className="col border">
-                        <div className={caseStyle.caseName}>
-                          Hearing Date:
-                        </div>
-                      </div>
-                      <div className="col border">
-                        <div className={caseStyle.caseNumber}></div>
-                      </div>
-                    </div>
-                    <div className="row g-0">
-                      <div className="col border">
-                        <div className={caseStyle.caseName}>
-                          Session:
-                        </div>
-                      </div>
-                      <div className="col border">
-                        <div className={caseStyle.caseNumber}>
-                          Morning
-                        </div>
-                      </div>
-                    </div>
-                    <div className="row g-0">
-                      <div className="col border">
-                        <div className={caseStyle.caseName}>Appeal:</div>
-                      </div>
-                      <div className="col border">
-                        <div className={caseStyle.caseNumber}>
-                          FORM GST APL-01-Appeal Order
+                        <div className="caseNumber">
+                        SEPARATE LIFTS3 Nos. of Lifts shared by Banquet & Community Services + 1 Service Lift , Specification of Lifts Finish for Inside and Outside.
                         </div>
                       </div>
                     </div>
@@ -293,59 +209,59 @@ const App = () => {
               </div>
             </div>
             <div className="card px-0 mb-4">
-            <div className={caseStyle.caseCard}>
-              <div className={`card-header d-flex justify-content-between ${caseStyle.caseCards}`}>
+            <div className="caseCard">
+              <div className={`card-header d-flex justify-content-between caseCards`}>
                   <h2>  Your Clients (Petitioner)</h2>
-                  <div className={`d-flex ${caseStyle.caseLink}`}>
+                  <div className={`d-flex caseLink`}>
                     <Update/>
                     <a className="nav-link ms-2" href="#">Update</a>
                   </div>
                 </div>
               </div>
               <div className="card-body border-light">
-                <p className={caseStyle.caseBodyGrey}>Patanjali Foods Ltd West Bengal</p>
+                <p className="caseBodyGrey">Patanjali Foods Ltd West Bengal</p>
               </div>
             </div>
             <div className="card px-0 mb-4">
-            <div className={caseStyle.caseCard}>
-              <div className={`card-header d-flex justify-content-between ${caseStyle.caseCards}`}>
+            <div className="caseCard">
+              <div className={`card-header d-flex justify-content-between caseCards`}>
                   <h2> Opponents (Respondent)</h2>
-                  <div className={`d-flex ${caseStyle.caseLink}`}>
+                  <div className={`d-flex caseLink`}>
                     <Add color="#FDD106"/>
                     <a className="nav-link ms-2" href="#">Add Opponent</a>
                   </div>
                 </div>
               </div>
               <div className="card-body border-light">
-                <p className={caseStyle.caseBodyGrey}>No opponents were added.</p>
+                <p className="caseBodyGrey">No opponents were added.</p>
               </div>
             </div>
             <div className="card px-0 mb-4">
-            <div className={caseStyle.caseCard}>
-              <div className={`card-header d-flex justify-content-between ${caseStyle.caseCards}`}>
+            <div className="caseCard">
+              <div className={`card-header d-flex justify-content-between caseCards`}>
                   <h2> Opponent Advocates (Respondent)</h2>
-                  <div className={`d-flex ${caseStyle.caseLink}`}>
+                  <div className={`d-flex caseLink`}>
                     <Add color="#FDD106"/>
                     <a className="nav-link ms-2" href="#">Add Opponent Advocates</a>
                   </div>
                 </div>
               </div>
               <div className="card-body border-light">
-                <p className={caseStyle.caseBodyGrey}>No opponents were added.</p>
+                <p className="caseBodyGrey">No opponents were added.</p>
               </div>
             </div>
             <div className="card px-0 mb-4">
-            <div className={caseStyle.caseCard}>
-              <div className={`card-header d-flex ${caseStyle.caseCards}`}>
+            <div className="caseCard">
+              <div className={`card-header d-flex caseCards`}>
                   <h2>  Hearings Date History</h2>
                 </div>
               </div>
               <div className="card-body border-light">
-                <p className={caseStyle.caseBodyGrey}>No hearings were recorded for this case</p>
+                <p className="caseBodyGrey">No hearings were recorded for this case</p>
               </div>
             </div>
           </div>
-            <div className={`col-lg-8 ${caseStyle.tabsWrapper}`}>
+            <div className={`col-lg-8 tabsWrapper`}>
             <ul className="nav nav-pills mb-3" id="pills-tab" role="tablist">
               <li class="nav-item" role="presentation">
                 <button className="nav-link active" id="pills-activity-tab" data-bs-toggle="pill" data-bs-target="#pills-activity" type="button" role="tab" aria-controls="pills-activity" aria-selected="true"><ActivityIcon/>Activity / History</button>
@@ -378,14 +294,14 @@ const App = () => {
             </ul>
             <div className="tab-content" id="pills-tabContent">
               <div className="tab-pane fade show active" id="pills-activity" role="tabpanel" aria-labelledby="pills-activity-tab" tabindex="0">
-                <div className={caseStyle.activityFormWrapper}>
+                <div className="activityFormWrapper">
                   {/* <CustomEditor/> */}
                   Editor
                   <form>
                     <div className="d-flex gap-5">
                       <div >
                         <h2>Would you like to inform client(s)?</h2>
-                        <div className={caseStyle.radioWrapper}>
+                        <div className="radioWrapper">
                         <label htmlFor="informClientYes">
                           <input type="radio" name="informClient" id="informClientYes" value="yes"/>
                           <span>Yes</span>
@@ -398,7 +314,7 @@ const App = () => {
                       </div>
                       <div >
                         <h2>Would you like to record next hearing date or resolution?</h2>
-                        <div className={caseStyle.radioWrapper}>
+                        <div className="radioWrapper">
                         <label htmlFor="hearingYes">
                           <input type="radio" name="heaaringInfo" id="hearingYes" value="yes"/>
                           <span>Yes</span>
@@ -413,97 +329,97 @@ const App = () => {
                     <button type="button" className="commonButton btn mt-5">Submit </button>
                   </form>
                 </div>
-                <div className={`${caseStyle.activityFormWrapper} mt-3`}>
-                  <div className={caseStyle.documentReviewWrapper}>
+                <div className={`activityFormWrapper mt-3`}>
+                  <div className="documentReviewWrapper">
                     <h6>John Doe</h6>
-                    <div className={caseStyle.timestampWrapper}>
-                      <span className={caseStyle.timestamp}>
+                    <div className="timestampWrapper">
+                      <span className="timestamp">
                         <CalendarIcon color="#898989"/>
                         <span>10-09-2024</span>
                       </span>
-                      <span className={caseStyle.timestamp}>
+                      <span className="timestamp">
                         <CalendarIcon color="#898989"/>
                         <span>12:41</span>
                       </span>
                     </div>
                   </div>
-                  <hr className={caseStyle.horizontalRow}/>
+                  <hr className="horizontalRow"/>
                   <div className="d-flex flex-wrap gap-4">
-                  <div className={caseStyle.documentWrapper}>
+                  <div className="documentWrapper">
                     <h2 className="mb-1">Added Attachment</h2>
                     <p className="mb-1">GST APL-02 (2).pdf</p>
                   </div>
                 </div>
                 </div>
-                <div className={`${caseStyle.activityFormWrapper} mt-3`}>
-                  <div className={caseStyle.documentReviewWrapper}>
+                <div className={`activityFormWrapper mt-3`}>
+                  <div className="documentReviewWrapper">
                     <h6>John Doe</h6>
-                    <div className={caseStyle.timestampWrapper}>
-                      <span className={caseStyle.timestamp}>
+                    <div className="timestampWrapper">
+                      <span className="timestamp">
                         <CalendarIcon color="#898989"/>
                         <span>10-09-2024</span>
                       </span>
-                      <span className={caseStyle.timestamp}>
+                      <span className="timestamp">
                         <CalendarIcon color="#898989"/>
                         <span>12:41</span>
                       </span>
                     </div>
                   </div>
-                  <hr className={caseStyle.horizontalRow}/>
+                  <hr className="horizontalRow"/>
                   <div className="d-flex flex-wrap gap-4">
-                  <div className={caseStyle.documentWrapper}>
+                  <div className="documentWrapper">
                     <h2 className="mb-1">Added Attachment</h2>
                     <p className="mb-1">GST APL-02 (2).pdf</p>
                   </div>
                 </div>
                 </div>
-                <div className={`${caseStyle.activityFormWrapper} mt-3`}>
-                  <div className={caseStyle.documentReviewWrapper}>
+                <div className={`activityFormWrapper mt-3`}>
+                  <div className="documentReviewWrapper">
                     <h6>John Doe</h6>
-                    <div className={caseStyle.timestampWrapper}>
-                      <span className={caseStyle.timestamp}>
+                    <div className="timestampWrapper">
+                      <span className="timestamp">
                         <CalendarIcon color="#898989"/>
                         <span>10-09-2024</span>
                       </span>
-                      <span className={caseStyle.timestamp}>
+                      <span className="timestamp">
                         <CalendarIcon color="#898989"/>
                         <span>12:41</span>
                       </span>
                     </div>
                   </div>
-                  <hr className={caseStyle.horizontalRow}/>
+                  <hr className="horizontalRow"/>
                   <div className="d-flex flex-wrap gap-4">
-                  <div className={caseStyle.documentWrapper}>
+                  <div className="documentWrapper">
                     <h2 className="mb-1">Added Attachment</h2>
                     <p className="mb-1">GST APL-02 (2).pdf</p>
                   </div>
-                  <div className={caseStyle.documentWrapper}>
+                  <div className="documentWrapper">
                     <h2 className="mb-1">Added Attachment</h2>
                     <p className="mb-1">GST APL-02 (2).pdf</p>
                   </div>
-                  <div className={caseStyle.documentWrapper}>
+                  <div className="documentWrapper">
                     <h2 className="mb-1">Added Attachment</h2>
                     <p className="mb-1">GST APL-02 (2).pdf</p>
                   </div>
                 </div>
                 </div>
-                <div className={`${caseStyle.activityFormWrapper} mt-3`}>
-                  <div className={caseStyle.documentReviewWrapper}>
+                <div className={`activityFormWrapper mt-3`}>
+                  <div className="documentReviewWrapper">
                     <h6>John Doe</h6>
-                    <div className={caseStyle.timestampWrapper}>
-                      <span className={caseStyle.timestamp}>
+                    <div className="timestampWrapper">
+                      <span className="timestamp">
                         <CalendarIcon color="#898989"/>
                         <span>10-09-2024</span>
                       </span>
-                      <span className={caseStyle.timestamp}>
+                      <span className="timestamp">
                         <CalendarIcon color="#898989"/>
                         <span>17:26</span>
                       </span>
                     </div>
                   </div>
-                  <hr className={caseStyle.horizontalRow}/>
+                  <hr className="horizontalRow"/>
                   <div className="d-flex flex-wrap gap-4">
-                  <div className={caseStyle.documentWrapper}>
+                  <div className="documentWrapper">
                     <h2 className="mb-1">Added Attachment</h2>
                     <p className="mb-1">GST APL-02 (2).pdf</p>
                   </div>
@@ -512,8 +428,8 @@ const App = () => {
               </div>
               <div class="tab-content" id="pills-tabContent">
                 <div class="tab-pane fade" id="pills-TeamMembers" role="tabpanel" aria-labelledby="pills-TeamMembers-tab" tabindex="0">
-                  <div className={caseStyle.activityFormWrapper}>
-                    <div className={caseStyle.documentReviewWrapper}>
+                  <div className="activityFormWrapper">
+                    <div className="documentReviewWrapper">
                       <h4>Team Members(8)</h4>
                     </div>
                     <div class="btn-group">
@@ -545,7 +461,5 @@ const App = () => {
         </div>
       </section>
     </div>
-  );
-};
-
-export default App;
+  )
+}

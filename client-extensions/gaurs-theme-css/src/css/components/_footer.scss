@@ -1,0 +1,319 @@
+footer {
+    background: #151B32;
+    color: var(--white);
+	a {
+		font-size: var(--font-size-l1);
+        color: var(--gray-100);
+        letter-spacing: 0.36px;
+        line-height: normal;
+        &:hover{
+            color: var(--gray-100);
+        }
+	}
+    .first-footer{
+        padding: 32px 65px;
+        max-width: 1366px;
+        margin: auto;
+    }
+    .all-three{
+        .second-footer{
+            max-width: 1366px;
+            margin: auto;
+            .desktop-footer-navigation{
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                line-height: normal;
+            }
+        }
+        .mid-inner-footer{
+            max-width: 1366px;
+            margin: auto;
+        }
+        .last-footer{
+            max-width: 1366px;
+            margin: auto;
+            .visa-image{
+                display: flex;
+                gap: 8px;
+            }
+        }
+    }
+    .footer-heading-cont{
+        display: flex;
+        align-items: center;
+        padding: 0px 0px 16px 0px;
+        img{
+            filter: brightness(0) invert(1);
+            padding-right: 10px;
+            height: 100%;
+        }
+        .footer-nav-heading{
+            margin-bottom: 0;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.48px;
+        }
+    }
+    .footer-nav-sub-heading{
+        margin-bottom: 0;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 28px 0px 16px 0px;
+        letter-spacing: 0.48px;
+    }
+}
+  
+.icon-heading {
+    display: flex;
+    font-weight: 700;
+    line-height: 19px;
+    letter-spacing: 0.03em;
+	img {
+		padding-right: 10px;
+	}
+}
+.icon-heading {
+    .top-sub-heading{
+        font-weight: 600;
+        line-height: 19.2px;
+        letter-spacing: 0.03em;
+        color: var(--gray-100);
+        padding-top: 20px;
+    }
+}
+.footer-playstore {
+	position: relative;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-around;
+    background: var(--brand-color-1);
+    align-items: center;
+    background-image: url(https://rgidev.infoaxon.com/documents/d/asset-library-38477/app-footer-bg);
+    background-position-x: right;
+    background-repeat: no-repeat;
+    padding: 6px;
+    margin-top: 90px;
+    height: 125px;
+    .image-side {
+        position: absolute;
+        left: 15px;
+        top: -70px;
+    }
+    .download-text {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 17px;
+        letter-spacing: 0.03em;
+    }
+    .text-image-side {
+        margin-left: 20px;
+        img{
+            padding-right: 10px;
+        }
+    }
+}
+.mid-footer {
+	background: var(--gray-900);
+	padding: 24px 65px 24px 65px;
+	margin-top: 40px;
+	li {
+		font-size: var(--font-size-l1);
+        padding-left: 35px;
+        letter-spacing: 0.36px;
+        line-height: normal;
+	}
+    p{
+        margin-bottom: 0;
+        font-size: var(--font-size-l1);
+        padding-left: 35px;
+        letter-spacing: 0.36px;
+        line-height: normal;
+    }
+    .icon-heading{
+        h5{
+            margin-bottom: 16px;
+            line-height: normal;
+            letter-spacing: 0.48px;
+            font-weight: 700;
+        }
+    }
+}
+.last-footer {
+    padding: 72px 65px 35px 65px;
+    .social-icons {
+        display: flex;
+	    justify-content: center;
+        gap: 20px;
+    }
+    .Copyright-text{
+        .top-heading{
+            color: var(--gray-400);
+            font-size: var(--font-size-b4);
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+    }
+}
+.top-social-icons {
+    .social-icons{
+        display: flex;
+	    justify-content: center;
+        gap:20px;
+    } 
+}
+
+.move-top {
+	padding: 10px 20px 10px 20px;
+	border-radius: 8px;
+	background: var(--brand-color-2);
+}
+.button-row {
+	display: flex;
+	justify-content: center;
+	position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.info-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    .info-text{
+        padding-right: 8px;
+        margin-bottom: 0;
+        letter-spacing: 0.42px;
+        font-size: 14px;
+    }
+    svg{
+        cursor: pointer;
+    }
+}
+.rotate-arrow {
+	transition: transform 0.3s ease;
+}
+.rotated {
+	transform: rotate(180deg);
+}
+.apple-pay {
+    img {
+		margin-right: 15px;
+	}
+}
+
+@include editModeCss {
+    .top-social-icons {
+        .social-icons{
+            display: flex;
+        } 
+    }
+    .apple-pay{
+        display: block;
+    }
+}
+
+@include for-phone-only {
+    footer{
+        margin-bottom:58px;
+        .first-footer{
+            padding: 42px 0px 32px 0;
+            .info-row{
+                .info-text{
+                    margin: 24px 0px 0px 0px;
+                }
+            }
+        }
+        .second-footer{
+            .footer-showhide{
+                .rgiSidebar{
+                    padding: 0;
+                }
+            }
+        }
+        .mid-inner-footer .row{
+            gap: 16px;
+        }
+    }
+    .footer-mobile-nav{
+        position: static;
+        background-color:#151B32;
+        ul{
+            li{
+                a{
+                    color: #fff;
+                    border-bottom:0px;
+                    border-bottom: 1px solid #44495B;
+                    padding: 16px 0;
+                    font-size: 14px;
+                    letter-spacing: 0.42px;
+                    &:hover{
+                        color: #fff;
+                    }
+                }a.active{
+                    background-color:#151B32;
+                    color:#fff;
+                }
+            }
+        }
+        .rgi-dropdown-menu{
+            background-color:#151B32;
+        }
+        .menu-icon{
+            img{
+                filter: brightness(0) invert(1);
+                padding-right: 10px;
+            }
+        }
+    }
+    .footer-playstore{
+        display: flex;
+        justify-content: end;
+        margin: 54px 0 32px 0;
+        height: 154px;
+        .text-image-side{
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            padding:12px;
+            img{
+                margin-top:8px;
+            }
+        }
+        .image-side{
+            top:-36px;
+        }
+    }
+    .mid-footer{
+        padding: 24px 20px 24px 20px;
+        .icon-heading{
+            h5{
+                margin-bottom: 8px;
+                font-size: 14px;
+                letter-spacing: 0.42px;
+            }
+        }
+    }
+    .last-footer{
+        padding: 24px 20px 24px 20px;
+        .visa-image{
+            justify-content: center;
+        }
+        .Copyright-text{
+            text-align: center;
+            padding: 24px 0;
+        }
+    }
+    .apple-pay{
+        display: flex;
+        justify-content: center;
+    }
+    .button-row{
+        top: -42px;
+    }
+    .top-social-icons{
+        .social-icons{
+            display: none;
+        }
+    }
+}

@@ -1,0 +1,145 @@
+$primarycolor: (
+    blue-100 :  #0C4DA2,
+    blue-tint-90: #245FAB,
+    blue-tint-80: #3D71B5,
+    blue-tint-70:#5582BE,
+    blue-tint-60: #6D94C7,
+    blue-tint-50: #85A6D0,
+    blue-tint-40: #9EB8DA,
+    blue-tint-30:  #B6CAE3,
+    blue-tint-20: #CEDBEC,
+    blue-tint-10: #E7EDF6,
+    blue-shade-10: #0B4592,
+    blue-shade-20: #0A3E82,
+    blue-shade-30: #083671,
+    blue-shade-40: #072E61,
+    blue-shade-50: #062751,
+    blue-shade-60: #051F41,
+    blue-shade-70: #041731,
+    blue-shade-80: #020F20,
+    blue-shade-90: #010810,
+    yellow-100: #FFBE3F,
+    yellow-tint-90: #FFC452,
+    yellow-tint-80: #FFCB65,
+    yellow-tint-70: #FFD179,
+    yellow-tint-60: #FFD88C,
+    yellow-tint-50: #FFDE9F,
+    yellow-tint-40: #FFE5B2,
+    yellow-tint-30: #FFEBC5,
+    yellow-tint-20: #FFF2D9,
+    yellow-tint-10: #FFF8EC,
+    yellow-shade-10: #E6AB39,
+    yellow-shade-20: #CC9832,
+    yellow-shade-30: #B3852C,
+    yellow-shade-40: #997226,
+    yellow-shade-50: #805F20,
+    yellow-shade-60: #664C19,
+    yellow-shade-70:  #4C3913,
+    yellow-shade-80: #33260D,
+    yellow-shade-90: #191306,
+);
+
+$secondarycolor: (
+    color-1: #A1B9B9,
+    color-2: #C9E7E7,
+    color-3: #ADCAEE,
+    color-4: #CCE9F9,
+    color-5: #16B2DD,
+);
+
+$pastels: (
+    color-1:#EEF8F8,
+    color-2:#F2F7FC,
+);
+
+$background: (
+    bg-1:#FFFFFF,
+    bg-2:#F2F7FC,
+    bg-3:#F8F8F8,
+);
+
+$contextual: (
+    error-dark: #DA1414,
+    error-bright: #FF3939,
+    success-dark: #287D3C,
+    success-bright: #03BF43,
+    warning-dark: #FF7C1E,
+    warning-bright: #FF862F,
+    error-bg-1:  #F8D0D0,
+    error-bg-2:  #801D1D,
+    success-bg-1:#D4E5D8,
+    success-bg-2: #2D653B,
+    warning-bg-1: #FFF0E5,
+    warning-bg-2: #804318,
+);
+
+$quote-page: (
+    green-1: #D1EEAD,
+    green-2: #B7D791,
+);
+
+$font-sizes: (
+    h1: 88px,
+    h2: 48px,
+    h3: 32px,
+    h4: 24px,
+    b1: 20px,
+    b2: 18px,
+    b3: 16px,
+    b4: 14px,
+    l1: 12px,
+    l2: 10px,
+);
+
+$font-family: (
+    Barlow: 'Barlow',
+);
+
+
+$font-face: (
+    (
+        font-name: 'Barlow',
+        files: (
+            'Barlow-ExtraBold',
+            'Barlow-Bold',
+            'Barlow-SemiBold',
+            'Barlow-Medium',
+            'Barlow-Regular',
+            'Barlow-Light',
+        ),
+        weights: (
+            800,
+            700,
+            600,
+            500,
+            400,
+            300,
+        ),
+    ),
+);
+
+:root {
+    @include createCSSVariables($primarycolor, 'primary');
+    @include createCSSVariables($secondarycolor, 'secondary');
+    @include createCSSVariables($pastels, 'pastel');
+    // @include createCSSVariables($grayscale, 'grayscale');
+    @include createCSSVariables($background, 'background');
+    @include createCSSVariables($contextual, 'contextual');
+    @include createCSSVariables($quote-page, 'quote-page');
+    @include createCSSVariables($font-sizes,'font-size');
+    @include createCSSVariables($font-family, 'font-family');
+
+    @include for-phone-only {
+        $mobile-font-sizes: (
+            h1: 32px,
+            h2: 24px,
+            h3: 20px,
+            b1: 18px,
+            b2: 16px,
+            b3: 14px,
+            l1: 12px,
+            l2: 10px,
+        );
+        @include createCSSVariables($mobile-font-sizes, 'font-size');
+    }
+}

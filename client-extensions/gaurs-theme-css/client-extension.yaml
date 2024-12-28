@@ -1,0 +1,8 @@
+assemble:
+    - from: src/fonts
+      into: static/fonts
+gaurs-theme-css:
+    clayURL: css/clay.css
+    mainURL: css/main.css
+    name: Gaurs Theme CSS
+    type: themeCSS

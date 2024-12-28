@@ -80,32 +80,32 @@
     background-color: white;
 }
 
-.caseacc :global(.accordion-item){
+.caseacc .accordion-item{
     border: 0;
     background-color: #FCFBFF;
 }
 
 /* Tabs navigations */
 
-.tabsWrapper :global(.nav-item){
+.tabsWrapper .nav-item{
     flex: 1;
 }
 
-.tabsWrapper :global(.nav-item .nav-link){
+.tabsWrapper .nav-item .nav-link{
     width: 100%;
     border: 1px solid;
     padding:8px;
 }
 
-.tabsWrapper :global(.nav.nav-pills){
+.tabsWrapper .nav.nav-pills{
     gap: 5px;
 }
 
-.tabsWrapper :global(.tab-content .tab-pane){
+.tabsWrapper .tab-content .tab-pane{
     border: 0;
 }
 
-.tabsWrapper :global(.nav-item .nav-link){
+.tabsWrapper .nav-item .nav-link{
     font-family: "Inter",sans-serif;
     font-size: 16px;
     font-weight: 400;
@@ -118,14 +118,14 @@
     color: #1D0093;
 }
 
-.tabsWrapper :global(.nav-item .nav-link.active){
+.tabsWrapper .nav-item .nav-link.active{
     background-color:#1D0093 ;
     color: #FFFFFF;
     position: relative;
     z-index: 2;
 }
 
-.tabsWrapper :global(.nav-item .nav-link.active)::after{
+.tabsWrapper .nav-item .nav-link.active::after{
     content: "";
     width: 15px;
     height: 15px;
@@ -143,7 +143,7 @@
     border-radius: 5px;
 }
 
-.activityFormWrapper :global(.ck.ck-content){
+.activityFormWrapper .ck.ck-content{
     min-height:150px;
 }
 
@@ -221,7 +221,7 @@
     color: #000000;
 }
 
-.caseacc :global(.accordion-button){    
+.caseacc .accordion-button{    
     background: white;
     border-radius: 0!important;
     border: 1px solid #1D0093;
