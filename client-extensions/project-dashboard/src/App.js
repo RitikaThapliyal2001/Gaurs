@@ -1,12 +1,28 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { ActivityIcon, Add, CalendarIcon, Connected, Court4, Document, Expenses, FeeReceived, Next, Notes, TeamIcon, Timesheet, Update } from "./icons";
 import './App.css';
 import Marquee from "react-fast-marquee";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import 'bootstrap-icons/font/bootstrap-icons.css';
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
+import ProjectMembers from './components/projectMembers';
 
 export default function App() {
+  
+  const [value, setValue] = useState('');
+
+  const modules = {
+    toolbar: [
+      [{ 'header': [1, 2, false] }],
+      ['bold', 'italic', 'underline','strike', 'blockquote'],
+      [{'list': 'ordered'}, {'list': 'bullet'}, {'indent': '-1'}, {'indent': '+1'}],
+      ['link', 'image'],
+      ['clean']
+    ],
+  };
+
   return (
     <div className="container-fluid">
       <section className="caseSec">
@@ -105,18 +121,6 @@ export default function App() {
                     <div className="row g-0">
                       <div className="col border">
                         <div className="caseName">
-                        Current Status:
-                        </div>
-                      </div>
-                      <div className="col border">
-                        <div className="caseNumber">
-                          Under Construction
-                        </div>
-                      </div>
-                    </div>
-                    <div className="row g-0">
-                      <div className="col border">
-                        <div className="caseName">
                           Total Number of Units:
                         </div>
                       </div>
@@ -149,7 +153,7 @@ export default function App() {
                     aria-expanded="false"
                     aria-controls="collapseTwo"
                   >
-                    Project Type
+                    Project Status
                   </button>
                 </h2>
                 <div
@@ -162,12 +166,24 @@ export default function App() {
                     <div className="row g-0">
                       <div className="col border">
                         <div className="caseName">
-                          Type:
+                          Status:
                         </div>
                       </div>
                       <div className="col border">
                         <div className="caseNumber">
-                          Residential
+                        Under Construction
+                        </div>
+                      </div>
+                    </div>
+                    <div className="row g-0">
+                      <div className="col border">
+                        <div className="caseName">
+                          All Approvals:
+                        </div>
+                      </div>
+                      <div className="col border">
+                        <div className="caseNumber">
+                        In place
                         </div>
                       </div>
                     </div>
@@ -204,6 +220,46 @@ export default function App() {
                         </div>
                       </div>
                     </div>
+                    <div className="row g-0">
+                      <div className="col border">
+                        <div className="caseName">Total Number of Units:</div>
+                      </div>
+                      <div className="col border">
+                        <div className="caseNumber">
+                        270 Units
+                        </div>
+                      </div>
+                    </div>
+                    <div className="row g-0">
+                      <div className="col border">
+                        <div className="caseName">Total no. of floors:</div>
+                      </div>
+                      <div className="col border">
+                        <div className="caseNumber">
+                        10 (3rd, 4th, 5th, 6th, 7th, 8th, 9th, 10th, 11th, 12th floor)
+                        </div>
+                      </div>
+                    </div>
+                    <div className="row g-0">
+                      <div className="col border">
+                        <div className="caseName">Vital Project Related Information:</div>
+                      </div>
+                      <div className="col border">
+                        <div className="caseNumber">
+                        AIR CONDITIONINGOnly Provision of split AC in suites , FLOOR TO FLOOR HEIGHT3000mm Approx. Floor to Floor (As per Sanction)
+                        </div>
+                      </div>
+                    </div>
+                    <div className="row g-0">
+                      <div className="col border">
+                        <div className="caseName">STP:</div>
+                      </div>
+                      <div className="col border">
+                        <div className="caseNumber">
+                        IN BASEMENTAs per Design
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -211,53 +267,25 @@ export default function App() {
             <div className="card px-0 mb-4">
             <div className="caseCard">
               <div className={`card-header d-flex justify-content-between caseCards`}>
-                  <h2>  Your Clients (Petitioner)</h2>
-                  <div className={`d-flex caseLink`}>
-                    <Update/>
-                    <a className="nav-link ms-2" href="#">Update</a>
-                  </div>
-                </div>
-              </div>
-              <div className="card-body border-light">
-                <p className="caseBodyGrey">Patanjali Foods Ltd West Bengal</p>
-              </div>
-            </div>
-            <div className="card px-0 mb-4">
-            <div className="caseCard">
-              <div className={`card-header d-flex justify-content-between caseCards`}>
-                  <h2> Opponents (Respondent)</h2>
+                  <h2> Consultant</h2>
                   <div className={`d-flex caseLink`}>
                     <Add color="#FDD106"/>
-                    <a className="nav-link ms-2" href="#">Add Opponent</a>
+                    <a className="nav-link ms-2" href="#">Add Consultant </a>
                   </div>
                 </div>
               </div>
               <div className="card-body border-light">
-                <p className="caseBodyGrey">No opponents were added.</p>
-              </div>
-            </div>
-            <div className="card px-0 mb-4">
-            <div className="caseCard">
-              <div className={`card-header d-flex justify-content-between caseCards`}>
-                  <h2> Opponent Advocates (Respondent)</h2>
-                  <div className={`d-flex caseLink`}>
-                    <Add color="#FDD106"/>
-                    <a className="nav-link ms-2" href="#">Add Opponent Advocates</a>
-                  </div>
-                </div>
-              </div>
-              <div className="card-body border-light">
-                <p className="caseBodyGrey">No opponents were added.</p>
+                <p className="caseBodyGrey">No Consultant were added.</p>
               </div>
             </div>
             <div className="card px-0 mb-4">
             <div className="caseCard">
               <div className={`card-header d-flex caseCards`}>
-                  <h2>  Hearings Date History</h2>
+                  <h2>  Important Dates</h2>
                 </div>
               </div>
               <div className="card-body border-light">
-                <p className="caseBodyGrey">No hearings were recorded for this case</p>
+                <p className="caseBodyGrey">No Important Dates</p>
               </div>
             </div>
           </div>
@@ -267,7 +295,7 @@ export default function App() {
                 <button className="nav-link active" id="pills-activity-tab" data-bs-toggle="pill" data-bs-target="#pills-activity" type="button" role="tab" aria-controls="pills-activity" aria-selected="true"><ActivityIcon/>Activity / History</button>
               </li>
               <li class="nav-item" role="presentation">
-               < button className="nav-link" id="pills-TeamMembers-tab" data-bs-toggle="pill" data-bs-target="#pills-TeamMembers" type="button" role="tab" aria-controls="pills-TeamMembers" aria-selected="false"><TeamIcon/>Team Members</button>
+               < button className="nav-link" id="pills-TeamMembers-tab" data-bs-toggle="pill" data-bs-target="#pills-TeamMembers" type="button" role="tab" aria-controls="pills-TeamMembers" aria-selected="false"><TeamIcon/>Project Members</button>
               </li>
               <li class="nav-item" role="presentation">
                 <button className="nav-link" id="pills-Documents-tab" data-bs-toggle="pill" data-bs-target="#pills-Documents" type="button" role="tab" aria-controls="pills-Documents" aria-selected="false"><Document/>Documents</button>
@@ -288,19 +316,15 @@ export default function App() {
               <li class="nav-item" role="presentation">
                 <button className="nav-link" id="pills-expenses-tab" data-bs-toggle="pill" data-bs-target="#pills-expenses" type="button" role="tab" aria-controls="pills-expenses" aria-selected="false"><Expenses/>Expenses</button>
               </li>
-              <li class="nav-item" role="presentation">
-                <button className="nav-link" id="pills-fee-tab" data-bs-toggle="pill" data-bs-target="#pills-fee" type="button" role="tab" aria-controls="pills-fee" aria-selected="false"><FeeReceived/> Fee Received</button>
-              </li>
             </ul>
             <div className="tab-content" id="pills-tabContent">
               <div className="tab-pane fade show active" id="pills-activity" role="tabpanel" aria-labelledby="pills-activity-tab" tabindex="0">
                 <div className="activityFormWrapper">
-                  {/* <CustomEditor/> */}
-                  Editor
+                  <ReactQuill theme='snow' value={value} onChange={setValue} modules={modules} />
                   <form>
                     <div className="d-flex gap-5">
                       <div >
-                        <h2>Would you like to inform client(s)?</h2>
+                        <h2>Would you like to inform Consultant(s)?</h2>
                         <div className="radioWrapper">
                         <label htmlFor="informClientYes">
                           <input type="radio" name="informClient" id="informClientYes" value="yes"/>
@@ -308,19 +332,6 @@ export default function App() {
                         </label>
                         <label htmlFor="informClientNo">
                           <input type="radio" name="informClient" id="informClientNo" value="no"/>
-                          <span>No</span>
-                        </label>
-                        </div>
-                      </div>
-                      <div >
-                        <h2>Would you like to record next hearing date or resolution?</h2>
-                        <div className="radioWrapper">
-                        <label htmlFor="hearingYes">
-                          <input type="radio" name="heaaringInfo" id="hearingYes" value="yes"/>
-                          <span>Yes</span>
-                        </label>
-                        <label htmlFor="hearingNo">
-                          <input type="radio" name="heaaringInfo" id="hearingNo" value="no"/>
                           <span>No</span>
                         </label>
                         </div>
@@ -430,23 +441,42 @@ export default function App() {
                 <div class="tab-pane fade" id="pills-TeamMembers" role="tabpanel" aria-labelledby="pills-TeamMembers-tab" tabindex="0">
                   <div className="activityFormWrapper">
                     <div className="documentReviewWrapper">
-                      <h4>Team Members(8)</h4>
-                    </div>
-                    <div class="btn-group">
-                      <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-                       Select Members to assign to this case
-                      </button>
-                      <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                      <li><a class="dropdown-item" href="#">Menu item</a></li>
-                      <li><a class="dropdown-item" href="#">Menu item</a></li>
-                      <li><a class="dropdown-item" href="#">Menu item</a></li>
-                      </ul>
-                    </div>                 
-
+                        <ProjectMembers />
+                    </div>            
                   </div>
                 </div>
               </div>
-              <div class="tab-pane fade" id="pills-Documents" role="tabpanel" aria-labelledby="pills-Documents-tab" tabindex="0">Documents</div>
+              <div class="tab-pane fade" id="pills-Documents" role="tabpanel" aria-labelledby="pills-Documents-tab" tabindex="0">
+  <div class="documents-table-wrapper">
+    <table class="table table-striped table-hover table-bordered documents-table">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">S. No</th>
+          <th scope="col">Document Name</th>
+          <th scope="col">Document Type</th>
+          <th scope="col">Document Version</th>
+          <th scope="col">Document Date</th>
+          <th scope="col">Document Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Sample Document</td>
+          <td>PDF</td>
+          <td>1.0</td>
+          <td>2024-01-01</td>
+          <td><button type="button" class="view-here btn btn-primary">
+               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+               <path d="M2.01677 10.5937C1.90328 10.414 1.84654 10.3241 1.81477 10.1855C1.79091 10.0814 1.79091 9.91727 1.81477 9.81317C1.84654 9.67458 1.90328 9.58473 2.01677 9.40503C2.95461 7.92005 5.74617 4.16602 10.0003 4.16602C14.2545 4.16602 17.0461 7.92005 17.9839 9.40503C18.0974 9.58473 18.1541 9.67458 18.1859 9.81317C18.2098 9.91727 18.2098 10.0814 18.1859 10.1855C18.1541 10.3241 18.0974 10.414 17.9839 10.5937C17.0461 12.0786 14.2545 15.8327 10.0003 15.8327C5.74617 15.8327 2.95461 12.0786 2.01677 10.5937Z" stroke="#151B32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M10.0003 12.4993C11.381 12.4993 12.5003 11.3801 12.5003 9.99935C12.5003 8.61864 11.381 7.49935 10.0003 7.49935C8.61962 7.49935 7.50034 8.61864 7.50034 9.99935C7.50034 11.3801 8.61962 12.4993 10.0003 12.4993Z" stroke="#151B32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+               </svg> View</button>
+               </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
               {/* new tabs content */}
               
               <div class="tab-pane fade" id="pills-notes" role="tabpanel" aria-labelledby="pills-notes-tab" tabindex="0">notes</div>
@@ -455,7 +485,6 @@ export default function App() {
               
               <div class="tab-pane fade" id="pills-timesheet" role="tabpanel" aria-labelledby="pills-timesheet-tab" tabindex="0">timesheet</div>
               <div class="tab-pane fade" id="pills-expenses" role="tabpanel" aria-labelledby="pills-expenses-tab" tabindex="0">expenses</div>
-              <div class="tab-pane fade" id="pills-fee" role="tabpanel" aria-labelledby="pills-fee-tab" tabindex="0">fee</div>
             </div>
             </div>
         </div>

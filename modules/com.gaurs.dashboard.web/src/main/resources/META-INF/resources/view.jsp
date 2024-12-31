@@ -494,10 +494,10 @@
                         Active Projects
                     </h2>
                     <ul>
-                        <li><a href="/project-dashboard">Project 1</a></li>
-                        <li><a href="/project-dashboard">Project 2</a></li>
-                        <li><a href="/project-dashboard">Project 3</a></li>
-                        <li><a href="/project-dashboard">Project 4</a></li>
+                        <li><a href="/project-dashboard">Passport Studios</a></li>
+                        <li><a href="/project-dashboard">Gaur Aero Heights</a></li>
+                        <li><a href="/project-dashboard">Trecento Residences</a></li>
+                        <li><a href="/project-dashboard">Gaur City</a></li>
                     </ul>
                 </div>
                 <div class="sidebar-section">
@@ -517,7 +517,7 @@
         <div class="outer-main">
             <div class="gaur-dashboard-header">
                 <div class="inside-head">
-                    <h4>Hello Brooklyn Simmons</h4>
+                    <h4>Hello User</h4>
                     <p>Good Morning</p>
                 </div>
                 <div class="head-btn-here">
