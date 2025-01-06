@@ -9,10 +9,11 @@ import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import ProjectMembers from './components/projectMembers';
 import LiferayFoldersDocuments from './components/document';
-
+import DatePicker, { DateObject } from "react-multi-date-picker";
 export default function App() {
   
   const [value, setValue] = useState('');
+  const [dateValue, setDateValue] = useState([new DateObject().subtract(4, "days"),new DateObject().add(4, "days")]);
 
   const modules = {
     toolbar: [
@@ -63,7 +64,7 @@ export default function App() {
 
       <section className="caseacc">
         <div className="row pb-4">
-          <div className="col-lg-4">
+          <div className="col-lg-3">
             <div className="accordion" id="accordionExample">
               <div className="accordion-item mb-3">
                 <h2 className="accordion-header" id="headingOne">
@@ -97,7 +98,7 @@ export default function App() {
                     </div>
                     <div className="row g-0">
                       <div className="col border">
-                        <div className="caseName">
+                          <div className="caseName">
                           Appartment Type:
                         </div>
                       </div>
@@ -271,7 +272,145 @@ export default function App() {
                   <h2> Consultant</h2>
                   <div className={`d-flex caseLink`}>
                     <Add color="#FDD106"/>
-                    <a className="nav-link ms-2" href="#">Add Consultant </a>
+                    <a
+                className="nav-link ms-2"
+                href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#addConsultantModal"
+            >
+                Add Consultant
+            </a>
+                    {/* ------------- Consultant form hard code ---------------------------------------------- */}
+ 
+                    <div
+                className="modal fade"
+                id="addConsultantModal"
+                tabIndex="-1"
+                aria-labelledby="addConsultantModalLabel"
+                aria-hidden="true"
+            >
+                <div className="modal-dialog">
+                    <div className="modal-content">
+                        <div className="modal-header bg-primary text-white">
+                            <h5 className="modal-title" id="addConsultantModalLabel">
+                                Add Consultant - Gaurs Group
+                            </h5>
+                            <button
+                                type="button"
+                                className="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Close"
+                            ></button>
+                        </div>
+                        <div className="modal-body">
+                            <form>
+                                <div className="mb-3">
+                                    <label htmlFor="consultantName" className="form-label">
+                                        Consultant Name
+                                    </label>
+                                    <input
+                                        type="text"
+                                        className="form-control"
+                                        id="consultantName"
+                                        placeholder="Enter consultant name"
+                                        required
+                                    />
+                                </div>
+                                <div className="mb-3">
+                                    <label htmlFor="consultantEmail" className="form-label">
+                                        Email Address
+                                    </label>
+                                    <input
+                                        type="email"
+                                        className="form-control"
+                                        id="consultantEmail"
+                                        placeholder="Enter email address"
+                                        required
+                                    />
+                                </div>
+                                <div className="mb-3">
+                                    <label htmlFor="consultantPhone" className="form-label">
+                                        Phone Number
+                                    </label>
+                                    <input
+                                        type="tel"
+                                        className="form-control"
+                                        id="consultantPhone"
+                                        placeholder="Enter phone number"
+                                        required
+                                    />
+                                </div>
+                                <div className="mb-3">
+                                    <label htmlFor="consultantExpertise" className="form-label">
+                                        Area of Expertise
+                                    </label>
+                                    <textarea
+                                        className="form-control"
+                                        id="consultantExpertise"
+                                        rows="3"
+                                        placeholder="Enter area of expertise"
+                                        required
+                                    ></textarea>
+                                </div>
+                                <div className="mb-3">
+                                    <label htmlFor="propertyLocation" className="form-label">
+                                        Preferred Property Location
+                                    </label>
+                                    <select
+                                        className="form-select"
+                                        id="propertyLocation"
+                                        required
+                                    >
+                                        <option value="" disabled selected>
+                                            Select location
+                                        </option>
+                                        <option value="Noida">Noida</option>
+                                        <option value="Ghaziabad">Ghaziabad</option>
+                                        <option value="Greater Noida">Greater Noida</option>
+                                        <option value="Delhi">Delhi</option>
+                                    </select>
+                                </div>
+                                <div className="mb-3">
+                                    <label htmlFor="budgetRange" className="form-label">
+                                        Budget Range
+                                    </label>
+                                    <input
+                                        type="number"
+                                        className="form-control"
+                                        id="budgetRange"
+                                        placeholder="Enter your budget (in INR)"
+                                        required
+                                    />
+                                </div>
+                                <div className="mb-3">
+                                    <label htmlFor="propertyType" className="form-label">
+                                        Property Type
+                                    </label>
+                                    <select
+                                        className="form-select"
+                                        id="propertyType"
+                                        required
+                                    >
+                                        <option value="" disabled selected>
+                                            Select property type
+                                        </option>
+                                        <option value="Residential">Residential</option>
+                                        <option value="Commercial">Commercial</option>
+                                        <option value="Industrial">Industrial</option>
+                                        <option value="Land">Land</option>
+                                    </select>
+                                </div>
+                                <div className="text-end">
+                                    <button type="submit" className="btn btn-primary">
+                                        Save Consultant
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
                   </div>
                 </div>
               </div>
@@ -290,7 +429,7 @@ export default function App() {
               </div>
             </div>
           </div>
-            <div className={`col-lg-8 tabsWrapper`}>
+            <div className={`col-lg-9 tabsWrapper`}>
             <ul className="nav nav-pills mb-3" id="pills-tab" role="tablist">
               <li class="nav-item" role="presentation">
                 <button className="nav-link active" id="pills-activity-tab" data-bs-toggle="pill" data-bs-target="#pills-activity" type="button" role="tab" aria-controls="pills-activity" aria-selected="true"><ActivityIcon/>Activity / History</button>
@@ -454,8 +593,44 @@ export default function App() {
 </div>
               {/* new tabs content */}
               
-              <div class="tab-pane fade" id="pills-notes" role="tabpanel" aria-labelledby="pills-notes-tab" tabindex="0">notes</div>
-              <div class="tab-pane fade" id="pills-to-dos" role="tabpanel" aria-labelledby="pills-to-dos-tab" tabindex="0">to-dos</div>
+              <div class="tab-pane fade" id="pills-notes" role="tabpanel" aria-labelledby="pills-notes-tab" tabindex="0">
+              <ReactQuill theme='snow' value={value} onChange={setValue} modules={modules} />
+              </div>
+              <div class="tab-pane fade" id="pills-to-dos" role="tabpanel" aria-labelledby="pills-to-dos-tab" tabindex="0">
+                <h4>Create To-dos</h4>
+              <ReactQuill theme='snow' value={value} onChange={setValue} modules={modules} />
+                <div className="to-dos-outer">
+                <div className="enhanced-select-container">
+                  <div className="enhanced-folder-dropdown">
+                    <label>Related To:</label>
+                    <select className="enhanced-folder-select"
+                    >
+                      <option value="">Please Select</option>
+                      <option value="">Drawing Document</option>
+                      <option value="">Work order </option>
+                      <option value="">Bill and Invoice</option>
+                      <option value="">BOQ/Estimates</option>
+                    </select>
+                  </div>
+
+                  <div className="enhanced-folder-dropdown">
+                    <label>Assign To:</label>
+                    <select className="enhanced-folder-select"
+                    >
+                      <option value="">Please Select</option>
+                      <option value="">Arjun Rawat</option>
+                      <option value="">Akhilesh Negi </option>
+                      <option value="">Saurav Negi </option>
+                      <option value="">Ganesh Kumar</option>
+                    </select>
+                  </div>
+                </div>
+                </div>
+                <div className="date-picker-outer">
+                  <h5>Please Select the due Date</h5>
+              <DatePicker value={dateValue} onChange={setDateValue} range dateSeparator=' to '/>
+              </div>
+              </div>
               <div class="tab-pane fade" id="pills-connected" role="tabpanel" aria-labelledby="pills-connected-tab" tabindex="0">connected</div>
               
               <div class="tab-pane fade" id="pills-timesheet" role="tabpanel" aria-labelledby="pills-timesheet-tab" tabindex="0">timesheet</div>

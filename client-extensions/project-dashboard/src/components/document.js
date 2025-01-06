@@ -1,4 +1,8 @@
+// Ensure compatibility with your original logic and layout
 import React, { useEffect, useState } from "react";
+import DataTable from 'react-data-table-component';
+import DataTableExtensions from 'react-data-table-component-extensions';
+import 'react-data-table-component-extensions/dist/index.css';
 
 const LiferayFoldersDocuments = () => {
   const [folders, setFolders] = useState([]);
@@ -8,6 +12,10 @@ const LiferayFoldersDocuments = () => {
   const [selectedSubfolder, setSelectedSubfolder] = useState(null);
   const [error, setError] = useState(null);
 
+  const [selectedDocument, setSelectedDocument] = useState(null); // For popup
+  const [comments, setComments] = useState([]); // Comments for the selected document
+  const [newComment, setNewComment] = useState(""); // New comment input
+
   const headers = {
     Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@2024"),
     "Content-Type": "application/json",
@@ -16,14 +24,13 @@ const LiferayFoldersDocuments = () => {
 
   const extractVersion = (contentUrl) => {
     try {
-      const urlParams = new URLSearchParams(contentUrl.split('?')[1]);
-      return urlParams.get('version') || "No version available"; // Extract version from the URL query
+      const urlParams = new URLSearchParams(contentUrl.split("?")[1]);
+      return urlParams.get("version") || "No version available"; // Extract version from the URL query
     } catch (e) {
       return "No version available"; // Return fallback in case of any error
     }
   };
 
-  // Fetch folders on component mount
   useEffect(() => {
     const fetchFolders = async () => {
       try {
@@ -42,7 +49,6 @@ const LiferayFoldersDocuments = () => {
     fetchFolders();
   }, []);
 
-  // Fetch subfolders when folder changes
   const fetchSubfolders = async (folderId) => {
     try {
       const response = await fetch(
@@ -57,7 +63,6 @@ const LiferayFoldersDocuments = () => {
     }
   };
 
-  // Fetch documents when subfolder changes
   const fetchDocuments = async (subfolderId) => {
     try {
       const response = await fetch(
@@ -67,6 +72,47 @@ const LiferayFoldersDocuments = () => {
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
       const data = await response.json();
       setDocuments(data.items || []);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const fetchComments = async (documentId) => {
+    try {
+      const response = await fetch(
+        `/o/headless-delivery/v1.0/documents/${documentId}/comments`,
+        { method: "GET", headers }
+      );
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      const data = await response.json();
+
+      // Map through the comments and handle nested replies
+      const commentsWithNested = data.items.map((comment) => ({
+        ...comment,
+        creator: comment.creator || { givenName: "Unknown", familyName: "User" },
+        replies: comment.nestedComments || [],
+      }));
+
+      setComments(commentsWithNested);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const postComment = async (documentId) => {
+    if (!newComment.trim()) return;
+    try {
+      const response = await fetch(
+        `/o/headless-delivery/v1.0/documents/${documentId}/comments`,
+        {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ text: newComment }),
+        }
+      );
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      fetchComments(documentId);
+      setNewComment("");
     } catch (err) {
       setError(err.message);
     }
@@ -87,112 +133,241 @@ const LiferayFoldersDocuments = () => {
     if (subfolderId) fetchDocuments(subfolderId);
   };
 
+  const handleViewDocument = (doc) => {
+    setSelectedDocument(doc);
+    fetchComments(doc.id);
+  };
+
+  const closePopup = () => {
+    setSelectedDocument(null);
+    setComments([]);
+  };
+
+  // Updated renderComments logic
+  const renderComments = (comments) =>
+    comments.map((comment) => (
+      <li key={comment.id}>
+        <strong>
+          {comment.creator.givenName} {comment.creator.familyName}
+        </strong>
+        <p>{typeof comment.text === "string" ? comment.text : "Invalid comment text"}</p>
+        {comment.replies && comment.replies.length > 0 && (
+          <ul style={{ marginLeft: "20px" }}>{renderComments(comment.replies)}</ul>
+        )}
+      </li>
+    ));
+    const handleEditDocument = (doc) => {
+      console.log('Editing document:', doc);
+    };
+    
+    const handleViewHistory = (doc) => {
+      console.log('Viewing history for document:', doc);
+    };
+    const handleEditDownload = (doc) => {
+      console.log('Viewing history for document:', doc);
+    };
+    
+
   if (error) return <p>Error: {error}</p>;
 
   return (
     <div className="outer-side-drop">
       <div className="enhanced-select-container">
-  <div className="enhanced-folder-dropdown">
-    <label>Folder:</label>
-    <select
-      className="enhanced-folder-select"
-      value={selectedFolder || ""}
-      onChange={handleFolderChange}
-    >
-      <option value="">Select Folder</option>
-      {folders.map((folder) => (
-        <option key={folder.id} value={folder.id}>
-          {folder.name}
-        </option>
-      ))}
-    </select>
-  </div>
+        <div className="enhanced-folder-dropdown">
+          <label>Folder:</label>
+          <select
+            className="enhanced-folder-select"
+            value={selectedFolder || ""}
+            onChange={handleFolderChange}
+          >
+            <option value="">Select Folder</option>
+            {folders.map((folder) => (
+              <option key={folder.id} value={folder.id}>
+                {folder.name}
+              </option>
+            ))}
+          </select>
+        </div>
 
-  <div className="enhanced-subfolder-dropdown">
-    <label>Subfolder:</label>
-    <select
-      className="enhanced-subfolder-select"
-      value={selectedSubfolder || ""}
-      onChange={handleSubfolderChange}
-      disabled={!subfolders.length}
+        <div className="enhanced-subfolder-dropdown">
+          <label>Subfolder:</label>
+          <select
+            className="enhanced-subfolder-select"
+            value={selectedSubfolder || ""}
+            onChange={handleSubfolderChange}
+            disabled={!subfolders.length}
+          >
+            <option value="">Select Subfolder</option>
+            {subfolders.map((subfolder) => (
+              <option key={subfolder.id} value={subfolder.id}>
+                {subfolder.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div>
+  <h4>Documents</h4>
+  {documents.length > 0 ? (
+    <DataTableExtensions
+      columns={[
+        {
+          name: 'S. No',
+          selector: (row, index) => index + 1,
+          sortable: true,
+        },
+        {
+          name: 'Document Name',
+          selector: (row) => row.title || 'Untitled Document',
+          sortable: true,
+        },
+        {
+          name: 'Document Version',
+          selector: (row) => row.version || extractVersion(row.contentUrl),
+          sortable: true,
+        },
+        {
+          name: 'Creator Name',
+          selector: (row) =>
+            row.creator
+              ? `${row.creator.givenName} ${row.creator.familyName}`
+              : 'Unknown',
+          sortable: true,
+        },
+        {
+          name: 'Created Date',
+          selector: (row) =>
+            new Date(row.dateCreated).toLocaleDateString() || 'N/A',
+          sortable: true,
+        },
+        {
+          name: 'Modified Date',
+          selector: (row) =>
+            new Date(row.dateModified).toLocaleDateString() || 'N/A',
+          sortable: true,
+        },
+        {
+          name: 'Action',
+          cell: (row) => (
+            <div style={{ display: 'flex' }}>
+                    <button
+        type="button"
+        className="view-here"
+        onClick={() => handleViewDocument(row)}
+        data-bs-toggle="modal"
+        data-bs-target="#documentModal"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M2.01677 10.5937C1.90328 10.414 1.84654 10.3241 1.81477 10.1855C1.79091 10.0814 1.79091 9.91727 1.81477 9.81317C1.84654 9.67458 1.90328 9.58473 2.01677 9.40503C2.95461 7.92005 5.74617 4.16602 10.0003 4.16602C14.2545 4.16602 17.0461 7.92005 17.9839 9.40503C18.0974 9.58473 18.1541 9.67458 18.1859 9.81317C18.2098 9.91727 18.2098 10.0814 18.1859 10.1855C18.1541 10.3241 18.0974 10.414 17.9839 10.5937C17.0461 12.0786 14.2545 15.8327 10.0003 15.8327C5.74617 15.8327 2.95461 12.0786 2.01677 10.5937Z" stroke="#151B32" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+          <path d="M10.0003 12.4993C11.381 12.4993 12.5003 11.3801 12.5003 9.99935C12.5003 8.61864 11.381 7.49935 10.0003 7.49935C8.61962 7.49935 7.50034 8.61864 7.50034 9.99935C7.50034 11.3801 8.61962 12.4993 10.0003 12.4993Z" stroke="#151B32" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+        </svg>
+      </button>
+
+              {/* Edit Button Placeholder */}
+              <button
+                type="button"
+                className="view-here"
+                onClick={() => handleEditDocument(row)}
+              >
+                {/* Add Edit SVG Here */}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" width="20" height="20">    <path d="M 22.828125 3 C 22.316375 3 21.804562 3.1954375 21.414062 3.5859375 L 19 6 L 24 11 L 26.414062 8.5859375 C 27.195062 7.8049375 27.195062 6.5388125 26.414062 5.7578125 L 24.242188 3.5859375 C 23.851688 3.1954375 23.339875 3 22.828125 3 z M 17 8 L 5.2597656 19.740234 C 5.2597656 19.740234 6.1775313 19.658 6.5195312 20 C 6.8615312 20.342 6.58 22.58 7 23 C 7.42 23.42 9.6438906 23.124359 9.9628906 23.443359 C 10.281891 23.762359 10.259766 24.740234 10.259766 24.740234 L 22 13 L 17 8 z M 4 23 L 3.0566406 25.671875 A 1 1 0 0 0 3 26 A 1 1 0 0 0 4 27 A 1 1 0 0 0 4.328125 26.943359 A 1 1 0 0 0 4.3378906 26.939453 L 4.3632812 26.931641 A 1 1 0 0 0 4.3691406 26.927734 L 7 26 L 5.5 24.5 L 4 23 z"/></svg>
+              </button>
+              {/* download Button Placeholder */}
+              <button
+                type="button"
+                className="view-here"
+                onClick={() => handleEditDownload(row)}
+              >
+                {/* Add Downlaod SVG Here */}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="20" height="20"><path d="M255.13,385.54a15,15,0,0,1-11.14-5L103.67,224.93a15,15,0,0,1,11.14-25H171V63a15,15,0,0,1,15-15H324.3a15,15,0,0,1,15,15V199.89h56.16a15,15,0,0,1,11.14,25L266.27,380.58A15,15,0,0,1,255.13,385.54ZM148.53,229.89l106.6,118.25L361.74,229.89H324.3a15,15,0,0,1-15-15V78H201V214.89a15,15,0,0,1-15,15Z"/><path d="M390.84,450H119.43a65.37,65.37,0,0,1-65.3-65.29V346.54a15,15,0,0,1,30,0v38.17A35.34,35.34,0,0,0,119.43,420H390.84a35.33,35.33,0,0,0,35.29-35.29V346.54a15,15,0,0,1,30,0v38.17A65.37,65.37,0,0,1,390.84,450Z"/></svg>
+              </button>
+
+              {/* View History Button Placeholder */}
+              <button
+                type="button"
+                className="view-here"
+                onClick={() => handleViewHistory(row)}
+              >
+                {/* Add View History SVG Here */}
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" height="20" viewBox="0 0 20 20" width="20"><path d="M3.50004 1.99609L3.58992 2.00415C3.79401 2.04119 3.95494 2.20213 3.99199 2.40622L4.00004 2.49609L3.99938 4.70762C5.16432 3.38448 6.74848 2.46588 8.54216 2.13344C12.8865 1.32827 17.0609 4.1973 17.8661 8.54159C18.6712 12.8859 15.8022 17.0603 11.4579 17.8655C7.11362 18.6707 2.93909 15.8017 2.13392 11.4574C2.04721 10.9895 1.97637 10.1379 2.00418 9.47828C2.01582 9.20238 2.24891 8.98816 2.5248 8.99979C2.8007 9.01142 3.01493 9.24451 3.0033 9.52041C2.97884 10.1003 3.0435 10.8776 3.11718 11.2751C3.82169 15.0764 7.47442 17.5868 11.2757 16.8823C15.0769 16.1777 17.5873 12.5251 16.8828 8.72383C16.1783 4.92257 12.5256 2.41217 8.72439 3.11669C6.88523 3.45756 5.29914 4.50146 4.25844 5.99497L7.49998 5.99609L7.58986 6.00415C7.8231 6.04649 7.99998 6.25063 7.99998 6.49609C7.99998 6.74155 7.8231 6.9457 7.58986 6.98804L7.49998 6.99609H3.50004L3.41017 6.98804C3.20607 6.95099 3.04514 6.79006 3.0081 6.58597L3.00004 6.49609V2.49609L3.0081 2.40622C3.04514 2.20213 3.20607 2.04119 3.41017 2.00415L3.50004 1.99609ZM9.50004 5.99609L9.58992 6.00415C9.79401 6.04119 9.95494 6.20213 9.99199 6.40622L10 6.49609V10.4995H12L12.0899 10.5075C12.3232 10.5499 12.5 10.754 12.5 10.9995C12.5 11.2449 12.3232 11.4491 12.0899 11.4914L12 11.4995H9.50004L9.41017 11.4914C9.20607 11.4544 9.04514 11.2934 9.0081 11.0894L9.00004 10.9995V6.49609L9.0081 6.40622C9.04514 6.20213 9.20607 6.04119 9.41017 6.00415L9.50004 5.99609Z" fill="#212121"/></svg>
+              </button>
+            </div>
+          ),
+          ignoreRowClick: true,
+          allowOverflow: true,
+          button: true,
+        },
+      ]}
+      data={documents}
     >
-      <option value="">Select Subfolder</option>
-      {subfolders.map((subfolder) => (
-        <option key={subfolder.id} value={subfolder.id}>
-          {subfolder.name}
-        </option>
-      ))}
-    </select>
-  </div>
+      <DataTable
+        noHeader
+        pagination
+        highlightOnHover
+        striped
+      />
+    </DataTableExtensions>
+  ) : (
+    <p>No documents found.</p>
+  )}
 </div>
 
 
 
-      <div>
-        <h4>Documents</h4>
-        {documents.length > 0 ? (
-          <table className="table table-striped table-hover table-bordered documents-table">
-            <thead className="table-dark">
-              <tr>
-                <th scope="col">S. No</th>
-                <th scope="col">Document Name</th>
-                <th scope="col">Document Version</th>
-                <th scope="col">Creator Name</th>
-                <th scope="col">Created Date</th>
-                <th scope="col">Modified Date</th>
-                <th scope="col">Document Link</th>
-              </tr>
-            </thead>
-            <tbody>
-              {documents.map((doc, index) => (
-                <tr key={doc.id}>
-                  <td>{index + 1}</td>
-                  <td>{doc.title || "Untitled Document"}</td>
-                  <td>{doc.version || extractVersion(doc.contentUrl)}</td>
-                  <td>{doc.creator
-                    ? `${doc.creator.givenName} ${doc.creator.familyName}`
-                    : "Unknown"}</td>
-                  <td>{new Date(doc.dateCreated).toLocaleDateString() || "N/A"}</td>
-                  <td>{new Date(doc.dateModified).toLocaleDateString() || "N/A"}</td>
-                  <td>
-                    <button
-                      type="button"
-                      className="view-here btn btn-primary"
-                      onClick={() => window.open(`https://gaurs.giksindia.com${doc.contentUrl}`, "_blank")}
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                      >
-                        <path
-                          d="M2.01677 10.5937C1.90328 10.414 1.84654 10.3241 1.81477 10.1855C1.79091 10.0814 1.79091 9.91727 1.81477 9.81317C1.84654 9.67458 1.90328 9.58473 2.01677 9.40503C2.95461 7.92005 5.74617 4.16602 10.0003 4.16602C14.2545 4.16602 17.0461 7.92005 17.9839 9.40503C18.0974 9.58473 18.1541 9.67458 18.1859 9.81317C18.2098 9.91727 18.2098 10.0814 18.1859 10.1855C18.1541 10.3241 18.0974 10.414 17.9839 10.5937C17.0461 12.0786 14.2545 15.8327 10.0003 15.8327C5.74617 15.8327 2.95461 12.0786 2.01677 10.5937Z"
-                          stroke="#151B32"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        ></path>
-                        <path
-                          d="M10.0003 12.4993C11.381 12.4993 12.5003 11.3801 12.5003 9.99935C12.5003 8.61864 11.381 7.49935 10.0003 7.49935C8.61962 7.49935 7.50034 8.61864 7.50034 9.99935C7.50034 11.3801 8.61962 12.4993 10.0003 12.4993Z"
-                          stroke="#151B32"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        ></path>
-                      </svg>
-                      View
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        ) : (
-          <p>No documents found.</p>
-        )}
+      {/* Bootstrap Modal */}
+<div
+  className="modal fade"
+  id="documentModal"
+  tabIndex="-1"
+  aria-labelledby="documentModalLabel"
+  aria-hidden="true"
+>
+  <div className="modal-dialog modal-lg">
+    <div className="modal-content">
+      <div className="modal-header">
+        <h5 className="modal-title" id="documentModalLabel">
+          {selectedDocument?.title || 'Document Viewer'}
+        </h5>
+        <button
+          type="button"
+          className="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
       </div>
+      <div className="modal-body">
+        <iframe
+          src={`https://docs.google.com/viewer?url=https://gaurs.giksindia.com${selectedDocument?.contentUrl}&embedded=true`}
+          title="PDF Viewer"
+          style={{ width: "100%", height: "500px" }}
+        />
+        <div className="comments-section mt-3">
+          <h4>Comments</h4>
+          {comments.length > 0 ? (
+            <ul>{renderComments(comments)}</ul>
+          ) : (
+            <p>No comments yet.</p>
+          )}
+          <div className="mt-3">
+            <textarea
+              className="form-control"
+              value={newComment}
+              onChange={(e) => setNewComment(e.target.value)}
+              placeholder="Add a comment"
+            />
+            <button
+              className="btn btn-primary mt-2"
+              onClick={() => postComment(selectedDocument?.id)}
+            >
+              Post Comment
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
     </div>
   );
 };

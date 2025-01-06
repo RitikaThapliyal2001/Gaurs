@@ -182,7 +182,7 @@
     font-weight: 400;
     line-height: 24px;
     color: #1D0093;
-    display: flex;
+    display: flesx;
     justify-content: space-between;
     align-items: center;
 }
@@ -360,6 +360,9 @@ color:#D9D9D9;
     border: none;
     outline: none;
     box-shadow: none;
+    display: flex;
+    gap: 5px;
+    align-items: center;
   }
   /* .outer-side-drop{
     background-color: #f9f9f9;
@@ -408,6 +411,39 @@ color:#D9D9D9;
     margin-bottom: 8px;
     color: #333;
   }
+   /* Unique styles for the Add Consultant modal */
+   #addConsultantModal .modal-dialog {
+    max-width: 700px;
+}
+
+#addConsultantModal .modal-header {
+    background-color: #007BFF;
+    color: white;
+}
+
+#addConsultantModal .modal-title {
+    font-size: 1.75rem;
+    font-weight: bold;
+}
+
+#addConsultantModal .modal-body {
+    padding: 2rem;
+}
+
+#addConsultantModal .form-control {
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#addConsultantModal .btn-primary {
+    background-color: #007BFF;
+    border-color: #007BFF;
+    transition: background-color 0.3s ease;
+}
+
+#addConsultantModal .btn-primary:hover {
+    background-color: #0056b3;
+}
   
   
   
