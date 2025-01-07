@@ -15,10 +15,12 @@ const LiferayFoldersDocuments = () => {
   const [selectedDocument, setSelectedDocument] = useState(null); // For popup
   const [comments, setComments] = useState([]); // Comments for the selected document
   const [newComment, setNewComment] = useState(""); // New comment input
+  const [replyCommentId, setReplyCommentId] = useState(null); // Track comment being replied to
+  const [replyText, setReplyText] = useState(""); // Track reply input
 
-  const headers = {
-    Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@2024"),
+   const headers = {
     "Content-Type": "application/json",
+    'x-csrf-token': Liferay.authToken,
     Accept: "application/json",
   };
 
@@ -86,14 +88,31 @@ const LiferayFoldersDocuments = () => {
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
       const data = await response.json();
 
-      // Map through the comments and handle nested replies
-      const commentsWithNested = data.items.map((comment) => ({
-        ...comment,
-        creator: comment.creator || { givenName: "Unknown", familyName: "User" },
-        replies: comment.nestedComments || [],
-      }));
+      const fetchNestedComments = async (comment) => {
+        const replyResponse = await fetch(
+          `/o/headless-delivery/v1.0/comments/${comment.id}/comments`,
+          { method: "GET", headers }
+        );
+        if (!replyResponse.ok) throw new Error(`HTTP error! status: ${replyResponse.status}`);
+        const replyData = await replyResponse.json();
 
-      setComments(commentsWithNested);
+        const nestedReplies = await Promise.all(
+          replyData.items.map(fetchNestedComments)
+        );
+
+        return {
+          ...comment,
+          replies: replyData.items.map((reply, index) => ({
+            ...reply,
+            replies: nestedReplies[index] ? nestedReplies[index].replies : [],
+          })),
+        };
+      };
+
+      const commentsWithNestedReplies = await Promise.all(
+        data.items.map(fetchNestedComments)
+      );
+      setComments(commentsWithNestedReplies);
     } catch (err) {
       setError(err.message);
     }
@@ -117,6 +136,48 @@ const LiferayFoldersDocuments = () => {
       setError(err.message);
     }
   };
+
+    // Post a reply to a comment
+    const postReply = async (parentCommentId) => {
+      if (!replyText.trim()) return;
+      try {
+        const response = await fetch(
+          `/o/headless-delivery/v1.0/comments/${parentCommentId}/comments`,
+          {
+            method: "POST",
+            headers,
+            body: JSON.stringify({ text: replyText }),
+          }
+        );
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const newReply = await response.json();
+    
+        // Add the new reply dynamically
+        const updateNestedReplies = (comments) => {
+          return comments.map((comment) => {
+            if (comment.id === parentCommentId) {
+              return {
+                ...comment,
+                replies: [...(comment.replies || []), newReply],
+              };
+            }
+            if (comment.replies && comment.replies.length > 0) {
+              return {
+                ...comment,
+                replies: updateNestedReplies(comment.replies),
+              };
+            }
+            return comment;
+          });
+        };
+    
+        setComments((prevComments) => updateNestedReplies(prevComments));
+        setReplyCommentId(null);
+        setReplyText("");
+      } catch (err) {
+        setError(err.message);
+      }
+    };
 
   const handleFolderChange = (event) => {
     const folderId = event.target.value;
@@ -143,35 +204,79 @@ const LiferayFoldersDocuments = () => {
     setComments([]);
   };
 
-  // Updated renderComments logic
-  const renderComments = (comments) =>
-    comments.map((comment) => (
+  const handleEditDocument = (doc) => {
+    console.log('Editing document:', doc);
+  };
+  
+  const handleViewHistory = (doc) => {
+    console.log('Viewing history for document:', doc);
+  };
+  const handleEditDownload = (doc) => {
+    const domainName = "https://gaurs.giksindia.com/"; // Replace with your actual domain or base URL
+  
+    if (doc.contentUrl) {
+      // Build the full URL
+      const fullUrl = doc.contentUrl.startsWith("http") ? doc.contentUrl : `${domainName}${doc.contentUrl}`;
+      
+      const link = document.createElement("a");
+      link.href = fullUrl;
+      link.download = doc.originalFileName || "document"; // Use the document title or a fallback name
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+  
+      console.log(`Downloading document: ${fullUrl}`);
+    } else {
+      console.log("Download URL is not available for this document.");
+    }
+  };
+  
+  
+
+ // Render comments recursively with Reply functionality
+  const renderComments = (comments) => {
+    return comments.map((comment) => (
       <li key={comment.id}>
-        <strong>
-          {comment.creator.givenName} {comment.creator.familyName}
-        </strong>
-        <p>{typeof comment.text === "string" ? comment.text : "Invalid comment text"}</p>
+        <div>
+          <strong>
+            {comment.creator.givenName} {comment.creator.familyName}
+          </strong>
+          <p>{comment.text}</p>
+          <button
+            onClick={() => {
+              setReplyCommentId(comment.id);
+              setReplyText("");
+            }}
+          >
+            Reply
+          </button>
+        </div>
+        {replyCommentId === comment.id && (
+          <div style={{ marginLeft: "20px" }}>
+            <textarea
+              value={replyText}
+              onChange={(e) => setReplyText(e.target.value)}
+              placeholder="Write your reply"
+              style={{ display: "block", width: "100%", marginBottom: "10px" }}
+            />
+            <button onClick={() => postReply(comment.id)}>Post Reply</button>
+          </div>
+        )}
         {comment.replies && comment.replies.length > 0 && (
-          <ul style={{ marginLeft: "20px" }}>{renderComments(comment.replies)}</ul>
+          <ul style={{ marginLeft: "20px" }}>
+            {renderComments(comment.replies)}
+          </ul>
         )}
       </li>
     ));
-    const handleEditDocument = (doc) => {
-      console.log('Editing document:', doc);
-    };
-    
-    const handleViewHistory = (doc) => {
-      console.log('Viewing history for document:', doc);
-    };
-    const handleEditDownload = (doc) => {
-      console.log('Viewing history for document:', doc);
-    };
+  };
     
 
   if (error) return <p>Error: {error}</p>;
 
   return (
     <div className="outer-side-drop">
+       <h5>Total Document Entries -{documents.length}</h5>
       <div className="enhanced-select-container">
         <div className="enhanced-folder-dropdown">
           <label>Folder:</label>
@@ -208,7 +313,6 @@ const LiferayFoldersDocuments = () => {
       </div>
 
       <div>
-  <h4>Documents</h4>
   {documents.length > 0 ? (
     <DataTableExtensions
       columns={[
@@ -221,11 +325,13 @@ const LiferayFoldersDocuments = () => {
           name: 'Document Name',
           selector: (row) => row.title || 'Untitled Document',
           sortable: true,
+          fixed: true,
         },
         {
           name: 'Document Version',
           selector: (row) => row.version || extractVersion(row.contentUrl),
           sortable: true,
+          fixed: true,
         },
         {
           name: 'Creator Name',
@@ -249,8 +355,11 @@ const LiferayFoldersDocuments = () => {
         },
         {
           name: 'Action',
+          style: {
+            flexGrow: '1',
+            },
           cell: (row) => (
-            <div style={{ display: 'flex' }}>
+            <div style={{ display: 'flex'}}>
                     <button
         type="button"
         className="view-here"

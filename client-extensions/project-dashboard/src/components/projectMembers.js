@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
+import DataTable from "react-data-table-component";
 
 const UserAccounts = () => {
   const [userAccounts, setUserAccounts] = useState([]);
-  const [selectedUserId, setSelectedUserId] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -33,47 +33,62 @@ const UserAccounts = () => {
     fetchData();
   }, []);
 
-  const handleUserSelect = (e) => {
-    setSelectedUserId(e.target.value); // Capture the selected user ID
-  };
-
-  const selectedUser = userAccounts.find(
-    (user) => user.id.toString() === selectedUserId
-  ); // Match ID as a string
+  // Define columns for the DataTable
+  const columns = [
+    {
+      name: 'S. No',
+      selector: (row, index) => index + 1,
+      sortable: true,
+    },
+    {
+      name: "Name",
+      selector: (row) => row.name,
+      sortable: true,
+    },
+    {
+      name: "Email",
+      selector: (row) => row.emailAddress,
+      sortable: true,
+    },
+    {
+      name: "Date Created",
+      selector: (row) => new Date(row.dateCreated).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      }),
+      sortable: true,
+    },    
+    {
+      name: "Role",
+      cell: (row) => {
+        if (row.roleBriefs && row.roleBriefs.length > 0) {
+          // Filter out "User" and join role names with commas
+          const roles = row.roleBriefs
+            .filter((role) => role.name !== "User")
+            .map((role) => role.name)
+            .join(", ");
+          return roles || "No roles assigned"; // Return "No roles assigned" if no valid roles
+        }
+        return "No roles assigned"; // Default message if roleBriefs is empty or undefined
+      },
+      sortable: false,
+    }
+    
+  ];
 
   if (error) return <p>Error: {error}</p>;
 
   return (
     <div className="user-accounts-container">
-      <h1 className="user-accounts-title">Select a User</h1>
-
-      <div className="dropdown-container">
-        <select
-          id="userDropdown"
-          className="user-dropdown"
-          onChange={handleUserSelect}
-          defaultValue=""
-        >
-          <option value="" disabled>
-            Choose a user
-          </option>
-          {userAccounts.map((user) => (
-            <option key={user.id} value={user.id}>
-              {user.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {selectedUser && (
-        <div className="selected-user-info">
-          <h2 className="selected-user-title">Selected User Details</h2>
-          <p className="user-email">Email: {selectedUser.emailAddress}</p>
-        </div>
-      )}
-      <div className="add-user-button-container">
-        <button className="commonButton mt-3">Add User</button>
-      </div>
+      <DataTable
+        title="User Accounts"
+        columns={columns}
+        data={userAccounts}
+        pagination
+        highlightOnHover
+        striped
+      />
     </div>
   );
 };

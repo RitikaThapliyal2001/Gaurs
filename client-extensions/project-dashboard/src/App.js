@@ -10,6 +10,8 @@ import 'react-quill/dist/quill.snow.css';
 import ProjectMembers from './components/projectMembers';
 import LiferayFoldersDocuments from './components/document';
 import DatePicker, { DateObject } from "react-multi-date-picker";
+import EnhancedFolderDropdown from './components/connected';
+
 export default function App() {
   
   const [value, setValue] = useState('');
@@ -29,12 +31,12 @@ export default function App() {
     <div className="container-fluid">
       <section className="caseSec">
         <div className="row mb-4">
-          <div className="col-md-5">
+          <div className="col-md-3">
             <h2 className="caseheading">
             Passport Studios
             </h2>
           </div>
-          <div className="col-lg-4">
+          <div className="col-lg-6">
             <div className="casegrey">
               <span className="casebar">
                 <span>
@@ -482,7 +484,7 @@ export default function App() {
                 </div>
                 <div className={`activityFormWrapper mt-3`}>
                   <div className="documentReviewWrapper">
-                    <h6>John Doe</h6>
+                    <h6>Gaur Admin</h6>
                     <div className="timestampWrapper">
                       <span className="timestamp">
                         <CalendarIcon color="#898989"/>
@@ -498,13 +500,13 @@ export default function App() {
                   <div className="d-flex flex-wrap gap-4">
                   <div className="documentWrapper">
                     <h2 className="mb-1">Added Attachment</h2>
-                    <p className="mb-1">GST APL-02 (2).pdf</p>
+                    <p className="mb-1">Drawing Document (2).pdf</p>
                   </div>
                 </div>
                 </div>
                 <div className={`activityFormWrapper mt-3`}>
                   <div className="documentReviewWrapper">
-                    <h6>John Doe</h6>
+                    <h6>Arjun Rawat </h6>
                     <div className="timestampWrapper">
                       <span className="timestamp">
                         <CalendarIcon color="#898989"/>
@@ -520,59 +522,7 @@ export default function App() {
                   <div className="d-flex flex-wrap gap-4">
                   <div className="documentWrapper">
                     <h2 className="mb-1">Added Attachment</h2>
-                    <p className="mb-1">GST APL-02 (2).pdf</p>
-                  </div>
-                </div>
-                </div>
-                <div className={`activityFormWrapper mt-3`}>
-                  <div className="documentReviewWrapper">
-                    <h6>John Doe</h6>
-                    <div className="timestampWrapper">
-                      <span className="timestamp">
-                        <CalendarIcon color="#898989"/>
-                        <span>10-09-2024</span>
-                      </span>
-                      <span className="timestamp">
-                        <CalendarIcon color="#898989"/>
-                        <span>12:41</span>
-                      </span>
-                    </div>
-                  </div>
-                  <hr className="horizontalRow"/>
-                  <div className="d-flex flex-wrap gap-4">
-                  <div className="documentWrapper">
-                    <h2 className="mb-1">Added Attachment</h2>
-                    <p className="mb-1">GST APL-02 (2).pdf</p>
-                  </div>
-                  <div className="documentWrapper">
-                    <h2 className="mb-1">Added Attachment</h2>
-                    <p className="mb-1">GST APL-02 (2).pdf</p>
-                  </div>
-                  <div className="documentWrapper">
-                    <h2 className="mb-1">Added Attachment</h2>
-                    <p className="mb-1">GST APL-02 (2).pdf</p>
-                  </div>
-                </div>
-                </div>
-                <div className={`activityFormWrapper mt-3`}>
-                  <div className="documentReviewWrapper">
-                    <h6>John Doe</h6>
-                    <div className="timestampWrapper">
-                      <span className="timestamp">
-                        <CalendarIcon color="#898989"/>
-                        <span>10-09-2024</span>
-                      </span>
-                      <span className="timestamp">
-                        <CalendarIcon color="#898989"/>
-                        <span>17:26</span>
-                      </span>
-                    </div>
-                  </div>
-                  <hr className="horizontalRow"/>
-                  <div className="d-flex flex-wrap gap-4">
-                  <div className="documentWrapper">
-                    <h2 className="mb-1">Added Attachment</h2>
-                    <p className="mb-1">GST APL-02 (2).pdf</p>
+                    <p className="mb-1">RGI APL-02 (2).pdf</p>
                   </div>
                 </div>
                 </div>
@@ -594,9 +544,60 @@ export default function App() {
               {/* new tabs content */}
               
               <div class="tab-pane fade" id="pills-notes" role="tabpanel" aria-labelledby="pills-notes-tab" tabindex="0">
-              <ReactQuill theme='snow' value={value} onChange={setValue} modules={modules} />
+                <div className="activityFormWrapper">
+                  <ReactQuill theme='snow' value={value} onChange={setValue} modules={modules} />
+                  <form>
+                    <button type="button" className="commonButton btn mt-5">Submit </button>
+                  </form>
+                </div>
+                <div className={`activityFormWrapper mt-3`}>
+                  <div className="documentReviewWrapper">
+                    <h6>Gaur Admin</h6>
+                    <div className="timestampWrapper">
+                      <span className="timestamp">
+                        <CalendarIcon color="#898989"/>
+                        <span>10-09-2024</span>
+                      </span>
+                      <span className="timestamp">
+                        <CalendarIcon color="#898989"/>
+                        <span>12:41</span>
+                      </span>
+                    </div>
+                  </div>
+                  <hr className="horizontalRow"/>
+                  <div className="d-flex flex-wrap gap-4">
+                  <div className="documentWrapper">
+                    <h2 className="mb-1">Added Attachment</h2>
+                    <p className="mb-1">Drawing Document (2).pdf</p>
+                  </div>
+                </div>
+                </div>
+                <div className={`activityFormWrapper mt-3`}>
+                  <div className="documentReviewWrapper">
+                    <h6>Arjun Rawat </h6>
+                    <div className="timestampWrapper">
+                      <span className="timestamp">
+                        <CalendarIcon color="#898989"/>
+                        <span>10-09-2024</span>
+                      </span>
+                      <span className="timestamp">
+                        <CalendarIcon color="#898989"/>
+                        <span>12:41</span>
+                      </span>
+                    </div>
+                  </div>
+                  <hr className="horizontalRow"/>
+                  <div className="d-flex flex-wrap gap-4">
+                  <div className="documentWrapper">
+                    <h2 className="mb-1">Added Attachment</h2>
+                    <p className="mb-1">RGI APL-02 (2).pdf</p>
+                  </div>
+                </div>
+                </div>
               </div>
+              
               <div class="tab-pane fade" id="pills-to-dos" role="tabpanel" aria-labelledby="pills-to-dos-tab" tabindex="0">
+              <div className="activityFormWrapper">
                 <h4>Create To-dos</h4>
               <ReactQuill theme='snow' value={value} onChange={setValue} modules={modules} />
                 <div className="to-dos-outer">
@@ -626,12 +627,15 @@ export default function App() {
                   </div>
                 </div>
                 </div>
-                <div className="date-picker-outer">
-                  <h5>Please Select the due Date</h5>
+                <div class="d-flex flex-column">
+                  <label>Please Select the due Date</label>
               <DatePicker value={dateValue} onChange={setDateValue} range dateSeparator=' to '/>
               </div>
               </div>
-              <div class="tab-pane fade" id="pills-connected" role="tabpanel" aria-labelledby="pills-connected-tab" tabindex="0">connected</div>
+              </div>
+              <div class="tab-pane fade" id="pills-connected" role="tabpanel" aria-labelledby="pills-connected-tab" tabindex="0">
+                <EnhancedFolderDropdown />
+              </div>
               
               <div class="tab-pane fade" id="pills-timesheet" role="tabpanel" aria-labelledby="pills-timesheet-tab" tabindex="0">timesheet</div>
               <div class="tab-pane fade" id="pills-expenses" role="tabpanel" aria-labelledby="pills-expenses-tab" tabindex="0">expenses</div>
