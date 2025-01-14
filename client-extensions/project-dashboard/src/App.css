@@ -11,7 +11,7 @@
     margin: 0;
 }
 .casebar{
-    background:#7755FF;
+    background:#1D0093;
     padding:2px;
     font-family: "Inter", sans-serif;
     font-size: 16px;
@@ -444,6 +444,120 @@ color:#D9D9D9;
 #addConsultantModal .btn-primary:hover {
     background-color: #0056b3;
 }
+.data-table-extensions{
+  display: none !important;
+}
+/* General styles for comments */
+.comment-item {
+  margin-bottom: 20px;
+  padding: 15px;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  background-color: #ffffff;
+  list-style: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Header: Author and timestamp */
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.comment-author {
+  font-size: 15px;
+    font-weight: 500;
+    color: #95a5a6;
+}
+
+.comment-time {
+  font-size: 12px;
+  color: #95a5a6;
+}
+
+/* Comment text */
+.comment-text {
+  font-size: 15px;
+    color: #34495e;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+/* Buttons: Reply and Post Reply */
+.reply-btn,
+.post-reply-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #3498db; /* Eye-pleasing blue */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reply-btn:hover,
+.post-reply-btn:hover {
+  background-color: #2980b9;
+}
+
+.reply-btn:active,
+.post-reply-btn:active {
+  background-color: #1c598a;
+}
+
+/* Reply box */
+.reply-box {
+  margin-top: 10px;
+  padding-left: 20px;
+  border-left: 3px solid #3498db;
+}
+
+.reply-textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #e6e6e6;
+  border-radius: 5px;
+  resize: none;
+  margin-bottom: 10px;
+  outline: none;
+  background-color: #f7f9fa;
+}
+
+.reply-textarea:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 4px rgba(52, 152, 219, 0.5);
+}
+
+/* Nested replies */
+.comment-replies {
+  list-style: none;
+  padding-left: 20px;
+  margin-top: 15px;
+  border-left: 2px solid #e6e6e6;
+}
+
+/* Hover effect for each comment block */
+.comment-item:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .comment-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .comment-time {
+    margin-top: 4px;
+  }
+}
+
   
   
   

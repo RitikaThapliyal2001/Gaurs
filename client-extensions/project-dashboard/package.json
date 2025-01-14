@@ -26,6 +26,9 @@
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
+    "globals": {
+      "Liferay": true
+    },
     "extends": [
       "react-app",
       "react-app/jest"

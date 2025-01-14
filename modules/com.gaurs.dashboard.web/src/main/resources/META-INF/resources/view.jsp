@@ -506,10 +506,10 @@
                         Archived Projects
                     </h2>
                     <ul>
-                        <li><a href="/project-dashboard">Project 1</a></li>
-                        <li><a href="/project-dashboard">Project 2</a></li>
-                        <li><a href="/project-dashboard">Project 3</a></li>
-                        <li><a href="/project-dashboard">Project 4</a></li>
+                        <li><a href="/project-dashboard">Gaur Global Village</a></li>
+                        <li><a href="/project-dashboard">16th Parkview </a></li>
+                        <li><a href="/project-dashboard">Gaur Valerio</a></li>
+                        <li><a href="/project-dashboard">Gaur Saundaryam</a></li>
                     </ul>
                 </div>
             </div>
