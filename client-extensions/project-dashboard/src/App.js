@@ -11,6 +11,9 @@ import ProjectMembers from './components/projectMembers';
 import LiferayFoldersDocuments from './components/document';
 import DatePicker, { DateObject } from "react-multi-date-picker";
 import EnhancedFolderDropdown from './components/connected';
+import AddTimesheet from './components/AddTimesheet';
+import ExpenseAll from './components/AllExpenses';
+
 
 export default function App() {
   
@@ -204,7 +207,7 @@ export default function App() {
                     aria-expanded="false"
                     aria-controls="collapseThree"
                   >
-                    Specification
+                    Project Details
                   </button>
                 </h2>
                 <div
@@ -354,54 +357,6 @@ export default function App() {
                                         required
                                     ></textarea>
                                 </div>
-                                <div className="mb-3">
-                                    <label htmlFor="propertyLocation" className="form-label">
-                                        Preferred Property Location
-                                    </label>
-                                    <select
-                                        className="form-select"
-                                        id="propertyLocation"
-                                        required
-                                    >
-                                        <option value="" disabled selected>
-                                            Select location
-                                        </option>
-                                        <option value="Noida">Noida</option>
-                                        <option value="Ghaziabad">Ghaziabad</option>
-                                        <option value="Greater Noida">Greater Noida</option>
-                                        <option value="Delhi">Delhi</option>
-                                    </select>
-                                </div>
-                                <div className="mb-3">
-                                    <label htmlFor="budgetRange" className="form-label">
-                                        Budget Range
-                                    </label>
-                                    <input
-                                        type="number"
-                                        className="form-control"
-                                        id="budgetRange"
-                                        placeholder="Enter your budget (in INR)"
-                                        required
-                                    />
-                                </div>
-                                <div className="mb-3">
-                                    <label htmlFor="propertyType" className="form-label">
-                                        Property Type
-                                    </label>
-                                    <select
-                                        className="form-select"
-                                        id="propertyType"
-                                        required
-                                    >
-                                        <option value="" disabled selected>
-                                            Select property type
-                                        </option>
-                                        <option value="Residential">Residential</option>
-                                        <option value="Commercial">Commercial</option>
-                                        <option value="Industrial">Industrial</option>
-                                        <option value="Land">Land</option>
-                                    </select>
-                                </div>
                                 <div className="text-end">
                                     <button type="submit" className="btn btn-primary">
                                         Save Consultant
@@ -417,8 +372,11 @@ export default function App() {
                 </div>
               </div>
               <div className="card-body border-light">
-                <p className="caseBodyGrey">No Consultant were added.</p>
-              </div>
+              <p><strong>Rameet Jain</strong> - Administrator</p>
+              <p><strong>Priyanka Johar</strong> - Structure</p>
+              <p><strong>Pankaj Chaddah</strong> - Architecture</p>
+            </div>
+
             </div>
             <div className="card px-0 mb-4">
             <div className="caseCard">
@@ -427,7 +385,12 @@ export default function App() {
                 </div>
               </div>
               <div className="card-body border-light">
-                <p className="caseBodyGrey">No Important Dates</p>
+              <p><strong>January 8, 2025:</strong> New Project Launch</p>
+              <p><strong>March 15, 2025:</strong> Company Annual Meeting</p>
+              <p><strong>June 1, 2025:</strong> Team Performance Review</p>
+              <p><strong>September 20, 2025:</strong> Product Update Release</p>
+              <p><strong>November 10, 2025:</strong> Marketing Campaign Start</p>
+
               </div>
             </div>
           </div>
@@ -443,13 +406,13 @@ export default function App() {
                 <button className="nav-link" id="pills-Documents-tab" data-bs-toggle="pill" data-bs-target="#pills-Documents" type="button" role="tab" aria-controls="pills-Documents" aria-selected="false"><Document/>Documents</button>
               </li>
               {/* Other new tabs */}
-              <li class="nav-item" role="presentation">
-                <button className="nav-link" id="pills-notes-tab" data-bs-toggle="pill" data-bs-target="#pills-notes" type="button" role="tab" aria-controls="pills-notes" aria-selected="false"><Notes/>Notes</button>
-              </li>
+              {/* <li class="nav-item" role="presentation">
+                <button className="nav-link" id="pills-notes-tab" data-bs-toggle="pill" data-bs-target="#pills-notes" type="button" role="tab" aria-controls="pills-notes" aria-selected="false"><Notes/>Note sheet </button>
+              </li> */}
               <li class="nav-item" role="presentation">
                 <button className="nav-link" id="pills-to-dos-tab" data-bs-toggle="pill" data-bs-target="#pills-to-dos" type="button" role="tab" aria-controls="pills-to-dos" aria-selected="false"><Court4/>To-Dos</button>
               </li>
-              <li class="nav-item" role="presentation">
+              {/* <li class="nav-item" role="presentation">
                 <button className="nav-link" id="pills-connected-tab" data-bs-toggle="pill" data-bs-target="#pills-connected" type="button" role="tab" aria-controls="pills-connected" aria-selected="false"><Connected/>Connected</button>
               </li>
               <li class="nav-item" role="presentation">
@@ -457,7 +420,7 @@ export default function App() {
               </li>
               <li class="nav-item" role="presentation">
                 <button className="nav-link" id="pills-expenses-tab" data-bs-toggle="pill" data-bs-target="#pills-expenses" type="button" role="tab" aria-controls="pills-expenses" aria-selected="false"><Expenses/>Expenses</button>
-              </li>
+              </li> */}
             </ul>
             <div className="tab-content" id="pills-tabContent">
               <div className="tab-pane fade show active" id="pills-activity" role="tabpanel" aria-labelledby="pills-activity-tab" tabindex="0">
@@ -479,7 +442,7 @@ export default function App() {
                         </div>
                       </div>
                     </div>
-                    <button type="button" className="commonButton btn mt-5">Submit </button>
+                    <button type="button" className="commonButton btn mt-3">Submit </button>
                   </form>
                 </div>
                 <div className={`activityFormWrapper mt-3`}>
@@ -547,7 +510,7 @@ export default function App() {
                 <div className="activityFormWrapper">
                   <ReactQuill theme='snow' value={value} onChange={setValue} modules={modules} />
                   <form>
-                    <button type="button" className="commonButton btn mt-5">Submit </button>
+                    <button type="button" className="commonButton btn mt-3">Submit </button>
                   </form>
                 </div>
                 <div className={`activityFormWrapper mt-3`}>
@@ -631,14 +594,19 @@ export default function App() {
                   <label>Please Select the due Date</label>
               <DatePicker value={dateValue} onChange={setDateValue} range dateSeparator=' to '/>
               </div>
+              <button type="button" className="commonButton btn mt-3">Submit </button>
               </div>
               </div>
-              <div class="tab-pane fade" id="pills-connected" role="tabpanel" aria-labelledby="pills-connected-tab" tabindex="0">
+              {/* <div class="tab-pane fade" id="pills-connected" role="tabpanel" aria-labelledby="pills-connected-tab" tabindex="0">
                 <EnhancedFolderDropdown />
               </div>
               
-              <div class="tab-pane fade" id="pills-timesheet" role="tabpanel" aria-labelledby="pills-timesheet-tab" tabindex="0">timesheet</div>
-              <div class="tab-pane fade" id="pills-expenses" role="tabpanel" aria-labelledby="pills-expenses-tab" tabindex="0">expenses</div>
+              <div class="tab-pane fade" id="pills-timesheet" role="tabpanel" aria-labelledby="pills-timesheet-tab" tabindex="0">
+               <AddTimesheet />
+              </div>
+              <div class="tab-pane fade" id="pills-expenses" role="tabpanel" aria-labelledby="pills-expenses-tab" tabindex="0">
+                <ExpenseAll />
+              </div> */}
             </div>
             </div>
         </div>

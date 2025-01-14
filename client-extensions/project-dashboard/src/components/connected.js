@@ -7,28 +7,28 @@ const EnhancedFolderDropdown = () => {
   const projects = [
     { 
       name: "Passport Studios", 
-      owner: "John Doe", 
+      owner: "Arjun Rawat", 
       date: "2023-05-12", 
       title: "Luxury Apartments", 
       description: "A premium residential project with modern amenities." 
     },
     { 
       name: "Gaur Aero Heights", 
-      owner: "Jane Smith", 
+      owner: "Akhilesh Negi", 
       date: "2022-11-08", 
       title: "Commercial Towers", 
       description: "State-of-the-art commercial spaces near the airport." 
     },
     { 
       name: "Trecento Residences", 
-      owner: "Michael Johnson", 
+      owner: "Nitin Dwivedi ", 
       date: "2021-07-21", 
       title: "Exclusive Villas", 
       description: "Luxury villas with private pools and gardens." 
     },
     { 
       name: "Gaur City", 
-      owner: "Emily Davis", 
+      owner: "Saurav Kumar", 
       date: "2020-02-14", 
       title: "Integrated Township", 
       description: "A self-sufficient township with residential and commercial spaces." 
@@ -51,6 +51,7 @@ const EnhancedFolderDropdown = () => {
   return (
     <>
       {/* Dropdown Section */}
+      <div class="activityFormWrapper">
       <div className="enhanced-folder-dropdown">
         <label htmlFor="project-select">Related To:</label>
         <select 
@@ -78,6 +79,7 @@ const EnhancedFolderDropdown = () => {
           />
         </div>
       )}
+      </div>
     </>
   );
 };

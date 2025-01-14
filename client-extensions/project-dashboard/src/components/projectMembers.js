@@ -13,7 +13,7 @@ const UserAccounts = () => {
         const response = await fetch(url, {
           method: "GET",
           headers: {
-            Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@2024"), // Replace with your credentials
+            Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@123"), // Replace with your credentials
             "Content-Type": "application/json",
             Accept: "application/json",
           },
@@ -58,7 +58,7 @@ const UserAccounts = () => {
         day: "numeric",
       }),
       sortable: true,
-    },    
+    },
     {
       name: "Role",
       cell: (row) => {
@@ -73,23 +73,34 @@ const UserAccounts = () => {
         return "No roles assigned"; // Default message if roleBriefs is empty or undefined
       },
       sortable: false,
+    },
+    {
+      name: "Department",
+      cell: (row) => row.department || "N/A", // Replace "N/A" with hardcoded values if needed
+      sortable: true,
     }
-    
   ];
 
   if (error) return <p>Error: {error}</p>;
 
   return (
     <div className="user-accounts-container">
-      <DataTable
-        title="User Accounts"
-        columns={columns}
-        data={userAccounts}
-        pagination
-        highlightOnHover
-        striped
-      />
-    </div>
+  <div className="header-container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+    <h4>Project Members</h4>
+    <button className="commonButton btn">Add Member</button>
+  </div>
+  <DataTable
+    columns={columns}
+    data={userAccounts.map((user) => ({
+      ...user,
+      department: "Planning", // Replace "Planning" with any hardcoded value or logic for assigning departments
+    }))}
+    pagination
+    highlightOnHover
+    striped
+  />
+</div>
+
   );
 };
 

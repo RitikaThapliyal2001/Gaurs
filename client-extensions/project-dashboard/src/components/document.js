@@ -18,7 +18,7 @@ const LiferayFoldersDocuments = () => {
   const [replyCommentId, setReplyCommentId] = useState(null); // Track comment being replied to
   const [replyText, setReplyText] = useState(""); // Track reply input
 
-   const headers = {
+  const headers = {
     "Content-Type": "application/json",
     'x-csrf-token': Liferay.authToken,
     Accept: "application/json",
@@ -216,7 +216,7 @@ const LiferayFoldersDocuments = () => {
   
     if (doc.contentUrl) {
       // Build the full URL
-      const fullUrl = doc.contentUrl.startsWith("http") ? doc.contentUrl : `${domainName}${doc.contentUrl}`;
+      const fullUrl = doc.contentUrl;
       
       const link = document.createElement("a");
       link.href = fullUrl;
@@ -234,43 +234,53 @@ const LiferayFoldersDocuments = () => {
   
 
  // Render comments recursively with Reply functionality
-  const renderComments = (comments) => {
-    return comments.map((comment) => (
-      <li key={comment.id}>
-        <div>
-          <strong>
+ const renderComments = (comments) => {
+  return comments.map((comment) => (
+    <li key={comment.id} className="comment-item">
+      <div className="comment-content">
+        <div className="comment-header">
+          <strong className="comment-author">
             {comment.creator.givenName} {comment.creator.familyName}
           </strong>
-          <p>{comment.text}</p>
-          <button
-            onClick={() => {
-              setReplyCommentId(comment.id);
-              setReplyText("");
-            }}
-          >
-            Reply
+          <span className="comment-time">Just now</span>
+        </div>
+        <p className="comment-text">
+          {comment.text.replace(/<\/?[^>]+(>|$)/g, "")}
+        </p>
+        <button
+          className="reply-btn"
+          onClick={() => {
+            setReplyCommentId(comment.id);
+            setReplyText("");
+          }}
+        >
+          Reply
+        </button>
+      </div>
+
+      {replyCommentId === comment.id && (
+        <div className="reply-box">
+          <textarea
+            className="reply-textarea"
+            value={replyText}
+            onChange={(e) => setReplyText(e.target.value)}
+            placeholder="Write your reply..."
+          />
+          <button className="post-reply-btn" onClick={() => postReply(comment.id)}>
+            Post Reply
           </button>
         </div>
-        {replyCommentId === comment.id && (
-          <div style={{ marginLeft: "20px" }}>
-            <textarea
-              value={replyText}
-              onChange={(e) => setReplyText(e.target.value)}
-              placeholder="Write your reply"
-              style={{ display: "block", width: "100%", marginBottom: "10px" }}
-            />
-            <button onClick={() => postReply(comment.id)}>Post Reply</button>
-          </div>
-        )}
-        {comment.replies && comment.replies.length > 0 && (
-          <ul style={{ marginLeft: "20px" }}>
-            {renderComments(comment.replies)}
-          </ul>
-        )}
-      </li>
-    ));
-  };
-    
+      )}
+
+      {comment.replies && comment.replies.length > 0 && (
+        <ul className="comment-replies">
+          {renderComments(comment.replies)}
+        </ul>
+      )}
+    </li>
+  ));
+};
+
 
   if (error) return <p>Error: {error}</p>;
 
@@ -466,7 +476,7 @@ const LiferayFoldersDocuments = () => {
               placeholder="Add a comment"
             />
             <button
-              className="btn btn-primary mt-2"
+              className="reply-btn mt-2"
               onClick={() => postComment(selectedDocument?.id)}
             >
               Post Comment
