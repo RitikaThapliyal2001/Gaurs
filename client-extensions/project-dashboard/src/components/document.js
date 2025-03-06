@@ -11,6 +11,10 @@ const LiferayFoldersDocuments = () => {
   const [selectedFolder, setSelectedFolder] = useState(null);
   const [selectedSubfolder, setSelectedSubfolder] = useState(null);
   const [error, setError] = useState(null);
+  const [documentHistory, setDocumentHistory] = useState([]);
+  const [showHistoryModal, setShowHistoryModal] = useState(false);
+  
+
 
   const [selectedDocument, setSelectedDocument] = useState(null); // For popup
   const [comments, setComments] = useState([]); // Comments for the selected document
@@ -23,7 +27,6 @@ const LiferayFoldersDocuments = () => {
     'x-csrf-token': Liferay.authToken,
     Accept: "application/json",
   };
-
   const extractVersion = (contentUrl) => {
     try {
       const urlParams = new URLSearchParams(contentUrl.split("?")[1]);
@@ -208,9 +211,26 @@ const LiferayFoldersDocuments = () => {
     console.log('Editing document:', doc);
   };
   
-  const handleViewHistory = (doc) => {
-    console.log('Viewing history for document:', doc);
+  const handleViewHistory = async (doc) => {
+    try {
+      const response = await fetch(
+        `https://gaurs.giksindia.com/api/jsonws/dlfileversion/get-file-versions/file-entry-id/${doc.id}/status/-1`,
+        { method: 'GET', headers }
+      );
+  
+      if (!response.ok) {
+        throw new Error(`Failed to fetch history: ${response.statusText}`);
+      }
+  
+      const historyData = await response.json();
+      setDocumentHistory(historyData);  // Store history data
+      setShowHistoryModal(true);  // Open modal
+    } catch (error) {
+      console.error('Error fetching document history:', error);
+    }
   };
+  
+  
   const handleEditDownload = (doc) => {
     const domainName = "https://gaurs.giksindia.com/"; // Replace with your actual domain or base URL
   
@@ -487,6 +507,41 @@ const LiferayFoldersDocuments = () => {
     </div>
   </div>
 </div>
+{showHistoryModal && (
+  <div className="history-modal-overlay">
+    <div className="history-modal">
+      {/* Header */}
+      <div className="history-modal-header">
+        <h3>📜 Document History</h3>
+        <button className="history-close-btn" onClick={() => setShowHistoryModal(false)}>×</button>
+      </div>
+
+      {/* Modal Body */}
+      <div className="history-modal-body">
+        {documentHistory.length > 0 ? (
+          <ul className="history-list">
+            {documentHistory.map((entry, index) => (
+              <li key={index} className="history-item">
+                <div><strong>Version:</strong> {entry.version}</div>
+                <div><strong>Created Date:</strong> {entry.createDate}</div>
+                <div><strong>Status:</strong> {entry.status}</div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="no-history">No history available</p>
+        )}
+      </div>
+
+      {/* Footer */}
+      <div className="history-modal-footer">
+        <button className="history-close-btn-footer" onClick={() => setShowHistoryModal(false)}>Close</button>
+      </div>
+    </div>
+  </div>
+)}
+
+
     </div>
   );
 };

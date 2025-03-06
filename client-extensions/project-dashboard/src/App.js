@@ -60,7 +60,10 @@ export default function App() {
               </span>
               <span className="casespan">
                 <CalendarIcon />
-                <h2 className="casecal">Project Documents</h2>
+                <a href="/workflow-approval" className="" target='_blank' style={{ textDecoration: 'none' }}>
+                  <h2 className="casecal" style={{ margin: 0, padding: 0,}}>Pending Documents</h2>
+                </a>
+
               </span>
             </div>
           </div>
