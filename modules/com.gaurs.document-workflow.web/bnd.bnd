@@ -1,0 +1,7 @@
+Bundle-Name: com.gaurs.document-workflow.web
+Bundle-SymbolicName: com.gaurs.document.workflow.web
+Bundle-Version: 1.0.0
+Export-Package: com.gaurs.document.workflow.web.constants
+Provide-Capability:\
+	liferay.language.resources;\
+		resource.bundle.base.name="content.Language"
