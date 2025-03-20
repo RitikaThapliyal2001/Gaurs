@@ -1,7 +1,7 @@
 <%@ include file="/init.jsp" %>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <p>
-    <b><liferay-ui:message key="comguarscategoriesweb.caption"/></b>
+    <b><liferay-ui:message key="comgaurscategoriesweb.caption"/></b>
 </p>
 
 <portlet:resourceURL var="addCategoryURL" id="/add/Category"></portlet:resourceURL>
@@ -70,6 +70,7 @@
 
 <Script>
 function categoryAdd() {
+    debugger;
     var title = $("#title").val();
     var description = $("#description").val();
 
@@ -79,14 +80,14 @@ function categoryAdd() {
     }
 
     $.ajax({
-        url: "${addCategoryURL}",
-        type: "POST",
-        contentType: "application/json",  
-        data: {
-        	"<portlet:namespace/>title": title,
-        	"<portlet:namespace/>description": description,
-        },
+	    type: "POST",
+	    url: "${acquireFinalSubmit}",
+	    data: {
+	      "<portlet:namespace/>title": title,
+	      "<portlet:namespace/>description": description,
+	    },
         success: function(response) {
+            debugger;
             alert("Category Added Successfully!");
             var newRow = "<tr><td>" + title + "</td><td>" + description + "</td></tr>";
             $("#dataTable tbody").append(newRow);
@@ -98,5 +99,7 @@ function categoryAdd() {
         }
     });
 }
+
+
 
 </Script>

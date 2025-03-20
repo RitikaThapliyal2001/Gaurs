@@ -14,7 +14,6 @@ import com.mashape.unirest.http.exceptions.UnirestException;
 import org.json.JSONException;
 import org.osgi.service.component.annotations.Component;
 @Component(service = ComGaursCommonUtil.class)
-
 public class CommonUtilImpl implements ComGaursCommonUtil {
 	private static Log _log = LogFactoryUtil.getLog(CommonUtilImpl.class.getName());
 	private static String tokenValue = "";
@@ -70,10 +69,11 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	@Override
 	public void postApi(JSONObject jsonObject) {
 		getAccessToken();
+		_log.info("RESPONSE-------tokenValue---------" + tokenValue);
 		HttpResponse<String> response = null;
 		try {
 
-			response = Unirest.post(CommonsUtilApiPortletKeys.CAPTCHA_URL).header("Accept", "application/json")
+			response = Unirest.post(CommonsUtilApiPortletKeys.CATEGORY_URL).header("Accept", "application/json")
 					.header("Content-Type", "application/json").header("Authorization", "Bearer " +tokenValue)
 					.body(jsonObject.toString()).asString();
 

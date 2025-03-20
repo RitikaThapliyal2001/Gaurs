@@ -1,6 +1,6 @@
-package com.guars.categories.web.portlet;
+package com.gaurs.categories.web.portlet;
 
-import com.guars.categories.web.constants.ComGuarsCategoriesWebPortletKeys;
+import com.gaurs.categories.web.constants.ComGaursCategoriesWebPortletKeys;
 
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet;
 
@@ -16,14 +16,14 @@ import org.osgi.service.component.annotations.Component;
 		"com.liferay.portlet.display-category=category.sample",
 		"com.liferay.portlet.header-portlet-css=/css/main.css",
 		"com.liferay.portlet.instanceable=true",
-		"javax.portlet.display-name=ComGuarsCategoriesWeb",
+		"javax.portlet.display-name=ComGaursCategoriesWeb",
 		"javax.portlet.init-param.template-path=/",
 		"javax.portlet.init-param.view-template=/view.jsp",
-		"javax.portlet.name=" + ComGuarsCategoriesWebPortletKeys.COMGUARSCATEGORIESWEB,
+		"javax.portlet.name=" + ComGaursCategoriesWebPortletKeys.COMGAURSCATEGORIESWEB,
 		"javax.portlet.resource-bundle=content.Language",
 		"javax.portlet.security-role-ref=power-user,user"
 	},
 	service = Portlet.class
 )
-public class ComGuarsCategoriesWebPortlet extends MVCPortlet {
+public class ComGaursCategoriesWebPortlet extends MVCPortlet {
 }
