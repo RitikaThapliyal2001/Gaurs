@@ -1,5 +1,6 @@
 package com.guars.categories.web.portlet;
 
+//import com.gaurs.common.util.service.CommonUtilImpl;
 import com.guars.categories.web.constants.ComGuarsCategoriesWebPortletKeys;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -39,16 +40,8 @@ public class CategoriesNameDescriptionResourceCommand implements MVCResourceComm
             apiRequestJSON.put("category", title);
             apiRequestJSON.put("description", description);
 
-//            HttpResponse<String> response = Unirest.post("http://localhost:8080/o/c/categories/")
-//                    .header("Accept", "application/json")
-//                    .header("Content-Type", "application/json")
-//                    .body(apiRequestJSON.toString())
-//                    .asString();
-//
-//            JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
-//            responseJSON.put("status", response.getStatus());
-//            responseJSON.put("responseBody", response.getBody());
-     
+//           commonUtilService.postApi(jsonObject);
+            
             
             JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
             responseJSON.put("message", "Category Added Successfully!");
@@ -65,4 +58,6 @@ public class CategoriesNameDescriptionResourceCommand implements MVCResourceComm
         }
         return false;
     }
+//    @Reference
+//	private CommonUtilImpl commonUtilService;
 }

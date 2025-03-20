@@ -1,0 +1,86 @@
+package com.gaurs.common.util.service;
+
+import com.gaur.common.util.api.constants.CommonsUtilApiPortletKeys;
+import com.gaurs.common.util.api.ComGaursCommonUtil;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.Validator;
+import com.mashape.unirest.http.HttpResponse;
+import com.mashape.unirest.http.Unirest;
+import com.mashape.unirest.http.exceptions.UnirestException;
+
+import org.json.JSONException;
+import org.osgi.service.component.annotations.Component;
+@Component(service = ComGaursCommonUtil.class)
+
+public class CommonUtilImpl implements ComGaursCommonUtil {
+	private static Log _log = LogFactoryUtil.getLog(CommonUtilImpl.class.getName());
+	private static String tokenValue = "";
+
+	public static void getAccessToken() {
+		String url = "http://localhost:8080/o/oauth2/token";
+		Unirest.setTimeouts(0, 0);
+		JSONObject jsonObj = null;
+		try {
+			HttpResponse<String> response;
+			response = Unirest.post(url).header("Content-Type", "application/x-www-form-urlencoded")
+					.field("client_id", CommonsUtilApiPortletKeys.API_CLIENT_ID)
+					.field("client_secret",CommonsUtilApiPortletKeys.API_CLIENT_SECRET)
+					.field("grant_type", "client_credentials").asString();
+			try {
+				jsonObj = JSONFactoryUtil.createJSONObject(response.getBody());
+			} catch (JSONException e) {
+				e.printStackTrace();
+			} catch (com.liferay.portal.kernel.json.JSONException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			if(Validator.isNotNull(jsonObj)) {
+				tokenValue=	jsonObj.getString("access_token");
+
+			}
+		} catch (UnirestException e) {
+			e.printStackTrace();
+		}
+	}
+
+	@Override
+	public String captchaApi() {
+		try {
+			HttpResponse<String> response;
+			Unirest.setTimeouts(0, 0);
+			response = Unirest.get("http://localhost:8080/o/captcha/v1.0/captcha/challenge")
+					.header("Cookie", "GUEST_LANGUAGE_ID=en_US; JSESSIONID=C785FF0E66210C62997A87049980704F")
+					.asString();
+			JSONObject jsonObj;
+			System.out.println("token--" + response.getCode());
+			try {
+				jsonObj = JSONFactoryUtil.createJSONObject(response.getBody());
+			} catch (JSONException e) {
+			} catch (com.liferay.portal.kernel.json.JSONException e) {
+			}
+		} catch (UnirestException e) {
+
+		}
+		return null;
+	}
+
+	@Override
+	public void postApi(JSONObject jsonObject) {
+		getAccessToken();
+		HttpResponse<String> response = null;
+		try {
+
+			response = Unirest.post(CommonsUtilApiPortletKeys.CAPTCHA_URL).header("Accept", "application/json")
+					.header("Content-Type", "application/json").header("Authorization", "Bearer " +tokenValue)
+					.body(jsonObject.toString()).asString();
+
+		} catch (UnirestException e) {
+		}
+		_log.info("RESPONSE----------------" + response.getCode());
+
+	}
+
+}
