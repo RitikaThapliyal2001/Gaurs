@@ -1,0 +1,4 @@
+Bundle-Name: com.gaurs.common.util
+Bundle-SymbolicName: com.gaurs.common.util
+Bundle-Version: 1.0.0
+Export-Package: com.gaurs.common.util.api
