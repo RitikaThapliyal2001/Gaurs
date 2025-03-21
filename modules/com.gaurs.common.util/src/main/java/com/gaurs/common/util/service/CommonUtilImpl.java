@@ -1,6 +1,5 @@
 package com.gaurs.common.util.service;
 
-import com.gaur.common.util.api.constants.CommonsUtilApiPortletKeys;
 import com.gaurs.common.util.api.ComGaursCommonUtil;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -23,6 +22,7 @@ import org.osgi.service.component.annotations.Component;
 public class CommonUtilImpl implements ComGaursCommonUtil {
 	public static final String PROJECT_CREATION_URL="http://localhost:8080/o/c/projectcreations/";
 	public static final String TICKET_URL="http://localhost:8080/o/c/ticketgenerations/";
+	public static final String CATEGORY_URL="http://localhost:8080/o/c/categories/";
 	private static Log _log = LogFactoryUtil.getLog(CommonUtilImpl.class.getName());
 	public static String tokenValue = "";
 
@@ -106,12 +106,12 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	
 
 	@Override
-	public JSONArray getApi(ResourceRequest resourceRequest) {
+	public JSONArray getApi(ResourceRequest resourceRequest,String Url) {
 		getAccessToken(resourceRequest);
 		HttpResponse<String> response = null;
 		try {
 
-			response = Unirest.get(CommonsUtilApiPortletKeys.CATEGORY_URL+"?pageSize=-1").header("Accept", "application/json")
+			response = Unirest.get(Url+"?pageSize=-1").header("Accept", "application/json")
 					.header("Content-Type", "application/json").header("Authorization", "Bearer " + tokenValue)
 					.asString();
 
@@ -133,7 +133,7 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	}
 
 	@Override
-	public JSONArray patchApi(JSONObject jsonObject,long id,ResourceRequest resourceRequest) {
+	public JSONArray patchApi(JSONObject jsonObject,long id,ResourceRequest resourceRequest,String Url) {
 		getAccessToken(resourceRequest);
 		_log.info("patchApi-------tokenValue---------" + tokenValue);
 		_log.info("patchApi-------id---------" + id);
@@ -141,7 +141,7 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 		
 		try {
 
-			response = Unirest.patch(CommonsUtilApiPortletKeys.CATEGORY_URL+id).header("Accept", "application/json")
+			response = Unirest.patch(Url+id).header("Accept", "application/json")
 					.header("Content-Type", "application/json").header("Authorization", "Bearer " + tokenValue)
 					.body(jsonObject.toString()).asString();
 			_log.info("patchApi-------response---------" + response);
@@ -155,13 +155,13 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	}
 
 	@Override
-	public JSONArray deleteApi(long id,ResourceRequest resourceRequest) {
+	public JSONArray deleteApi(long id,ResourceRequest resourceRequest,String Url) {
 		getAccessToken(resourceRequest);
 		_log.info("deleteApi-------tokenValue---------" + tokenValue);
 		_log.info("deleteApi-------id---------" + id);
 		HttpResponse<String> response = null;
 		try {
-			response = Unirest.delete(CommonsUtilApiPortletKeys.CATEGORY_URL+id).header("Accept", "application/json")
+			response = Unirest.delete(Url+id).header("Accept", "application/json")
 					.header("Content-Type", "application/json").header("Authorization", "Bearer " + tokenValue)
 					.asString();
 			_log.info("deleteApi-------response---------" + response);
@@ -179,7 +179,9 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	        return PROJECT_CREATION_URL;
 	    } else if (Type != null && Type.contains("Ticket")) {
 	        return TICKET_URL;
-	    } else {
+	    }else if (Type != null && Type.contains("categories")) {
+	        return CATEGORY_URL;
+	    }else {
 	        return "Invalid URL type";  
 	    }
 	}

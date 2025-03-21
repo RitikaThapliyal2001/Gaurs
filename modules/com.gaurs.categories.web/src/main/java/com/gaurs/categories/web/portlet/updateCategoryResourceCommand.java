@@ -2,7 +2,6 @@ package com.gaurs.categories.web.portlet;
 
 import com.gaurs.categories.web.constants.ComGaursCategoriesWebPortletKeys;
 import com.gaurs.common.util.api.ComGaursCommonUtil;
-import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
@@ -35,7 +34,7 @@ public class updateCategoryResourceCommand implements MVCResourceCommand {
 		JSONObject apiRequestJSON = JSONFactoryUtil.createJSONObject();
 		apiRequestJSON.put("category", title);
 		apiRequestJSON.put("description", description);
-		commonUtilService.patchApi(apiRequestJSON, id,resourceRequest);
+		commonUtilService.patchApi(apiRequestJSON, id,resourceRequest,commonUtilService.constantsUtil("categories"));
 		return false;
 	}
 	@Reference

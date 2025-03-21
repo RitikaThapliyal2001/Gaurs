@@ -2,14 +2,11 @@ package com.gaurs.categories.web.portlet;
 
 import com.gaurs.categories.web.constants.ComGaursCategoriesWebPortletKeys;
 import com.gaurs.common.util.api.ComGaursCommonUtil;
-import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.util.HtmlUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
-
-import java.io.PrintWriter;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -37,7 +34,7 @@ public class CategoriesNameDescriptionResourceCommand implements MVCResourceComm
 			apiRequestJSON.put("category", title);
 			apiRequestJSON.put("description", description);
 			// Posting Data To Api
-			commonUtilService.postApi(apiRequestJSON,resourceRequest,"categories");
+			commonUtilService.postApi(apiRequestJSON,resourceRequest,commonUtilService.constantsUtil("categories"));
 		} catch (
 
 		Exception e) {
