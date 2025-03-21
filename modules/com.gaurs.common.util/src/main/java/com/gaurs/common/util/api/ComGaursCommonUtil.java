@@ -12,8 +12,8 @@ import javax.portlet.ResourceRequest;
 public interface ComGaursCommonUtil {
 	public String captchaApi();
 	public String postApi(JSONObject jsonObject,ResourceRequest resourceRequest,String Url);
-	public JSONArray getApi(ResourceRequest resourceRequest);
-	public JSONArray patchApi(JSONObject jsonObject, long id,ResourceRequest resourceRequest);
-	public JSONArray deleteApi(long id,ResourceRequest resourceRequest);
+	public JSONArray getApi(ResourceRequest resourceRequest,String Url);
+	public JSONArray patchApi(JSONObject jsonObject, long id,ResourceRequest resourceRequest,String Url);
+	public JSONArray deleteApi(long id,ResourceRequest resourceRequest,String Url);
 	public String constantsUtil(String tpye);
 }
