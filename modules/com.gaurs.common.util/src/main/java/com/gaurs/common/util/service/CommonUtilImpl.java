@@ -14,25 +14,34 @@ import com.mashape.unirest.http.HttpResponse;
 import com.mashape.unirest.http.Unirest;
 import com.mashape.unirest.http.exceptions.UnirestException;
 
-import java.util.ArrayList;
+import javax.portlet.ResourceRequest;
 
 import org.json.JSONException;
 import org.osgi.service.component.annotations.Component;
 
 @Component(service = ComGaursCommonUtil.class)
 public class CommonUtilImpl implements ComGaursCommonUtil {
+	public static final String PROJECT_CREATION_URL="http://localhost:8080/o/c/projectcreations/";
+	public static final String TICKET_URL="http://localhost:8080/o/c/ticketgenerations/";
 	private static Log _log = LogFactoryUtil.getLog(CommonUtilImpl.class.getName());
-	private static String tokenValue = "";
+	public static String tokenValue = "";
 
-	public static void getAccessToken() {
+	public static void getAccessToken(ResourceRequest resourceRequest) {
 		String url = "http://localhost:8080/o/oauth2/token";
 		Unirest.setTimeouts(0, 0);
 		JSONObject jsonObj = null;
+		ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
+		String clientId = (String) themeDisplay.getScopeGroup().getExpandoBridge()
+				.getAttribute("Client Id");
+		System.out.println("client id is -------"+clientId);
+		String clientSecret = (String) themeDisplay.getScopeGroup().getExpandoBridge()
+				.getAttribute("Client secret");
+		System.out.println("clientSecret  is -------"+clientSecret);
 		try {
 			HttpResponse<String> response;
 			response = Unirest.post(url).header("Content-Type", "application/x-www-form-urlencoded")
-					.field("client_id", CommonsUtilApiPortletKeys.API_CLIENT_ID)
-					.field("client_secret", CommonsUtilApiPortletKeys.API_CLIENT_SECRET)
+					.field("client_id", clientId)
+					.field("client_secret", clientSecret)
 					.field("grant_type", "client_credentials").asString();
 			try {
 				jsonObj = JSONFactoryUtil.createJSONObject(response.getBody());
@@ -73,32 +82,32 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	}
 
 	@Override
-	public String postApi(JSONObject jsonObject, String Url) {
-		getAccessToken();
+	public String postApi(JSONObject jsonObject,ResourceRequest resourceRequest,String Url) {
+		System.out.print("URl is ------"+Url);
+		getAccessToken(resourceRequest);
 		_log.info("RESPONSE-------tokenValue---------" + tokenValue);
 		HttpResponse<String> response = null;
 		try {
 
 			response = Unirest.post(Url).header("Accept", "application/json")
-					.header("Content-Type", "application/json").header("Authorization", "Bearer " +tokenValue)
+					.header("Content-Type", "application/json").header("Authorization", "Bearer " + tokenValue)
 					.body(jsonObject.toString()).asString();
 
 		} catch (UnirestException e) {
 		}
 		_log.info("RESPONSE----------------" + response.getCode());
-		
-
 		if (response.getCode() == 200) {
 			return "Success";
 		} else {
 			return "error";
 		}
-
 	}
+	
+	
 
 	@Override
-	public JSONArray getApi() {
-		getAccessToken();
+	public JSONArray getApi(ResourceRequest resourceRequest) {
+		getAccessToken(resourceRequest);
 		HttpResponse<String> response = null;
 		try {
 
@@ -124,8 +133,8 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	}
 
 	@Override
-	public JSONArray patchApi(JSONObject jsonObject,long id) {
-		getAccessToken();
+	public JSONArray patchApi(JSONObject jsonObject,long id,ResourceRequest resourceRequest) {
+		getAccessToken(resourceRequest);
 		_log.info("patchApi-------tokenValue---------" + tokenValue);
 		_log.info("patchApi-------id---------" + id);
 		HttpResponse<String> response = null;
@@ -146,23 +155,34 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	}
 
 	@Override
-	public JSONArray deleteApi(JSONObject jsonObject, long id) {
-		getAccessToken();
+	public JSONArray deleteApi(long id,ResourceRequest resourceRequest) {
+		getAccessToken(resourceRequest);
 		_log.info("deleteApi-------tokenValue---------" + tokenValue);
 		_log.info("deleteApi-------id---------" + id);
 		HttpResponse<String> response = null;
 		try {
 			response = Unirest.delete(CommonsUtilApiPortletKeys.CATEGORY_URL+id).header("Accept", "application/json")
 					.header("Content-Type", "application/json").header("Authorization", "Bearer " + tokenValue)
-					.body(jsonObject.toString()).asString();
-			_log.info("patchApi-------response---------" + response);
+					.asString();
+			_log.info("deleteApi-------response---------" + response);
 
 		} catch (UnirestException e) {
-			_log.info("patchApi-------here is catch---------");
+			_log.info("deleteApi-------here is catch---------");
 			e.printStackTrace();
 		}
-		System.out.println("Post patchApi --" + response.getCode());
+		System.out.println("Post deleteApi --" + response.getCode());
 		return null;
 	}
-	
+	@Override
+	public String constantsUtil(String Type) {
+	    if (Type != null && Type.contains("Project")) {
+	        return PROJECT_CREATION_URL;
+	    } else if (Type != null && Type.contains("Ticket")) {
+	        return TICKET_URL;
+	    } else {
+	        return "Invalid URL type";  
+	    }
+	}
+
+
 }

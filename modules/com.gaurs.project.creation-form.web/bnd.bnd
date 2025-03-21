@@ -1,0 +1,7 @@
+Bundle-Name: com.gaurs.project.creation-form.web
+Bundle-SymbolicName: com.gaurs.project.creation.form.web
+Bundle-Version: 1.0.0
+Export-Package: com.gaurs.project.creation.form.web.constants
+Provide-Capability:\
+	liferay.language.resources;\
+		resource.bundle.base.name="content.Language"

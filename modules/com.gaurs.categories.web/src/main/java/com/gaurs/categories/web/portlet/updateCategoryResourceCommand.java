@@ -35,9 +35,7 @@ public class updateCategoryResourceCommand implements MVCResourceCommand {
 		JSONObject apiRequestJSON = JSONFactoryUtil.createJSONObject();
 		apiRequestJSON.put("category", title);
 		apiRequestJSON.put("description", description);
-		commonUtilService.patchApi(apiRequestJSON, id);
-		
-		
+		commonUtilService.patchApi(apiRequestJSON, id,resourceRequest);
 		return false;
 	}
 	@Reference
