@@ -1,0 +1,7 @@
+Bundle-Name: com.gaurs.ticket.generation.form.web
+Bundle-SymbolicName: com.gaurs.ticket.generation.form.web
+Bundle-Version: 1.0.0
+Export-Package: com.gaurs.ticket.generation.form.web.constants
+Provide-Capability:\
+	liferay.language.resources;\
+		resource.bundle.base.name="content.Language"
