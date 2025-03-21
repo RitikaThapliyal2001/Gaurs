@@ -37,7 +37,7 @@ public class CategoriesNameDescriptionResourceCommand implements MVCResourceComm
 			apiRequestJSON.put("category", title);
 			apiRequestJSON.put("description", description);
 			// Posting Data To Api
-			commonUtilService.postApi(apiRequestJSON);
+			commonUtilService.postApi(apiRequestJSON,resourceRequest,"Categories");
 		} catch (
 
 		Exception e) {

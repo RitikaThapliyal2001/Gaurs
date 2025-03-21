@@ -27,7 +27,7 @@ public class CategoryGettingResourceCommand implements MVCResourceCommand{
 			throws PortletException {
 		
 		JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
-		JSONArray api = commonUtilService.getApi();
+		JSONArray api = commonUtilService.getApi(resourceRequest);
 		responseJSON.put("jsonAray", api);
 		PrintWriter writer = null;
 		try {
