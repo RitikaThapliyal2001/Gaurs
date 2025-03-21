@@ -73,19 +73,26 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	}
 
 	@Override
-	public void postApi(JSONObject jsonObject) {
+	public String postApi(JSONObject jsonObject, String Url) {
 		getAccessToken();
 		_log.info("RESPONSE-------tokenValue---------" + tokenValue);
 		HttpResponse<String> response = null;
 		try {
 
-			response = Unirest.post(CommonsUtilApiPortletKeys.CATEGORY_URL).header("Accept", "application/json")
-					.header("Content-Type", "application/json").header("Authorization", "Bearer " + tokenValue)
+			response = Unirest.post(Url).header("Accept", "application/json")
+					.header("Content-Type", "application/json").header("Authorization", "Bearer " +tokenValue)
 					.body(jsonObject.toString()).asString();
 
 		} catch (UnirestException e) {
 		}
 		_log.info("RESPONSE----------------" + response.getCode());
+		
+
+		if (response.getCode() == 200) {
+			return "Success";
+		} else {
+			return "error";
+		}
 
 	}
 

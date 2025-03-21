@@ -9,8 +9,8 @@ import com.liferay.portal.kernel.json.JSONObject;
  */
 public interface ComGaursCommonUtil {
 	public String captchaApi();
-	public void postApi(JSONObject jsonObject );
 	public JSONArray getApi();
 	public JSONArray patchApi(JSONObject jsonObject, long id );
 	public JSONArray deleteApi(JSONObject jsonObject, long id );
+	public String postApi(JSONObject jsonObject, String Url );
 }
