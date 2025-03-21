@@ -1,20 +1,21 @@
 <%@ include file="/init.jsp" %>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-<p>
+<!-- <p>
     <b><liferay-ui:message key="comgaurscategoriesweb.caption"/></b>
-</p>
+</p> -->
 
 <portlet:resourceURL var="addCategoryURL" id="/add/Category"></portlet:resourceURL>
 <portlet:resourceURL var="categoryGettingURL" id="/category/Getting/URL"></portlet:resourceURL>
 <portlet:resourceURL var="updateCategoryURL" id="/update/Category"></portlet:resourceURL>
+<portlet:resourceURL var="deleteCategoryURL" id="/delete/Category"></portlet:resourceURL>
+
 
 <div class="input-container">
     <label for="title">Category:</label>
-    <input type="text" id="title" name="title">
-
+    <input type="text" id="title" placeholder="Category Name" name="title">
     <label for="description">Description:</label>
-    <textarea id="description" name="description"></textarea>
+    <textarea id="description" placeholder="Description...." name="description"></textarea>
 
     <button id="addButton" onClick="categoryAdd();">Add Category</button>
 </div>
@@ -22,6 +23,7 @@
 <table border="1" id="dataTable">
     <thead>
         <tr>
+            <th>Sr. No.</th>  <%-- Added Serial Number Column --%>
             <th>Category</th>
             <th>Description</th>
             <th>Actions</th> 
@@ -30,6 +32,7 @@
     <tbody>
     </tbody>
 </table>
+
 
 <!-- Edit Modal -->
 <div id="editModal" style="display: none;">
@@ -43,58 +46,166 @@
         <textarea id="editDescription" name="editDescription"></textarea>
 
         <button id="saveEditButton">Save</button>
-        <button onclick="closeModal()">Cancel</button>
+        <button onclick="closeModal()" style="background-color: red; color: white;">Cancel</button>
     </div>
+</div>
+<div id="deleteModal" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                background: white; padding: 20px; border-radius: 5px; box-shadow: 0px 0px 10px rgba(0,0,0,0.2);">
+    <h3>Are you sure you want to delete this category?</h3>
+    <button id="confirmDeleteButton">Yes</button>
+    <button id="cancelDeleteButton" style="background-color: red; color: white;">No</button>
 </div>
 
 <style>
-    .input-container {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 10px;
-        flex-wrap: wrap;
-    }
-    input, textarea {
-        padding: 5px;
-        width: 250px;
-    }
-    textarea {
-        height: 40px;
-        resize: none;
-    }
-    button {
-        padding: 6px 12px;
-        background-color: #007bff;
-        color: white;
-        border: none;
-        cursor: pointer;
-    }
-    button:hover {
-        background-color: #0056b3;
-    }
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 10px;
-    }
-    th, td {
-        border: 1px solid black;
-        padding: 8px;
-        text-align: left;
-    }
-    th {
-        background-color: #f2f2f2;
-    }
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 20px;
+}
+
+.input-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+input, textarea {
+    padding: 8px;
+    width: 250px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+textarea {
+    height: 40px;
+    resize: none;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Column Widths */
+th:nth-child(1), td:nth-child(1) { /* Sr. No. */
+    width: 10%;
+    text-align: center;
+}
+
+th:nth-child(2), td:nth-child(2) { /* Category */
+    width: 20%;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+th:nth-child(3), td:nth-child(3) { /* Description */
+    width: 50%;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+th:nth-child(4), td:nth-child(4) { /* Actions */
+    width: 20%;
+    text-align: center;
+}
+
+/* Edit & Delete Buttons */
+button.edit-btn {
+    background-color: #28a745;
+}
+
+button.delete-btn {
+    background-color: #dc3545;
+}
+
+button.edit-btn:hover {
+    background-color: #218838;
+}
+
+button.delete-btn:hover {
+    background-color: #c82333;
+}
+
+/* Modals */
+#editModal, #deleteModal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -55%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* Modal Content */
+.modal-content {
+    padding: 20px;
+}
+
+.cancel-btn {
+    background-color: red;
+    color: white;
+}
+
 </style>
 
 <script>
-var editingId = null; // ID store karne ke liye
+var editingId = null; 
 
 function categoryAdd() {
+	debugger;
     var title = $("#title").val();
-    var description = $("#description").val();
-
+    var description = $("#description").val(); 
     if (title.trim() === "" || description.trim() === "") {
         alert("Please fill both fields.");
         return;
@@ -108,8 +219,18 @@ function categoryAdd() {
 	      "<portlet:namespace/>description": description,
 	    },
         success: function(response) {
-            alert("Category Added Successfully!");
-            categoryGetting(); // Table refresh karein
+        	debugger;
+        	 var newRow = "<tr>" +
+             "<td>" + ($("#dataTable tbody tr").length + 1) + "</td>" + // Sr. No.
+             "<td>" + title + "</td>" +  // Category
+             "<td>" + description + "</td>" +  // Description
+             "<td>" +
+             "<button onclick='editRow(this)'>Edit</button> " +
+             "<button style='background-color: #ffcccc; color: black;' onclick='deleteRow(this)'>Delete</button>" +
+             "</td>" +
+             "</tr>";
+
+         $("#dataTable tbody").append(newRow);
             $("#title").val("");
             $("#description").val("");
         },
@@ -133,16 +254,17 @@ function categoryGetting() {
         success: function(response) {
             var parsedData = JSON.parse(response);
             console.log("Parsed Data:", parsedData.jsonAray);
-
+           var reversedArray=parsedData.jsonAray.reverse();
             $("#dataTable tbody").empty();
 
-            $.each(parsedData.jsonAray, function(index, entry) {
+            $.each(reversedArray, function(index, entry) {
                 if (entry.category && entry.category.trim() !== "" && entry.description && entry.description.trim() !== "") {
                     var newRow = "<tr>" +
+                        "<td>" + (index + 1) + "</td>" +  // Serial Number
                         "<td>" + entry.category + "</td>" +
                         "<td>" + entry.description + "</td>" +
                         "<td><button onclick='editRow(this, \"" + entry.id + "\")'>Edit</button> " +
-                        "<button onclick='deleteRow(\"" + entry.id + "\")'>Delete</button></td>" +
+                        "<button style='background-color: red; color: white;' onclick='deleteRow(\"" + entry.id + "\", this)'>Delete</button></td>" +
                         "</tr>";
 
                     $("#dataTable tbody").append(newRow);
@@ -155,12 +277,12 @@ function categoryGetting() {
     });
 }
 
-// 🟢 Edit Button Click Par Modal Open
+
 function editRow(button, id) {
-	debugger;
+    debugger;
     var row = $(button).closest("tr");
-    var category = row.find("td:eq(0)").text().trim();
-    var description = row.find("td:eq(1)").text().trim();
+    var category = row.find("td:eq(1)").text().trim(); // Updated Index
+    var description = row.find("td:eq(2)").text().trim(); // Updated Index
 
     $("#editTitle").val(category);
     $("#editDescription").val(description);
@@ -169,11 +291,11 @@ function editRow(button, id) {
     $("#editModal").show();
 }
 
+
 function closeModal() {
     $("#editModal").hide();
 }
 
-// 🟢 Save Button Click Par Update
 $("#saveEditButton").click(function() {
     var updatedCategory = $("#editTitle").val();
     var updatedDescription = $("#editDescription").val();
@@ -192,41 +314,65 @@ $("#saveEditButton").click(function() {
             "<portlet:namespace/>description": updatedDescription,
         },
         success: function(response) {
-            alert("Category Updated Successfully!");
-
-            // 🟢 Table me update karna (jo row edit ho rahi thi usko update karo)
             var row = $("#dataTable").find("button[onclick*='" + editingId + "']").closest("tr");
-            row.find("td:eq(0)").text(updatedCategory); // Category update
-            row.find("td:eq(1)").text(updatedDescription); // Description update
+            row.find("td:eq(1)").text(updatedCategory); 
+            row.find("td:eq(2)").text(updatedDescription);
             
-            closeModal(); // Modal band karo
+            closeModal(); 
         },
         error: function(xhr) {
             alert("Error updating category: " + xhr.responseText);
         }
     });
 });
-function deleteRow(id) {
-    if (!confirm("Are you sure you want to delete this category?")) {
-        return; // Agar user cancel kare toh kuch mat karo
-    }
+
+var deleteId = null; 
+var deleteRowReference = null; 
+
+function deleteRow(id, button) {
+    deleteId = id;
+    deleteRowReference = $(button).closest("tr");
+    $("#deleteModal").show();
+}
+
+$("#cancelDeleteButton").click(function() {
+    $("#deleteModal").hide();
+});
+
+
+$("#confirmDeleteButton").click(function() {
+    if (deleteId === null || deleteRowReference === null) return;
 
     $.ajax({
         type: "POST",
-        url: "${deleteCategoryURL}", // Ensure this URL is defined in your JSP
+        url: "${deleteCategoryURL}",
         data: {
-            "<portlet:namespace/>id": id
+            "<portlet:namespace/>id": deleteId
         },
         success: function(response) {
-            alert("Category Deleted Successfully!");
+            console.log("Category deleted successfully, ID:", deleteId);
 
-            // ✅ Frontend se bhi row remove karna
-            $("#dataTable").find("button[onclick*='" + id + "']").closest("tr").remove();
+            deleteRowReference.fadeOut(300, function() {
+                $(this).remove();
+                updateSerialNumbers();  // Updating serial numbers after deletion
+            });
+
+            $("#deleteModal").hide();
+
+            deleteId = null;
+            deleteRowReference = null;
         },
         error: function(xhr) {
             alert("Error deleting category: " + xhr.responseText);
         }
     });
+});
+
+function updateSerialNumbers() {
+    $("#dataTable tbody tr").each(function(index) {
+        $(this).find("td:first").text(index + 1); // Updating serial number
+    });
 }
+
 
 </script>
