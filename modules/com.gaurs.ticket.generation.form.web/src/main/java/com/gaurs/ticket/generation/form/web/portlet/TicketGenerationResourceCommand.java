@@ -1,4 +1,5 @@
 package com.gaurs.ticket.generation.form.web.portlet;
+import com.gaur.common.util.api.constants.CommonsUtilApiPortletKeys;
 import com.gaurs.common.util.api.ComGaursCommonUtil;
 import com.gaurs.ticket.generation.form.web.constants.ComGaursTicketGenerationFormWebPortletKeys;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -51,7 +52,7 @@ public class TicketGenerationResourceCommand implements MVCResourceCommand{
           apiRequestJSON.put("ticketStatus", "Open");
          
           String result=null;
-        result= commonUtilService.postApi(apiRequestJSON,"http://localhost:8080/o/c/ticketgenerations/");
+        result= commonUtilService.postApi(apiRequestJSON,CommonsUtilApiPortletKeys.TICKET_URL);
         
         JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
         if(result.contains("Success")) {
@@ -77,4 +78,7 @@ public class TicketGenerationResourceCommand implements MVCResourceCommand{
 	
 	@Reference
 	private ComGaursCommonUtil commonUtilService ;
+	
+	@Reference
+	private CommonsUtilApiPortletKeys CommonsUtilApiPortletKeys ;
 }
