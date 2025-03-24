@@ -10,45 +10,58 @@
 <portlet:resourceURL var="updateCategoryURL" id="/update/Category"></portlet:resourceURL>
 <portlet:resourceURL var="deleteCategoryURL" id="/delete/Category"></portlet:resourceURL>
 
-
 <div class="input-container">
-    <label for="title">Category:</label>
-    <input type="text" id="title" placeholder="Category Name" name="title">
-    <label for="description">Description:</label>
-    <textarea id="description" placeholder="Description...." name="description"></textarea>
+    <div class="form-group">
+        <label for="title">Category:</label>
+        <input type="text" id="title" placeholder="Category Name" name="title">
+        <span class="error-message" id="titleError"></span>
+        <span class="error-message" id="errorCategory"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="description">Description:</label>
+        <textarea id="description" placeholder="Description...." name="description"></textarea>
+        <span class="error-message" id="descError"></span>
+    </div>
 
     <button id="addButton" onClick="categoryAdd();">Add Category</button>
 </div>
 
+
 <table border="1" id="dataTable">
     <thead>
         <tr>
-            <th>Sr. No.</th>  <%-- Added Serial Number Column --%>
+            <th>Sr. No.</th>
             <th>Category</th>
             <th>Description</th>
+            <th>Created Date</th>
             <th>Actions</th> 
         </tr>
     </thead>
     <tbody>
     </tbody>
 </table>
-
-
-<!-- Edit Modal -->
 <div id="editModal" style="display: none;">
     <div style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
                 background: white; padding: 20px; border-radius: 5px; box-shadow: 0px 0px 10px rgba(0,0,0,0.2);">
         <h3>Edit Category</h3>
-        <label for="editTitle">Category:</label>
-        <input type="text" id="editTitle" name="editTitle">
 
-        <label for="editDescription">Description:</label>
-        <textarea id="editDescription" name="editDescription"></textarea>
+        <div class="form-group">
+            <label for="editTitle">Category:</label>
+            <input type="text" id="editTitle" name="editTitle">
+            <span class="error-message" id="editTitleError"></span>  
+        </div>
+
+        <div class="form-group">
+            <label for="editDescription">Description:</label>
+            <textarea id="editDescription" name="editDescription"></textarea>
+        </div>
 
         <button id="saveEditButton">Save</button>
         <button onclick="closeModal()" style="background-color: red; color: white;">Cancel</button>
     </div>
 </div>
+
 <div id="deleteModal" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
                 background: white; padding: 20px; border-radius: 5px; box-shadow: 0px 0px 10px rgba(0,0,0,0.2);">
     <h3>Are you sure you want to delete this category?</h3>
@@ -64,38 +77,64 @@ body {
     margin: 20px;
 }
 
+/* Input container */
 .input-container {
     display: flex;
-    align-items: center;
+    align-items: flex-end; /* Ensure karega ki button aur inputs sahi align ho */
     gap: 15px;
     flex-wrap: wrap;
     margin-bottom: 15px;
     background: white;
-    padding: 15px;
+    padding: 10px;
     border-radius: 8px;
     box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
 }
 
+/* Each form-group alignment */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Inputs and textarea */
 input, textarea {
+    width: 600px;
     padding: 8px;
-    width: 250px;
     border: 1px solid #ced4da;
     border-radius: 5px;
     font-size: 14px;
 }
 
+/* Textarea size */
 textarea {
-    height: 40px;
+    height: 35px;
     resize: none;
 }
 
+/* Error message */
+.error-message {
+    display: none;
+    color: red;
+    font-size: 12px;
+    margin-top: 3px;
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+}
+
+/* Button Styling */
 button {
+    height: 40px;
     background-color: #4CAF50;
     color: white;
     border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
+    padding: 8px 16px;
     cursor: pointer;
+    border-radius: 5px;
+    font-size: 14px;
+    align-self: center; /* Button ko sahi jagah align karne ke liye */
+    margin-top: 5px; /* Button ko neeche shift karne ke liye */
 }
 
 button:hover {
@@ -122,6 +161,7 @@ th {
     background-color: #007bff;
     color: white;
     font-weight: bold;
+    font-size: 14px;
 }
 
 tr:nth-child(even) {
@@ -130,7 +170,7 @@ tr:nth-child(even) {
 
 /* Column Widths */
 th:nth-child(1), td:nth-child(1) { /* Sr. No. */
-    width: 10%;
+    width: 8%;
     text-align: center;
 }
 
@@ -138,20 +178,47 @@ th:nth-child(2), td:nth-child(2) { /* Category */
     width: 20%;
     word-wrap: break-word;
     white-space: normal;
+    padding-right: 15px;
 }
 
 th:nth-child(3), td:nth-child(3) { /* Description */
-    width: 50%;
+    width: 40%;
     word-wrap: break-word;
     white-space: normal;
+    padding-left: 15px;
 }
 
-th:nth-child(4), td:nth-child(4) { /* Actions */
+th:nth-child(4), td:nth-child(4) { /* Created Date */
     width: 20%;
     text-align: center;
 }
 
+/* Actions Column Styling */
+th:nth-child(5), td:nth-child(5) { /* Actions */
+    width: 12%;
+    text-align: center;
+}
+
+td:last-child {
+    text-align: center;
+    vertical-align: middle;
+}
+
+td:last-child div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px; /* Reduce gap between buttons */
+    flex-wrap: nowrap; /* Prevent wrapping */
+}
+
 /* Edit & Delete Buttons */
+button.edit-btn, button.delete-btn {
+    padding: 6px 10px; /* Reduce padding */
+    font-size: 12px; /* Adjust font size */
+    min-width: 55px; /* Ensure buttons don't shrink too much */
+}
+
 button.edit-btn {
     background-color: #28a745;
 }
@@ -176,7 +243,7 @@ button.delete-btn:hover {
     left: 50%;
     transform: translate(-50%, -50%);
     background: white;
-    padding: 20px;
+    padding: 15px;
     border-radius: 8px;
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
     animation: fadeIn 0.3s ease-in-out;
@@ -189,7 +256,7 @@ button.delete-btn:hover {
 
 /* Modal Content */
 .modal-content {
-    padding: 20px;
+    padding: 15px;
 }
 
 .cancel-btn {
@@ -203,42 +270,57 @@ button.delete-btn:hover {
 var editingId = null; 
 
 function categoryAdd() {
-	debugger;
-    var title = $("#title").val();
-    var description = $("#description").val(); 
-    if (title.trim() === "" || description.trim() === "") {
-        alert("Please fill both fields.");
+    var title = $("#title").val().trim();
+    var description = $("#description").val().trim();
+    
+    var isValid = true;
+    $(".error-message").hide();
+
+    if (title === "") {
+        $("#titleError").text("Category is required").show();
+        isValid = false;
+    }
+
+    if (description === "") {
+        $("#descError").text("Description is required").show();
+        isValid = false;
+    }
+    if (!isValid) {
+        return; 
+    }
+    var isDuplicate = false;
+    $("#dataTable tbody tr").each(function() {
+        var existingTitle = $(this).find("td:eq(1)").text().trim();
+        if (existingTitle.toLowerCase() === title.toLowerCase()) {
+            isDuplicate = true;
+            return false; 
+        }
+    });
+
+    if (isDuplicate) {
+    	$("#errorCategory").text("Category already exists!").show();
         return;
     }
 
     $.ajax({
-	    type: "POST",
-	    url: "${addCategoryURL}",
-	    data: {
-	      "<portlet:namespace/>title": title,
-	      "<portlet:namespace/>description": description,
-	    },
+        type: "POST",
+        url: "${addCategoryURL}",
+        data: {
+            "<portlet:namespace/>title": title,
+            "<portlet:namespace/>description": description,
+        },
         success: function(response) {
-        	debugger;
-        	 var newRow = "<tr>" +
-             "<td>" + ($("#dataTable tbody tr").length + 1) + "</td>" + // Sr. No.
-             "<td>" + title + "</td>" +  // Category
-             "<td>" + description + "</td>" +  // Description
-             "<td>" +
-             "<button onclick='editRow(this)'>Edit</button> " +
-             "<button style='background-color: #ffcccc; color: black;' onclick='deleteRow(this)'>Delete</button>" +
-             "</td>" +
-             "</tr>";
-
-         $("#dataTable tbody").append(newRow);
+            categoryGetting();
             $("#title").val("");
             $("#description").val("");
+            $(".error-message").hide();
         },
         error: function(xhr) {
             alert("Error adding category: " + xhr.responseText);
         }
     });
 }
+
 
 $(document).ready(function() {
 	 categoryGetting();
@@ -259,13 +341,21 @@ function categoryGetting() {
 
             $.each(reversedArray, function(index, entry) {
                 if (entry.category && entry.category.trim() !== "" && entry.description && entry.description.trim() !== "") {
-                    var newRow = "<tr>" +
-                        "<td>" + (index + 1) + "</td>" +  // Serial Number
-                        "<td>" + entry.category + "</td>" +
-                        "<td>" + entry.description + "</td>" +
-                        "<td><button onclick='editRow(this, \"" + entry.id + "\")'>Edit</button> " +
-                        "<button style='background-color: red; color: white;' onclick='deleteRow(\"" + entry.id + "\", this)'>Delete</button></td>" +
-                        "</tr>";
+                	var formattedDate = "";
+                    if (entry.createdDate) {
+                        var date = new Date(entry.createdDate);
+                        var options = { day: '2-digit', month: 'short', year: 'numeric' };
+                        formattedDate = date.toLocaleDateString('en-GB', options).replace(' ', ', ');
+                    }
+                	
+                	var newRow = "<tr>" +
+                    "<td>" + (index + 1) + "</td>" +  
+                    "<td>" + entry.category + "</td>" +
+                    "<td>" + entry.description + "</td>" +
+                    "<td>" + formattedDate + "</td>" +
+                    "<td><button onclick='editRow(this, " + entry.id + ")'>Edit</button> " +
+                    "<button style='background-color: red; color: white;' onclick='deleteRow(this, " + entry.id + ")'>Delete</button></td>" +
+                    "</tr>";
 
                     $("#dataTable tbody").append(newRow);
                 }
@@ -278,11 +368,13 @@ function categoryGetting() {
 }
 
 
+var oldCategoryName = ""; 
+
 function editRow(button, id) {
-    debugger;
     var row = $(button).closest("tr");
-    var category = row.find("td:eq(1)").text().trim(); // Updated Index
-    var description = row.find("td:eq(2)").text().trim(); // Updated Index
+    oldCategoryName = row.find("td:eq(1)").text().trim(); 
+    var category = oldCategoryName;
+    var description = row.find("td:eq(2)").text().trim();
 
     $("#editTitle").val(category);
     $("#editDescription").val(description);
@@ -291,17 +383,37 @@ function editRow(button, id) {
     $("#editModal").show();
 }
 
-
 function closeModal() {
     $("#editModal").hide();
 }
 
-$("#saveEditButton").click(function() {
-    var updatedCategory = $("#editTitle").val();
-    var updatedDescription = $("#editDescription").val();
+$("#saveEditButton").click(function () {
+    var updatedCategory = $("#editTitle").val().trim();
+    var updatedDescription = $("#editDescription").val().trim();
 
-    if (updatedCategory.trim() === "" || updatedDescription.trim() === "") {
-        alert("Please fill both fields.");
+    $("#editTitleError").hide(); 
+
+    if (updatedCategory === "") {
+        $("#editTitleError").text("Category is required").show(); 
+        return;
+    }
+
+    if (updatedCategory === oldCategoryName) {
+        $("#editTitleError").text("You have entered the same category name. No changes made.").show();
+        return;
+    }
+
+    var categoryExists = false;
+    $("#dataTable tbody tr").each(function () {
+        var existingCategory = $(this).find("td:eq(1)").text().trim();
+        if (existingCategory.toLowerCase() === updatedCategory.toLowerCase()) {
+            categoryExists = true;
+            return false;
+        }
+    });
+
+    if (categoryExists) {
+        $("#editTitleError").text("This category name already exists. Please choose a different name.").show(); // ✅ Yaha dikhega
         return;
     }
 
@@ -312,24 +424,27 @@ $("#saveEditButton").click(function() {
             "<portlet:namespace/>id": editingId,
             "<portlet:namespace/>category": updatedCategory,
             "<portlet:namespace/>description": updatedDescription,
+            "<portlet:namespace/>oldCategory": oldCategoryName
         },
-        success: function(response) {
+        success: function (response) {
             var row = $("#dataTable").find("button[onclick*='" + editingId + "']").closest("tr");
-            row.find("td:eq(1)").text(updatedCategory); 
+            row.find("td:eq(1)").text(updatedCategory);
             row.find("td:eq(2)").text(updatedDescription);
-            
-            closeModal(); 
+
+            closeModal();
         },
-        error: function(xhr) {
+        error: function (xhr) {
             alert("Error updating category: " + xhr.responseText);
         }
     });
 });
 
+
+
 var deleteId = null; 
 var deleteRowReference = null; 
 
-function deleteRow(id, button) {
+function deleteRow(button, id) {
     deleteId = id;
     deleteRowReference = $(button).closest("tr");
     $("#deleteModal").show();
@@ -343,22 +458,23 @@ $("#cancelDeleteButton").click(function() {
 $("#confirmDeleteButton").click(function() {
     if (deleteId === null || deleteRowReference === null) return;
 
+    var categoryName = deleteRowReference.find("td:nth-child(2)").text().trim(); 
+
     $.ajax({
         type: "POST",
         url: "${deleteCategoryURL}",
         data: {
-            "<portlet:namespace/>id": deleteId
+            "<portlet:namespace/>id": deleteId,
+            "<portlet:namespace/>categoryName": categoryName
         },
         success: function(response) {
-            console.log("Category deleted successfully, ID:", deleteId);
-
+            console.log("Category and folder deleted successfully, ID:", deleteId);
             deleteRowReference.fadeOut(300, function() {
                 $(this).remove();
-                updateSerialNumbers();  // Updating serial numbers after deletion
+                updateSerialNumbers(); 
             });
 
             $("#deleteModal").hide();
-
             deleteId = null;
             deleteRowReference = null;
         },
@@ -368,9 +484,10 @@ $("#confirmDeleteButton").click(function() {
     });
 });
 
+
 function updateSerialNumbers() {
     $("#dataTable tbody tr").each(function(index) {
-        $(this).find("td:first").text(index + 1); // Updating serial number
+        $(this).find("td:first").text(index + 1); 
     });
 }
 
