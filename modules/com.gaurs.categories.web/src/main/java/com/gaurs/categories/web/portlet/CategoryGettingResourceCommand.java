@@ -22,12 +22,14 @@ import org.osgi.service.component.annotations.Reference;
 		"mvc.command.name=/category/Getting/URL" }, service = MVCResourceCommand.class)
 public class CategoryGettingResourceCommand implements MVCResourceCommand{
 
+	
 	@Override
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
 		
 		JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
 		JSONArray api = commonUtilService.getApi(resourceRequest,commonUtilService.constantsUtil("categories"));
+		System.out.println("api data is -------------"+api);
 		responseJSON.put("jsonAray", api);
 		PrintWriter writer = null;
 		try {
