@@ -391,32 +391,6 @@ $("#saveEditButton").click(function () {
     var updatedCategory = $("#editTitle").val().trim();
     var updatedDescription = $("#editDescription").val().trim();
 
-    $("#editTitleError").hide(); 
-
-    if (updatedCategory === "") {
-        $("#editTitleError").text("Category is required").show(); 
-        return;
-    }
-
-    if (updatedCategory === oldCategoryName) {
-        $("#editTitleError").text("You have entered the same category name. No changes made.").show();
-        return;
-    }
-
-    var categoryExists = false;
-    $("#dataTable tbody tr").each(function () {
-        var existingCategory = $(this).find("td:eq(1)").text().trim();
-        if (existingCategory.toLowerCase() === updatedCategory.toLowerCase()) {
-            categoryExists = true;
-            return false;
-        }
-    });
-
-    if (categoryExists) {
-        $("#editTitleError").text("This category name already exists. Please choose a different name.").show(); // ✅ Yaha dikhega
-        return;
-    }
-
     $.ajax({
         type: "POST",
         url: "${updateCategoryURL}",
@@ -427,17 +401,25 @@ $("#saveEditButton").click(function () {
             "<portlet:namespace/>oldCategory": oldCategoryName
         },
         success: function (response) {
-            var row = $("#dataTable").find("button[onclick*='" + editingId + "']").closest("tr");
-            row.find("td:eq(1)").text(updatedCategory);
-            row.find("td:eq(2)").text(updatedDescription);
+        	debugger;
+            var jsonResponse = JSON.parse(response);
+            
+            if (jsonResponse.success) {
+                var row = $("#dataTable").find("button[onclick*='" + editingId + "']").closest("tr");
+                row.find("td:eq(1)").text(updatedCategory);
+                row.find("td:eq(2)").text(updatedDescription);
 
-            closeModal();
+                closeModal();
+            } else {
+            	 $("#editTitleError").text("Category already exists!").show();
+            }
         },
         error: function (xhr) {
             alert("Error updating category: " + xhr.responseText);
         }
     });
 });
+
 
 
 

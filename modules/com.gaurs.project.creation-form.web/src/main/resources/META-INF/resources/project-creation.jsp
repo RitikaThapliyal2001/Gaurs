@@ -55,6 +55,10 @@ function saveProjectCreationFormDetail(){
         async: false, 
         success: function (data) {
             console.log("Project details saved successfully");
+            $("#project-title").val("");
+            $("#project-date").val("");
+            $("#project-desc").val("");
+            $("#project-expected-delivery-date").val("");
         },
         error: function (data) {
             alert("Error saving project details: " + data.responseText);

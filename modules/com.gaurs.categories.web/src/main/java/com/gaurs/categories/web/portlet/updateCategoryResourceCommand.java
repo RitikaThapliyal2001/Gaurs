@@ -6,6 +6,7 @@ import com.liferay.document.library.kernel.service.DLAppLocalServiceUtil;
 import com.liferay.document.library.kernel.service.DLAppServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.repository.model.Folder;
@@ -18,6 +19,7 @@ import com.liferay.portal.kernel.util.WebKeys;
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
+import java.io.IOException;
 
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
@@ -37,13 +39,42 @@ public class updateCategoryResourceCommand implements MVCResourceCommand {
         String description = HtmlUtil.unescape(ParamUtil.getString(resourceRequest, "description"));
         long id = ParamUtil.getLong(resourceRequest, "id");
 
-        JSONObject apiRequestJSON = JSONFactoryUtil.createJSONObject();
-        apiRequestJSON.put("category", newCategory);
-        apiRequestJSON.put("description", description);
-        commonUtilService.patchApi(apiRequestJSON, id, resourceRequest, commonUtilService.constantsUtil("categories"));
+        JSONArray existingCategories = commonUtilService.getApi(resourceRequest, commonUtilService.constantsUtil("categories"));
 
-        if (!oldCategory.equals(newCategory)) {
-            renameFolderInsideGaurs(resourceRequest, oldCategory, newCategory, description);
+        boolean categoryExists = false;
+        if (existingCategories != null) {
+            for (int i = 0; i < existingCategories.length(); i++) {
+                JSONObject categoryObj = existingCategories.getJSONObject(i);
+                String existingCategoryName = categoryObj.getString("category");
+
+                if (existingCategoryName.equalsIgnoreCase(newCategory) && id != categoryObj.getLong("id")) {
+                    categoryExists = true;
+                    break;
+                }
+            }
+        }
+        JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
+
+        if (categoryExists) {
+            responseJSON.put("success", false);
+        } else {
+            JSONObject apiRequestJSON = JSONFactoryUtil.createJSONObject();
+            apiRequestJSON.put("category", newCategory);
+            apiRequestJSON.put("description", description);
+
+            commonUtilService.patchApi(apiRequestJSON, id, resourceRequest, commonUtilService.constantsUtil("categories"));
+
+            if (!oldCategory.equals(newCategory)) {
+                renameFolderInsideGaurs(resourceRequest, oldCategory, newCategory, description);
+            }
+
+            responseJSON.put("success", true);
+        }
+
+        try {
+            resourceResponse.getWriter().write(responseJSON.toString());
+        } catch (IOException e) {
+            e.printStackTrace();
         }
 
         return false;
@@ -80,7 +111,7 @@ public class updateCategoryResourceCommand implements MVCResourceCommand {
                 DLAppLocalServiceUtil.updateFolder(
                     folder.getFolderId(),  
                     folder.getParentFolderId(),  
-                    newName,                 
+                    newName,                  
                     description, 
                     serviceContext          
                 );

@@ -16,4 +16,5 @@ public interface ComGaursCommonUtil {
 	public JSONArray patchApi(JSONObject jsonObject, long id,ResourceRequest resourceRequest,String Url);
 	public JSONArray deleteApi(long id,ResourceRequest resourceRequest,String Url);
 	public String constantsUtil(String tpye);
+	public JSONArray defaultFolderJson();
 }

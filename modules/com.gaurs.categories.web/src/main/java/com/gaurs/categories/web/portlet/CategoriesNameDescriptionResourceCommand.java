@@ -77,16 +77,10 @@ public class CategoriesNameDescriptionResourceCommand implements MVCResourceComm
         return false;
     }
 
-    /**
-     * Get folder ID by name (for root folders)
-     */
     private long getFolderId(long groupId, String folderName) {
         return getFolderId(groupId, folderName, 0);
     }
-
-    /**
-     * Get folder ID by name (for nested folders)
-     */
+    
     private long getFolderId(long groupId, String folderName, long parentFolderId) {
         try {
             List<DLFolder> folders = DLFolderLocalServiceUtil.getFolders(groupId, parentFolderId);
@@ -101,9 +95,6 @@ public class CategoriesNameDescriptionResourceCommand implements MVCResourceComm
         return 0;
     }
 
-    /**
-     * Create folder if not exists
-     */
     private long getOrCreateFolder(long userId, long groupId, long parentFolderId, String folderName, String description, ServiceContext serviceContext) {
         try {
             long existingFolderId = getFolderId(groupId, folderName, parentFolderId);
