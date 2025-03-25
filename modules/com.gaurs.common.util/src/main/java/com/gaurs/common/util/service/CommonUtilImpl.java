@@ -186,5 +186,22 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	    }
 	}
 
+	@Override
+	public JSONArray defaultFolderJson() {
+	    JSONArray arryRequestJSON = JSONFactoryUtil.createJSONArray();
+
+	    arryRequestJSON.put("MEP");
+	    arryRequestJSON.put("Interior");
+	    arryRequestJSON.put("Transportation");
+	    arryRequestJSON.put("Facade Consultation");
+	    arryRequestJSON.put("Lighting Design");
+	    arryRequestJSON.put("Swimming pool and Water");
+	    arryRequestJSON.put("Others");
+	    arryRequestJSON.put("Structure");
+	    arryRequestJSON.put("Architecture");
+
+	    return arryRequestJSON;
+	}
+
 
 }
