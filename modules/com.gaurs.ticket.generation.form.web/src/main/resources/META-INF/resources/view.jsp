@@ -3,6 +3,9 @@
 <%@ include file="/ticket-admin-detail.jsp" %>
 <portlet:resourceURL var="ticketGenerationAppUrl" id="/ticket/generation/app"></portlet:resourceURL>
 <portlet:resourceURL var="ticketDetailGettingURL" id="/ticket/detail/getting"></portlet:resourceURL>
+<portlet:resourceURL var="ticketUpdateDataURL" id="/ticket/update/Data"></portlet:resourceURL>
+<portlet:resourceURL var="gettingDistinctCategory" id="/getting/distinct/Data"></portlet:resourceURL>
+<portlet:resourceURL var="searchTicketsURL" id="/getting/search/Data"></portlet:resourceURL>
 <% 
 String friendlyURL = "";
 if(themeDisplay.getLayout().getFriendlyURL().contains("/ticket-generation-page")){
@@ -139,124 +142,497 @@ function resetFields() {
 <%}%>
 
 <%if(friendlyURL.equals("ticket-admin")){ %>
- <div class="table-wrapper">
-<table border="1" id="dataTable">
-	<thead>
-        <tr>
-            <th>S.no.</th>
-        	<th>Applicant Name</th>
-            <th>Department Name</th>
-            <th>Reference Number</th>
-            <th>Description</th>
-            <th>Priority</th>
-            <th>Ticket Status</th>
-            <th>Assigned To</th>
-            <th>Create Date</th>
-            <th>Due Date</th>
-        </tr>
-    </thead>
-	<tbody></tbody>
-</table>
+
+<div class="filter-section">
+  <div class="filter-item">
+    <label>User Name</label>
+    <select id="userNameFilter" onfocus="gettingDistinctDepartment('nameOfApplicant')"></select>
+  </div>
+
+  <div class="filter-item">
+    <label>Department</label>
+    <select id="departmentFilter" onfocus="gettingDistinctDepartment('departmentName')"></select>
+  </div>
+
+  <div class="filter-item">
+    <label>Priority</label>
+    <select id="priorityFilter" onfocus="gettingDistinctDepartment('priority')"></select>
+  </div>
+
+  <div class="filter-item">
+    <label>Ticket Status</label>
+    <select id="statusFilter" onfocus="gettingDistinctDepartment('ticketStatus')"></select>
+  </div>
+
+  <div class="filter-item">
+    <label>Assigned To</label>
+    <select id="assignedToFilter" onfocus="gettingDistinctDepartment('assignedTo')"></select>
+  </div>
+
+  <div class="filter-item">
+    <label>Ticket ID</label>
+    <select id="ticketIdFilter" onfocus="gettingDistinctDepartment('referenceNumber')"></select>
+  </div>
+
+  <div class="filter-item">
+    <button type="button" onclick="searchTickets()">Search</button>
+  </div>
 </div>
+
 
 <Script>
 $(document).ready(function() {
 	 ticketDetailGetting();
 });
 
-function ticketDetailGetting(){
-	debugger;
-  $.ajax({
-      type: "POST",
-      url: "${ticketDetailGettingURL}",
-      data: {
-      },
-      success: function(response) {
-          var parsedData = JSON.parse(response);
-          console.log("Parsed Data:", parsedData.jsonAray);
+ function ticketDetailGetting() {
+	 debugger;
+	    $.ajax({
+	        type: "POST",
+	        url: "${ticketDetailGettingURL}",
+	        data: {},
+	        success: function (response) {
+	            var parsedData = JSON.parse(response);
+	            console.log("Parsed Data:", parsedData.jsonAray);
 
-          $("#dataTable tbody").empty();
-          var counter=1;
-          var reversedArray = parsedData.jsonAray.reverse();
-          $.each(reversedArray, function(index, entry) {
-                   
-                  var newRow = "<tr>" +
-                      "<td>" + counter++ + "</td>" +
-                      "<td>" + entry.nameOfApplicant + "</td>" +
-                      "<td>" + entry.departmentName + "</td>" +
-                      "<td>" + entry.referenceNumber + "</td>" +
-                      "<td>" + entry.description + "</td>" +
-                      "<td>" + entry.priority + "</td>" +
-                      "<td>" + entry.ticketStatus + "</td>" +
-                      "<td>" + entry.assignedTo + "</td>" +
-                      "<td>" + entry.createDate + "</td>" +
-                      "<td>" + entry.dueDate + "</td>" +
-                      
-                      "</tr>";
+	            $("#dataTable").empty();
+	            
+	            var reversedArray = parsedData.jsonAray.reverse();
+	            if (reversedArray.length === 0) {
+	                // No data found case
+	            	$("#dataTable").append(`<h2 class="ticket-heading">🚫 No Ticket Details Available</h2>`);
+	            } else {
+	            	$("#dataTable").append(`<h2 class="ticket-heading">🎫 Ticket Details</h2>`);
 
-                  $("#dataTable tbody").append(newRow);
-              
-          });
-      },
-      error: function(xhr) {
-          alert("Error fetching categories: " + xhr.responseText);
-      }
-  });
-}
+	            $.each(reversedArray, function (index, entry) {
+	            	if(entry.dueDate){
+	            	var dateTimeString=entry.dueDate;
+	            	var onlyDate = dateTimeString.substring(0, 10);
+	            	}
+	            	if(entry.createdDate){
+	            	var dateTime=entry.createdDate;
+	            	var createDate = dateTime.substring(0, 10);
+		            }
+	                console.log(entry);
+
+	                var priorityClass = "";
+	                var priorityMetaClass = "";
+
+	                if (entry.priority === "Low") {
+	                    priorityClass = "priority-low";
+	                    priorityMetaClass = "meta-low";
+	                } else if (entry.priority === "Normal") {
+	                    priorityClass = "priority-normal";
+	                    priorityMetaClass = "meta-normal";
+	                } else if (entry.priority === "High") {
+	                    priorityClass = "priority-high";
+	                    priorityMetaClass = "meta-high";
+	                } else if (entry.priority === "Open") {
+	                    priorityClass = "priority-open";
+	                    priorityMetaClass = "meta-open";
+	                }
+
+	                var newCard = "<div class='ticket-card " + priorityClass + "'>" +
+	                    "<div class='ticket-header'>" + entry.nameOfApplicant + " <span>#"+ entry.referenceNumber +"</span> <strong>Department:</strong> " + entry.departmentName + "</div>" +
+	                    "<div class='task-title'>Task Title <span class='" + priorityMetaClass + " meta-box'>" + entry.priority + "</span></div>" +
+	                    "<div class='task-desc'>" + entry.description + "</div>" +
+	                    "<div class='ticket-meta'>" +
+	                    /*  "<p><strong>Created Date:</strong> \
+                        <input type='date' value='" + createDate + "' onchange=\"ticketUpdateData('" + entry.id + "', 'createdDate', this.value)\"/> \
+                    </p>" + */
+                    
+                    "<p><strong>Created Date:</strong> " + createDate + "</p>" +
+	                   
+	                    "<p><strong>Due Date:</strong> \
+                        <input type='date' value='" + onlyDate + "' onchange=\"ticketUpdateData('" + entry.id + "', 'dueDate', this.value)\"/> \
+                    </p>" +
+
+	                    //  Priority Dropdown
+	                    "<p><strong>Priority :</strong> \
+	                        <select onchange=\"ticketUpdateData('" + entry.id + "', 'priority', this.value)\"> \
+	                            <option " + (entry.priority == 'Low' ? 'selected' : '') + ">Low</option> \
+	                            <option " + (entry.priority == 'Normal' ? 'selected' : '') + ">Normal</option> \
+	                            <option " + (entry.priority == 'High' ? 'selected' : '') + ">High</option> \
+	                        </select> \
+	                    </p>" +
+
+	                    //  Ticket Status Dropdown
+	                    "<p><strong>Ticket Status :</strong> \
+	                        <select onchange=\"ticketUpdateData('" + entry.id + "', 'ticketStatus', this.value)\"> \
+	                            <option " + (entry.ticketStatus == 'Open' ? 'selected' : '') + ">Open</option> \
+	                            <option " + (entry.ticketStatus == 'In Progress' ? 'selected' : '') + ">In Progress</option> \
+	                            <option " + (entry.ticketStatus == 'Resolved' ? 'selected' : '') + ">Resolved</option> \
+	                            <option " + (entry.ticketStatus == 'Closed' ? 'selected' : '') + ">Closed</option> \
+	                        </select> \
+	                    </p>" +
+
+	                    //  Assigned To Dropdown
+	                    "<p><strong>Assigned To :</strong> \
+	                        <select onchange=\"ticketUpdateData('" + entry.id + "', 'assignedTo', this.value)\"> \
+	                            <option value='' " + (!entry.assignedTo ? 'selected' : '') + ">Please Select</option> \
+	                            <option " + (entry.assignedTo == 'Arjun' ? 'selected' : '') + ">Arjun</option> \
+	                            <option " + (entry.assignedTo == 'Akhil' ? 'selected' : '') + ">Akhil</option> \
+	                            <option " + (entry.assignedTo == 'Sahil' ? 'selected' : '') + ">Sahil</option> \
+	                        </select> \
+	                    </p>" +
+
+	                    "</div>" +
+	                    "</div>";
+
+	                $("#dataTable").append(newCard);
+	            });
+	            }
+	        },
+	        error: function (xhr) {
+	            alert("Error fetching categories: " + xhr.responseText);
+	        }
+	    });
+	}
+
+ const isLoaded = {};
+
+ function gettingDistinctDepartment(fieldName) {
+     debugger;
+     let selectId = "";
+     if (fieldName === 'departmentName') selectId = "departmentFilter";
+     else if (fieldName === 'priority') selectId = "priorityFilter";
+     else if (fieldName === 'ticketStatus') selectId = "statusFilter";
+     else if (fieldName === 'assignedTo') selectId = "assignedToFilter";
+     else if (fieldName === 'referenceNumber') selectId = "ticketIdFilter";
+     else if (fieldName === 'nameOfApplicant') selectId = "userNameFilter";
+
+     // If already loaded, skip
+     if (isLoaded[selectId]) return;
+
+     $("#" + selectId).empty();
+     $("#" + selectId).append("<option value=''>Please Select</option>");
+
+     $.ajax({
+         type: "POST",
+         url: "${gettingDistinctCategory}",  // Make sure this resolves properly from JSP
+         data: {
+             "<portlet:namespace/>fieldName": fieldName,
+         },
+         success: function (data) {
+             let response = jQuery.parseJSON(data);
+             let stages = response.data;
+
+             $.each(stages, function (key, value) {
+                 $("#" + selectId).append("<option value='" + value.trim() + "'>" + value.trim() + "</option>");
+             });
+             isLoaded[selectId] = true;  // Mark as loaded
+         },
+         error: function (data) {
+             console.log("Error fetching data for " + fieldName);
+         },
+     });
+ }
+ 
+ function searchTickets() {
+	 debugger;
+	    let user = $('#userNameFilter').val();
+	    let dept = $('#departmentFilter').val();
+	    let priority = $('#priorityFilter').val();
+	    let status = $('#statusFilter').val();
+	    let assigned = $('#assignedToFilter').val();
+	    let ticketId = $('#ticketIdFilter').val();
+
+	    $.ajax({
+	        type: "POST",
+	        url: "${searchTicketsURL}",
+	        data: {
+	            "<portlet:namespace/>userName": user,
+	            "<portlet:namespace/>department": dept,
+	            "<portlet:namespace/>priority": priority,
+	            "<portlet:namespace/>status": status,
+	            "<portlet:namespace/>assignedTo": assigned,
+	            "<portlet:namespace/>ticketId": ticketId
+	        },
+	        success: function (response) {
+	        	debugger;
+	            var parsedData = JSON.parse(response);
+	            console.log("Parsed Data:", parsedData.jsonAray);
+
+	            $("#dataTable").empty();
+	            
+	            var reversedArray = JSON.parse(response).reverse();
+	            if (reversedArray.length === 0) {
+	                // No data found case
+	            	$("#dataTable").append(`<h2 class="ticket-heading">🚫 No Ticket Details Available</h2>`);
+	            } else {
+	            	$("#dataTable").append(`<h2 class="ticket-heading">🎫 Ticket Details</h2>`);
+
+	            $.each(reversedArray, function (index, entry) {
+	            	if(entry.dueDate){
+	            	var dateTimeString=entry.dueDate;
+	            	var onlyDate = dateTimeString.substring(0, 10);
+	            	}
+	            	if(entry.createdDate){
+	            	var dateTime=entry.createdDate;
+	            	var createDate = dateTime.substring(0, 10);
+		            }
+	                console.log(entry);
+
+	                var priorityClass = "";
+	                var priorityMetaClass = "";
+
+	                if (entry.priority === "Low") {
+	                    priorityClass = "priority-low";
+	                    priorityMetaClass = "meta-low";
+	                } else if (entry.priority === "Normal") {
+	                    priorityClass = "priority-normal";
+	                    priorityMetaClass = "meta-normal";
+	                } else if (entry.priority === "High") {
+	                    priorityClass = "priority-high";
+	                    priorityMetaClass = "meta-high";
+	                } else if (entry.priority === "Open") {
+	                    priorityClass = "priority-open";
+	                    priorityMetaClass = "meta-open";
+	                }
+
+	                var newCard = "<div class='ticket-card " + priorityClass + "'>" +
+	                    "<div class='ticket-header'>" + entry.nameOfApplicant + " <span>#"+ entry.referenceNumber +"</span> <strong>Department:</strong> " + entry.departmentName + "</div>" +
+	                    "<div class='task-title'>Task Title <span class='" + priorityMetaClass + " meta-box'>" + entry.priority + "</span></div>" +
+	                    "<div class='task-desc'>" + entry.description + "</div>" +
+	                    "<div class='ticket-meta'>" +
+	                    /*  "<p><strong>Created Date:</strong> \
+                        <input type='date' value='" + createDate + "' onchange=\"ticketUpdateData('" + entry.id + "', 'createdDate', this.value)\"/> \
+                    </p>" + */
+                    
+                    "<p><strong>Created Date:</strong> " + createDate + "</p>" +
+	                   
+	                    "<p><strong>Due Date:</strong> \
+                        <input type='date' value='" + onlyDate + "' onchange=\"ticketUpdateData('" + entry.id + "', 'dueDate', this.value)\"/> \
+                    </p>" +
+
+	                    //  Priority Dropdown
+	                    "<p><strong>Priority :</strong> \
+	                        <select onchange=\"ticketUpdateData('" + entry.id + "', 'priority', this.value)\"> \
+	                            <option " + (entry.priority == 'Low' ? 'selected' : '') + ">Low</option> \
+	                            <option " + (entry.priority == 'Normal' ? 'selected' : '') + ">Normal</option> \
+	                            <option " + (entry.priority == 'High' ? 'selected' : '') + ">High</option> \
+	                        </select> \
+	                    </p>" +
+
+	                    //  Ticket Status Dropdown
+	                    "<p><strong>Ticket Status :</strong> \
+	                        <select onchange=\"ticketUpdateData('" + entry.id + "', 'ticketStatus', this.value)\"> \
+	                            <option " + (entry.ticketStatus == 'Open' ? 'selected' : '') + ">Open</option> \
+	                            <option " + (entry.ticketStatus == 'In Progress' ? 'selected' : '') + ">In Progress</option> \
+	                            <option " + (entry.ticketStatus == 'Resolved' ? 'selected' : '') + ">Resolved</option> \
+	                            <option " + (entry.ticketStatus == 'Closed' ? 'selected' : '') + ">Closed</option> \
+	                        </select> \
+	                    </p>" +
+
+	                    //  Assigned To Dropdown
+	                    "<p><strong>Assigned To :</strong> \
+	                        <select onchange=\"ticketUpdateData('" + entry.id + "', 'assignedTo', this.value)\"> \
+	                            <option value='' " + (!entry.assignedTo ? 'selected' : '') + ">Please Select</option> \
+	                            <option " + (entry.assignedTo == 'Arjun' ? 'selected' : '') + ">Arjun</option> \
+	                            <option " + (entry.assignedTo == 'Akhil' ? 'selected' : '') + ">Akhil</option> \
+	                            <option " + (entry.assignedTo == 'Sahil' ? 'selected' : '') + ">Sahil</option> \
+	                        </select> \
+	                    </p>" +
+
+	                    "</div>" +
+	                    "</div>";
+
+	                $("#dataTable").append(newCard);
+	            });
+	            }
+	        },
+	        error: function (xhr) {
+	            alert("Error fetching categories: " + xhr.responseText);
+	        }
+	    });
+	}
+
+
+ function ticketUpdateData(id,fieldName,data){
+	 debugger;
+	 $.ajax({
+	        type: "POST",
+	        url: "${ticketUpdateDataURL}",
+	        data: {
+	            "<portlet:namespace/>id": id,
+	            "<portlet:namespace/>fieldName": fieldName,
+	            "<portlet:namespace/>data": data,
+	        },
+	        success: function(response) {
+	        	debugger;
+	            alert("Category Updated Successfully!");
+	        },
+	        error: function(xhr) {
+	            alert("Error updating category: " + xhr.responseText);
+	        }
+	    });
+ }
+
+
 </Script>
 
 
+<div id="dataTable"></div>
+
 <style>
-.table-wrapper {
-    width: 100%;
-    overflow-x: auto;          /* Enable horizontal scroll */
-    border: 1px solid #ccc;
-    margin-top: 20px;
+* {
+    box-sizing: border-box;
 }
 
 #dataTable {
-    min-width: 1200px;         /* Adjust this width to fit ~5 columns */
-    border-collapse: collapse;
-    font-family: 'Segoe UI', sans-serif;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    background-color: #f8f9fa; /* Light background for better card pop */
 }
 
-#dataTable th, #dataTable td {
-    padding: 12px 15px;
-    text-align: left;
-    border: 1px solid #ddd;
-    white-space: nowrap;       /* Keep content in one line */
+.ticket-card {
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 25px;
+    border-left: 8px solid #ccc;
+    background: linear-gradient(135deg, #f9f9f9 60%, #ffffff 100%);
+    width: 100%;
+    max-width: 100%; /* Ensures card stays within container */
+    box-sizing: border-box;
 }
 
-#dataTable thead {
-    background-color: #4CAF50;
-    color: white;
+.ticket-header {
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 12px;
 }
 
-#dataTable tbody tr:nth-child(even) {
-    background-color: #f9f9f9;
+.task-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
 }
 
-#dataTable tbody tr:nth-child(odd) {
-    background-color: #ffffff;
+.task-desc {
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.5;
 }
 
-#dataTable tbody tr:hover {
-    background-color: #f1f1f1;
-    cursor: pointer;
+.ticket-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    word-break: break-word; /* Important to avoid overflow */
 }
 
-#dataTable th {
-    background: linear-gradient(to right, #4CAF50, #45a049);
+.ticket-meta p {
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Priority Colors */
+.priority-low {
+    border-left-color: #4CAF50;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+
+.priority-normal {
+    border-left-color: #2196F3;
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+}
+
+.priority-high {
+    border-left-color: #F44336;
+    background: linear-gradient(135deg, #ffebee, #ffcdd2);
+}
+
+.priority-open {
+    border-left-color: #FF9800;
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+}
+
+/* Meta Badge */
+.meta-box {
+    padding: 6px 12px;
+    border-radius: 20px;
     color: #fff;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-#dataTable thead th {
-    position: sticky;
-    top: 0;
+.meta-low {
     background-color: #4CAF50;
+}
+
+.meta-normal {
+    background-color: #2196F3;
+}
+
+.meta-high {
+    background-color: #F44336;
+}
+
+.meta-open {
+    background-color: #FF9800;
+}
+
+.ticket-heading {
+    text-align: center;
+    background: linear-gradient(to right, #ff7e5f, #feb47b);
+    color: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 24px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+
+//filter section
+
+.filter-section {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 20px;
+  background-color: #fff;
+  flex-wrap: nowrap;
+  overflow-x: auto;  /* Mobile pe scroll mil jayega */
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+}
+
+.filter-item label {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.filter-item select, .filter-item button {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.filter-item button {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.filter-item button:hover {
+  background-color: #0056b3;
 }
 
 </style>
