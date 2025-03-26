@@ -18,32 +18,44 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 @Component(
-		immediate=true,
-		property= {
-				"javax.portlet.name=" + ComGaursProjectCreationFormWebPortletKeys.COMGAURSPROJECTCREATIONFORMWEB,
-				 "mvc.command.name=/project/category/get"
-		},
-                  service=MVCResourceCommand.class
+    immediate = true,
+    property = {
+        "javax.portlet.name=" + ComGaursProjectCreationFormWebPortletKeys.COMGAURSPROJECTCREATIONFORMWEB,
+        "mvc.command.name=/project/category/get"
+    },
+    service = MVCResourceCommand.class
 )
-public class ProjectCategoryGetResourceCommand implements MVCResourceCommand{
+public class ProjectCategoryGetResourceCommand implements MVCResourceCommand {
 
-	@Override
-	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
-			throws PortletException {
-		
-		JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
-		JSONArray api = commonUtilService.getApi(resourceRequest,commonUtilService.constantsUtil("categories"));
-		responseJSON.put("jsonAray", api);
-		PrintWriter writer = null;
-		try {
-			writer = resourceResponse.getWriter();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		writer.write(responseJSON.toString());
-		writer.close();
-		return false;
-	}
-	@Reference
-	private ComGaursCommonUtil commonUtilService;
+    @Override
+    public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
+            throws PortletException {
+
+        JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
+        JSONArray api = commonUtilService.getApi(resourceRequest, commonUtilService.constantsUtil("categories"));
+
+        // Filter only "Active" projectStatus
+        JSONArray filteredArray = JSONFactoryUtil.createJSONArray();
+        for (int i = 0; i < api.length(); i++) {
+            JSONObject obj = api.getJSONObject(i);
+            
+            // Check if "projectStatus" exists and is "Active"
+            if (obj.has("projectStatus") && "Active".equalsIgnoreCase(obj.getString("projectStatus"))) {
+                filteredArray.put(obj);
+            }
+        }
+
+        responseJSON.put("jsonArray", filteredArray);
+        
+        try (PrintWriter writer = resourceResponse.getWriter()) {
+            writer.write(responseJSON.toString());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        
+        return false;
+    }
+
+    @Reference
+    private ComGaursCommonUtil commonUtilService;
 }

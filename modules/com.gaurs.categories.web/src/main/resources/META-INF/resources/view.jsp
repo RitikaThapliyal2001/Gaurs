@@ -34,7 +34,9 @@
             <th>Sr. No.</th>
             <th>Category</th>
             <th>Description</th>
+            <th>Total Projects</th>
             <th>Created Date</th>
+            <th>Status</th>
             <th>Actions</th> 
         </tr>
     </thead>
@@ -57,10 +59,19 @@
             <textarea id="editDescription" name="editDescription"></textarea>
         </div>
 
-        <button id="saveEditButton">Save</button>
+        <div class="form-group">
+            <label for="editStatus">Status:</label>
+            <select id="editStatus" name="editStatus">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+        </div>
+
+        <button id="saveEditButton" onClick="saveEditButton()">Save</button>
         <button onclick="closeModal()" style="background-color: red; color: white;">Cancel</button>
     </div>
 </div>
+
 
 <div id="deleteModal" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
                 background: white; padding: 20px; border-radius: 5px; box-shadow: 0px 0px 10px rgba(0,0,0,0.2);">
@@ -77,10 +88,22 @@ body {
     margin: 20px;
 }
 
+/* Status Dropdown */
+#editStatus {
+    width: 100%;
+    height: 40px;
+    padding: 5px;
+    font-size: 14px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    background-color: white;
+    cursor: pointer;
+}
+
 /* Input container */
 .input-container {
     display: flex;
-    align-items: flex-end; /* Ensure karega ki button aur inputs sahi align ho */
+    align-items: flex-end;
     gap: 15px;
     flex-wrap: wrap;
     margin-bottom: 15px;
@@ -133,8 +156,8 @@ button {
     cursor: pointer;
     border-radius: 5px;
     font-size: 14px;
-    align-self: center; /* Button ko sahi jagah align karne ke liye */
-    margin-top: 5px; /* Button ko neeche shift karne ke liye */
+    align-self: center;
+    margin-top: 5px;
 }
 
 button:hover {
@@ -208,15 +231,15 @@ td:last-child div {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 5px; /* Reduce gap between buttons */
-    flex-wrap: nowrap; /* Prevent wrapping */
+    gap: 5px;
+    flex-wrap: nowrap;
 }
 
 /* Edit & Delete Buttons */
 button.edit-btn, button.delete-btn {
-    padding: 6px 10px; /* Reduce padding */
-    font-size: 12px; /* Adjust font size */
-    min-width: 55px; /* Ensure buttons don't shrink too much */
+    padding: 6px 10px;
+    font-size: 12px;
+    min-width: 55px;
 }
 
 button.edit-btn {
@@ -264,10 +287,44 @@ button.delete-btn:hover {
     color: white;
 }
 
+/* Column Fixes */
+#dataTable th:nth-child(4),
+#dataTable td:nth-child(4) {
+    width: 130px;
+    min-width: 130px;
+    max-width: 130px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#dataTable th:nth-child(6),
+#dataTable td:nth-child(6) {
+    text-align: center;
+}
+
+#dataTable th:nth-child(5),
+#dataTable td:nth-child(5) {
+    width: 130px;
+    min-width: 130px;
+    max-width: 130px;
+    height: 50px;
+    min-height: 50px;
+    max-height: 50px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
 </style>
 
 <script>
-var editingId = null; 
+var editingId = null;
+var oldCategoryName = ""; 
 
 function categoryAdd() {
     var title = $("#title").val().trim();
@@ -352,7 +409,9 @@ function categoryGetting() {
                     "<td>" + (index + 1) + "</td>" +  
                     "<td>" + entry.category + "</td>" +
                     "<td>" + entry.description + "</td>" +
+                    "<td>" + entry.totalProjects + "</td>" +
                     "<td>" + formattedDate + "</td>" +
+                    "<td>" + entry.projectStatus + "</td>" +
                     "<td><button onclick='editRow(this, " + entry.id + ")'>Edit</button> " +
                     "<button style='background-color: red; color: white;' onclick='deleteRow(this, " + entry.id + ")'>Delete</button></td>" +
                     "</tr>";
@@ -367,17 +426,16 @@ function categoryGetting() {
     });
 }
 
-
-var oldCategoryName = ""; 
-
 function editRow(button, id) {
     var row = $(button).closest("tr");
     oldCategoryName = row.find("td:eq(1)").text().trim(); 
     var category = oldCategoryName;
     var description = row.find("td:eq(2)").text().trim();
+    var editStatus = row.find("td:eq(5)").text().trim();
 
     $("#editTitle").val(category);
     $("#editDescription").val(description);
+    $("#editStatus").val(editStatus);
     editingId = id;
 
     $("#editModal").show();
@@ -387,9 +445,10 @@ function closeModal() {
     $("#editModal").hide();
 }
 
-$("#saveEditButton").click(function () {
+function saveEditButton () {
     var updatedCategory = $("#editTitle").val().trim();
     var updatedDescription = $("#editDescription").val().trim();
+    var editStatus = $("#editStatus").val().trim();
 
     $.ajax({
         type: "POST",
@@ -398,16 +457,19 @@ $("#saveEditButton").click(function () {
             "<portlet:namespace/>id": editingId,
             "<portlet:namespace/>category": updatedCategory,
             "<portlet:namespace/>description": updatedDescription,
-            "<portlet:namespace/>oldCategory": oldCategoryName
+            "<portlet:namespace/>oldCategory": oldCategoryName,
+            "<portlet:namespace/>editStatus": editStatus
         },
         success: function (response) {
         	debugger;
             var jsonResponse = JSON.parse(response);
             
             if (jsonResponse.success) {
+            	debugger;
                 var row = $("#dataTable").find("button[onclick*='" + editingId + "']").closest("tr");
                 row.find("td:eq(1)").text(updatedCategory);
                 row.find("td:eq(2)").text(updatedDescription);
+                row.find("td:eq(5)").text(editStatus);
 
                 closeModal();
             } else {
@@ -418,7 +480,7 @@ $("#saveEditButton").click(function () {
             alert("Error updating category: " + xhr.responseText);
         }
     });
-});
+}
 
 
 
