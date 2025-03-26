@@ -68,6 +68,8 @@ public class CategoriesNameDescriptionResourceCommand implements MVCResourceComm
             apiRequestJSON.put("category", title);
             apiRequestJSON.put("createdDate", currentDate);
             apiRequestJSON.put("description", description);
+            apiRequestJSON.put("totalProjects", 0);
+            apiRequestJSON.put("projectStatus", "Active");
             
             commonUtilService.postApi(apiRequestJSON, resourceRequest, commonUtilService.constantsUtil("categories"));
 

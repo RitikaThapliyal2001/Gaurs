@@ -74,25 +74,30 @@ function projectCategoryGetting() {
         success: function(response) {
             // Parse the response if it's a JSON string
             var parsedData = JSON.parse(response); 
-            var reversedArray = parsedData.jsonAray.reverse(); 
+
+            // Backend se correct key: "jsonArray" (not "jsonAray")
+            var reversedArray = parsedData.jsonArray.reverse(); 
+
             console.log("Reversed categories:", reversedArray);
+
             // Get the dropdown select element
             var select = $("#project-category");
             // Clear any existing options
             select.empty();
             // Add a default "Select a Category" option
             select.append('<option value="" disabled selected>Select a Category</option>');
+
             // Loop through the reversed array and add them to the dropdown
             reversedArray.forEach(function(item) {
-                // Assuming 'category' is the field you want to display in the dropdown
-                var category = item.category || "Unknown Category";  // Replace with the actual key if necessary
-                var value = item.value || item.id;  // Use whatever field you want for the value attribute (e.g., `value` or `id`)
-                
+                // Backend se category ka correct key check karlo (e.g., "name" ya "category")
+                var category = item.name || item.category || "Unknown Category";  
+                var value = item.id || item.value;  
+
                 // Create the option element
-                var option = $('<option>').val(value).text(category);  // Option with value and text
-                select.append(option);  // Add option to the dropdown
+                var option = $('<option>').val(value).text(category);  
+                select.append(option);  
             });
-            
+
             console.log("Categories populated in dropdown.");
         },
         error: function(xhr, status, error) {
@@ -100,6 +105,7 @@ function projectCategoryGetting() {
         }
     });
 }
+
 
 $(document).ready(function() {
     projectCategoryGetting();

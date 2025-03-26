@@ -37,6 +37,7 @@ public class updateCategoryResourceCommand implements MVCResourceCommand {
         String oldCategory = HtmlUtil.unescape(ParamUtil.getString(resourceRequest, "oldCategory"));
         String newCategory = HtmlUtil.unescape(ParamUtil.getString(resourceRequest, "category"));
         String description = HtmlUtil.unescape(ParamUtil.getString(resourceRequest, "description"));
+        String editStatus = HtmlUtil.unescape(ParamUtil.getString(resourceRequest, "editStatus"));
         long id = ParamUtil.getLong(resourceRequest, "id");
 
         JSONArray existingCategories = commonUtilService.getApi(resourceRequest, commonUtilService.constantsUtil("categories"));
@@ -61,6 +62,7 @@ public class updateCategoryResourceCommand implements MVCResourceCommand {
             JSONObject apiRequestJSON = JSONFactoryUtil.createJSONObject();
             apiRequestJSON.put("category", newCategory);
             apiRequestJSON.put("description", description);
+            apiRequestJSON.put("projectStatus", editStatus);
 
             commonUtilService.patchApi(apiRequestJSON, id, resourceRequest, commonUtilService.constantsUtil("categories"));
 
