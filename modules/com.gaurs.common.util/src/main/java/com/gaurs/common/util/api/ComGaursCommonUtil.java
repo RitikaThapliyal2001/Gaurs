@@ -10,11 +10,13 @@ import javax.portlet.ResourceRequest;
  * @author hp
  */
 public interface ComGaursCommonUtil {
-	public String captchaApi();
+	public JSONObject captchaApi();
 	public String postApi(JSONObject jsonObject,ResourceRequest resourceRequest,String Url);
 	public JSONArray getApi(ResourceRequest resourceRequest,String Url);
 	public JSONArray patchApi(JSONObject jsonObject, long id,ResourceRequest resourceRequest,String Url);
 	public JSONArray deleteApi(long id,ResourceRequest resourceRequest,String Url);
 	public String constantsUtil(String tpye);
 	public JSONArray defaultFolderJson();
+    public int verifyCaptcha(JSONObject jsonObject );
+
 }
