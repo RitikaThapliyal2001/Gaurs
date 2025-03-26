@@ -1,4 +1,5 @@
 <%@ include file="/init.jsp"%>
+<portlet:resourceURL var="settingCaptachaChallangeUrl" id="setting/captacha/challange/url"></portlet:resourceURL>
 <div class="container-fluid">
 	<div class="row">
 		<div class="col-md-12">
@@ -79,10 +80,43 @@ function settingCaptcha(){
 function validatingCaptcha(){
 	
 }
+function settingCaptcha(){
+	$.ajax({
+		type: "POST",
+		url: "${settingCaptachaChallangeUrl}",
+		data: {
+			"<portlet:namespace/>initiated": "initiated",
+		},
+		async: false,
+		success: function (data) {
+			var captchaBase64 = data.APP_DATA[0]; // Get Base64 image
+            var captchaToken = data.APP_DATA[1]; // Get CAPTCHA token
+			  $('#captchaImage').attr('src', 'data:image/png;base64,' + captchaBase64);
+			  $('#captchaToken').val(captchaToken);
+			},
+		error: function (data) {
+		},
+	});
+}
 function userData(){
 	firstName=$("#first-name").val();
 	lastName=$("#last-name").val();
 	email=$("#email").val();
 	role=$("#role").val();
+	$.ajax({
+		type: "POST",
+		url: "${userDataInfo}",
+		data: {
+			"<portlet:namespace/>firstName": "firstName",
+			"<portlet:namespace/>lastName": "lastName",
+			"<portlet:namespace/>email": "email",
+			"<portlet:namespace/>role": "role",
+		},
+		async: false,
+		success: function (data) {
+			},
+		error: function (data) {
+		},
+	});
 }
 </script>
