@@ -1,5 +1,12 @@
 <portlet:resourceURL var ="saveProjectCreationFormDetailUrl" id="/save/project/creation/form/detail"></portlet:resourceURL>
 <portlet:resourceURL var ="projectCategoryGettingUrl" id="/project/category/get"></portlet:resourceURL>
+<portlet:resourceURL var ="projectsDataGettingUrl" id="/project/data/get"></portlet:resourceURL>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <div class="form-container">
     <p class="form-title" style="font-size: 24px; font-weight: bold;">Project Creation</p>
     <div class="form-row">
@@ -34,6 +41,22 @@
      </div>
     <button type="button" onclick="saveProjectCreationFormDetail()" class="btn btn-primary">Submit</button>
 </div>
+ <table id="project-list-table" class="display" style="width:100%">
+        <thead>
+            <tr>
+                <th>Project Id</th>
+                <th>Project Name</th>
+                <th>Category</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Status</th>
+                <!-- <th>Action</th> -->
+            </tr>
+        </thead>
+        <tbody id="project-list">
+            <!-- Dynamic content goes here -->
+        </tbody>
+ </table>
 <script>
 
 function saveProjectCreationFormDetail(){
@@ -106,9 +129,51 @@ function projectCategoryGetting() {
     });
 }
 
+function fetchProjectsDataInTable() {
+    $.ajax({
+        type: "POST",
+        url: "${projectsDataGettingUrl}",
+        success: function(response) {
+            // Parse the response if it's a JSON string
+            var parsedData = JSON.parse(response); 
+            var reversedArray = parsedData.jsonArray.reverse(); 
+            var table = $("#project-list-table").DataTable();
+            
+            table.clear(); // Clear previous data from DataTable
+
+            var counter = 1;
+            $.each(reversedArray, function (index, project) {
+                table.row.add([
+                    counter,
+                    project.id,
+                    project.projectTitle,
+                    project.projectCategory,
+                    project.dateCreated,
+                    project.projectExpectedDeliveryDate,
+                    project.projectCategory,
+                ]);
+                counter++;
+            });
+
+            table.draw(); 
+            console.log("data:", reversedArray);
+        },
+        error: function(xhr, status, error) {
+        }
+    });
+}
+
+
 
 $(document).ready(function() {
     projectCategoryGetting();
+    fetchProjectsDataInTable();
+    $("#project-list-table").DataTable({
+        pageLength: 10,
+        lengthMenu: [5, 10, 20, 50],
+        order: [],
+        autoWidth: false
+    });
 });
 
 </script>
