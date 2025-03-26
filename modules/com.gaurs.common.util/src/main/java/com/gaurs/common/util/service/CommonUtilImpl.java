@@ -20,9 +20,9 @@ import org.osgi.service.component.annotations.Component;
 
 @Component(service = ComGaursCommonUtil.class)
 public class CommonUtilImpl implements ComGaursCommonUtil {
-	public static final String PROJECT_CREATION_URL="http://localhost:8080/o/c/projectcreations/";
-	public static final String TICKET_URL="http://localhost:8080/o/c/ticketgenerations/";
-	public static final String CATEGORY_URL="http://localhost:8080/o/c/categories/";
+	public static final String PROJECT_CREATION_URL = "http://localhost:8080/o/c/projectcreations/";
+	public static final String TICKET_URL = "http://localhost:8080/o/c/ticketgenerations/";
+	public static final String CATEGORY_URL = "http://localhost:8080/o/c/categories/";
 	private static Log _log = LogFactoryUtil.getLog(CommonUtilImpl.class.getName());
 	public static String tokenValue = "";
 
@@ -31,17 +31,12 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 		Unirest.setTimeouts(0, 0);
 		JSONObject jsonObj = null;
 		ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
-		String clientId = (String) themeDisplay.getScopeGroup().getExpandoBridge()
-				.getAttribute("Client Id");
-		System.out.println("client id is -------"+clientId);
-		String clientSecret = (String) themeDisplay.getScopeGroup().getExpandoBridge()
-				.getAttribute("Client secret");
-		System.out.println("clientSecret  is -------"+clientSecret);
+		String clientId = (String) themeDisplay.getScopeGroup().getExpandoBridge().getAttribute("Client Id");
+		String clientSecret = (String) themeDisplay.getScopeGroup().getExpandoBridge().getAttribute("Client secret");
+		HttpResponse<String> response = null;
 		try {
-			HttpResponse<String> response;
 			response = Unirest.post(url).header("Content-Type", "application/x-www-form-urlencoded")
-					.field("client_id", clientId)
-					.field("client_secret", clientSecret)
+					.field("client_id", clientId).field("client_secret", clientSecret)
 					.field("grant_type", "client_credentials").asString();
 			try {
 				jsonObj = JSONFactoryUtil.createJSONObject(response.getBody());
@@ -51,47 +46,42 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
+			_log.error("TOKEN RESPONSE----------------" + response.getCode());
 			if (Validator.isNotNull(jsonObj)) {
 				tokenValue = jsonObj.getString("access_token");
-
 			}
 		} catch (UnirestException e) {
-			e.printStackTrace();
+			_log.error("Error----------------" + e.getStackTrace());
 		}
 	}
 
 	@Override
-	public String captchaApi() {
+	public JSONObject captchaApi() {
+		HttpResponse<String> response = null;
 		try {
-			HttpResponse<String> response;
 			Unirest.setTimeouts(0, 0);
 			response = Unirest.get("http://localhost:8080/o/captcha/v1.0/captcha/challenge")
-					.header("Cookie", "GUEST_LANGUAGE_ID=en_US; JSESSIONID=C785FF0E66210C62997A87049980704F")
-					.asString();
-			JSONObject jsonObj;
-			System.out.println("token--" + response.getCode());
-			try {
-				jsonObj = JSONFactoryUtil.createJSONObject(response.getBody());
-			} catch (JSONException e) {
-			} catch (com.liferay.portal.kernel.json.JSONException e) {
-			}
+					.header("accept", "application/json").asString();
 		} catch (UnirestException e) {
-
 		}
-		return null;
+		JSONObject jsonObj = null;
+		try {
+			jsonObj = JSONFactoryUtil.createJSONObject(response.getBody());
+		} catch (JSONException e) {
+		} catch (com.liferay.portal.kernel.json.JSONException e) {
+		}
+		_log.info("CAPTCHA API RESPONSE  :" + response.getCode());
+		return jsonObj;
 	}
 
 	@Override
-	public String postApi(JSONObject jsonObject,ResourceRequest resourceRequest,String Url) {
-		System.out.print("URl is ------"+Url);
+	public String postApi(JSONObject jsonObject, ResourceRequest resourceRequest, String Url) {
 		getAccessToken(resourceRequest);
-		_log.info("RESPONSE-------tokenValue---------" + tokenValue);
 		HttpResponse<String> response = null;
 		try {
 
-			response = Unirest.post(Url).header("Accept", "application/json")
-					.header("Content-Type", "application/json").header("Authorization", "Bearer " + tokenValue)
-					.body(jsonObject.toString()).asString();
+			response = Unirest.post(Url).header("Accept", "application/json").header("Content-Type", "application/json")
+					.header("Authorization", "Bearer " + tokenValue).body(jsonObject.toString()).asString();
 
 		} catch (UnirestException e) {
 		}
@@ -102,16 +92,14 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 			return "error";
 		}
 	}
-	
-	
 
 	@Override
-	public JSONArray getApi(ResourceRequest resourceRequest,String Url) {
+	public JSONArray getApi(ResourceRequest resourceRequest, String Url) {
 		getAccessToken(resourceRequest);
 		HttpResponse<String> response = null;
 		try {
 
-			response = Unirest.get(Url+"?pageSize=-1").header("Accept", "application/json")
+			response = Unirest.get(Url + "?pageSize=-1").header("Accept", "application/json")
 					.header("Content-Type", "application/json").header("Authorization", "Bearer " + tokenValue)
 					.asString();
 
@@ -133,75 +121,78 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	}
 
 	@Override
-	public JSONArray patchApi(JSONObject jsonObject,long id,ResourceRequest resourceRequest,String Url) {
+	public JSONArray patchApi(JSONObject jsonObject, long id, ResourceRequest resourceRequest, String Url) {
 		getAccessToken(resourceRequest);
-		_log.info("patchApi-------tokenValue---------" + tokenValue);
-		_log.info("patchApi-------id---------" + id);
 		HttpResponse<String> response = null;
-		
 		try {
-
-			response = Unirest.patch(Url+id).header("Accept", "application/json")
+			response = Unirest.patch(Url + id).header("Accept", "application/json")
 					.header("Content-Type", "application/json").header("Authorization", "Bearer " + tokenValue)
 					.body(jsonObject.toString()).asString();
-			_log.info("patchApi-------response---------" + response);
-
 		} catch (UnirestException e) {
-			_log.info("patchApi-------here is catch---------");
-			e.printStackTrace();
+			_log.info("error---------" + e.getStackTrace());
 		}
-		System.out.println("Post patchApi --" + response.getCode());
+		_log.info("PATCH API RESPONSE---------" + response.getCode());
 		return null;
 	}
 
 	@Override
-	public JSONArray deleteApi(long id,ResourceRequest resourceRequest,String Url) {
+	public JSONArray deleteApi(long id, ResourceRequest resourceRequest, String Url) {
 		getAccessToken(resourceRequest);
-		_log.info("deleteApi-------tokenValue---------" + tokenValue);
-		_log.info("deleteApi-------id---------" + id);
 		HttpResponse<String> response = null;
 		try {
-			response = Unirest.delete(Url+id).header("Accept", "application/json")
+			response = Unirest.delete(Url + id).header("Accept", "application/json")
 					.header("Content-Type", "application/json").header("Authorization", "Bearer " + tokenValue)
 					.asString();
-			_log.info("deleteApi-------response---------" + response);
-
 		} catch (UnirestException e) {
-			_log.info("deleteApi-------here is catch---------");
-			e.printStackTrace();
+			_log.info("error---------" + e.getStackTrace());
 		}
-		System.out.println("Post deleteApi --" + response.getCode());
+		_log.info("DELTE API RESPONSE-------------" + response.getCode());
 		return null;
 	}
+
 	@Override
 	public String constantsUtil(String Type) {
-	    if (Type != null && Type.contains("Project")) {
-	        return PROJECT_CREATION_URL;
-	    } else if (Type != null && Type.contains("Ticket")) {
-	        return TICKET_URL;
-	    }else if (Type != null && Type.contains("categories")) {
-	        return CATEGORY_URL;
-	    }else {
-	        return "Invalid URL type";  
-	    }
+		if (Type != null && Type.equals("Project")) {
+			return PROJECT_CREATION_URL;
+		} else if (Type != null && Type.equals("Ticket")) {
+			return TICKET_URL;
+		} else if (Type != null && Type.equals("categories")) {
+			return CATEGORY_URL;
+		} else {
+			return "Invalid URL type";
+		}
 	}
 
 	@Override
 	public JSONArray defaultFolderJson() {
-	    JSONArray arryRequestJSON = JSONFactoryUtil.createJSONArray();
+		JSONArray arryRequestJSON = JSONFactoryUtil.createJSONArray();
 
-	    arryRequestJSON.put("MEP");
-	    arryRequestJSON.put("Interior");
-	    arryRequestJSON.put("Transportation");
-	    arryRequestJSON.put("Facade Consultation");
-	    arryRequestJSON.put("Lighting Design");
-	    arryRequestJSON.put("Swimming pool and Water");
-	    arryRequestJSON.put("Others");
-	    arryRequestJSON.put("Structure");
-	    arryRequestJSON.put("Architecture");
+		arryRequestJSON.put("MEP");
+		arryRequestJSON.put("Interior");
+		arryRequestJSON.put("Transportation");
+		arryRequestJSON.put("Facade Consultation");
+		arryRequestJSON.put("Lighting Design");
+		arryRequestJSON.put("Swimming pool and Water");
+		arryRequestJSON.put("Others");
+		arryRequestJSON.put("Structure");
+		arryRequestJSON.put("Architecture");
 
-	    return arryRequestJSON;
+		return arryRequestJSON;
 	}
 
+	@Override
+	public int verifyCaptcha(JSONObject verificationObj) {
+		Unirest.setTimeouts(0, 0);
+		HttpResponse<String> response = null;
+		try {
+			response = Unirest.post("http://localhost:8080/o/captcha/v1.0/captcha/response")
+					.header("Accept", "application/json").header("Content-Type", "application/json")
+					.basicAuth("test@liferay.com", "test").body(verificationObj.toString()).asString();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		_log.info("Captcha Verification Challange--" + response.getCode());
+		return response.getCode();
+	}
 
 }
