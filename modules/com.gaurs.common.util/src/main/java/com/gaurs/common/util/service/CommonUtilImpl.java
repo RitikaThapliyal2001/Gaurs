@@ -23,6 +23,7 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	public static final String PROJECT_CREATION_URL = "http://localhost:8080/o/c/projectcreations/";
 	public static final String TICKET_URL = "http://localhost:8080/o/c/ticketgenerations/";
 	public static final String CATEGORY_URL = "http://localhost:8080/o/c/categories/";
+	public static final String PROJECT_CREATION_ADDITIONAL_DETAIL_URL="http://localhost:8080/o/c/projectcreationadditionaldetails/";
 	private static Log _log = LogFactoryUtil.getLog(CommonUtilImpl.class.getName());
 	public static String tokenValue = "";
 
@@ -158,7 +159,9 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 			return TICKET_URL;
 		} else if (Type != null && Type.equals("categories")) {
 			return CATEGORY_URL;
-		} else {
+		}else if (Type != null && Type.contains("projectAdditionalDetail")) {
+            return PROJECT_CREATION_ADDITIONAL_DETAIL_URL;
+        } else {
 			return "Invalid URL type";
 		}
 	}

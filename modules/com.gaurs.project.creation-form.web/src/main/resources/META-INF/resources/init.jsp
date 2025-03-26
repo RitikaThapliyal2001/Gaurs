@@ -11,3 +11,4 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 
 <portlet:defineObjects />
 <%@ include file="/project-creation.jsp" %>
+<%@ include file="/project-creation-additional-details.jsp" %>
