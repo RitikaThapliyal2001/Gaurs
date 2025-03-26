@@ -9,6 +9,8 @@ import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.Validator;
 
 import java.io.PrintWriter;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -39,16 +41,19 @@ public class TicketGenerationResourceCommand implements MVCResourceCommand{
 		int num = random.nextInt(10000);  
 		referenceNumber = String.format("%04d", num); 
 		}
-
+		 SimpleDateFormat isoFormat = new SimpleDateFormat("yyyy-MM-dd");
+		String formattedDate = isoFormat.format(new Date());
 		System.out.println("Generated Number: " + referenceNumber);
+		System.out.println("formattedDate" + formattedDate);
 		
 		  JSONObject apiRequestJSON = JSONFactoryUtil.createJSONObject();
           apiRequestJSON.put("nameOfApplicant", applicantName);
           apiRequestJSON.put("departmentName", departmentName);
           apiRequestJSON.put("description", description);
           apiRequestJSON.put("referenceNumber", referenceNumber);
-          apiRequestJSON.put("priority", "Low");
+          apiRequestJSON.put("priority", "Normal");
           apiRequestJSON.put("ticketStatus", "Open");
+          apiRequestJSON.put("createdDate", formattedDate);
          
           String result=null;
         result= commonUtilService.postApi(apiRequestJSON,resourceRequest,commonUtilService.constantsUtil("Ticket"));
