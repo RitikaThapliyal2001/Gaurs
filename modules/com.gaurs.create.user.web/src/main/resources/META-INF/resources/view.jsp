@@ -1,5 +1,17 @@
 <%@ include file="/init.jsp"%>
 <portlet:resourceURL var="settingCaptachaChallangeUrl" id="setting/captacha/challange/url"></portlet:resourceURL>
+<portlet:resourceURL var="challengeVerificationUrl" id="/challenge/verification/url"></portlet:resourceURL>
+<portlet:resourceURL var="userDataInfo" id="/user/Data/Info"></portlet:resourceURL>
+<portlet:resourceURL var="fetchingLiferayRole" id="/fetching/liferay/role"></portlet:resourceURL>
+<portlet:resourceURL var="gettingUserList" id="/getting/user/list"></portlet:resourceURL>
+<portlet:resourceURL var="editUserDetails" id="/edit/user/details"></portlet:resourceURL>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
 <div class="container-fluid">
 	<div class="row">
 		<div class="col-md-12">
@@ -7,116 +19,528 @@
 		</div>
 	</div>
 	<div class="row">
-		<div class="col-md-6">
+		<div class="col-md-4">
 			<div class="form-group">
-				<label for="first-name">First Name*</label>
-				<input type="text" class="form-control" id="first-name" name="first-name" required>
-				<span id="first-name-validation" class="hide error-text">Please enter First Name</span>
+				<label for="first-name">First Name*</label> <input type="text"
+					class="form-control" id="first-name" name="first-name" required>
+				<span id="first-name-validation" class="hide error-text">Please
+					enter First Name</span>
 			</div>
 		</div>
-		<div class="col-md-6">
+		<div class="col-md-4">
 			<div class="form-group">
-				<label for="last-name">Last Name*</label>
-				<input type="text" class="form-control" id="last-name" name="last-name" required>
-				<span id="last-name-validation" class="hide error-text">Please enter Last Name</span>
+				<label for="last-name">Last Name*</label> <input type="text"
+					class="form-control" id="last-name" name="last-name" required>
+				<span id="last-name-validation" class="hide error-text">Please
+					enter Last Name</span>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="form-group">
+				<label for="product-name">Email Address<span class=required>*</span></label>
+				<input type="text" class="form-control" id="email" name="email"
+					required> <span id="email-validation"
+					class="hide error-text"></span>
 			</div>
 		</div>
 	</div>
 	<div class="row">
-		<div class="col-md-6">
+		<div class="col-md-4">
 			<div class="form-group">
-				<label for="email">Email*</label>
-				<input type="email" class="form-control" id="email" name="email" required>
-				<span id="email-validation" class="hide error-text">Please enter valid Email</span>
+				<label for="product-name">Department<span class=required>*</span></label>
+				<input type="text" class="form-control" id="department" name="department"
+					required>
 			</div>
 		</div>
-		<div class="col-md-6">
+		<div class="col-md-4">
 			<div class="form-group">
-				<label for="role">Role*</label>
-				<select class="form-control" id="role" name="role" required>
+				<label for="role">Role*</label> <select class="form-control select2"
+					id="role" name="role" required>
 					<option value="">-- Select Role --</option>
 					<option value="Admin">Admin</option>
 					<option value="Manager">Manager</option>
 					<option value="User">User</option>
 					<option value="Guest">Guest</option>
-				</select>
-				<span id="role-validation" class="hide error-text">Please select a Role</span>
+				</select> <span id="role-validation" class="hide error-text">Please
+					select a Role</span>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="form-group">
+				<label for="password">Password*</label> <input type="password"
+					class="form-control" id="password" name="password" required>
+				<span id="password-validation" class="hide error-text">Please
+					enter Password</span>
 			</div>
 		</div>
 	</div>
 	<div class="row">
-		<div class="col-md-6">
+		<div class="col-md-4">
+			<div class="form-group">
+				<label for="confirm-password">Confirm Password*</label> <input
+					type="password" class="form-control" id="confirm-password"
+					name="confirm-password" required> <span
+					id="confirm-password-validation" class="hide error-text">Passwords
+					do not match</span>
+			</div>
+		</div>
+			<div class="col-md-6">
 			<div class="form-group">
 				<label for="">Enter Captcha<span class="required">*</span></label>
 				<div class="row">
-					<div class="col-md-6">
+					<div class="col-md-3">
 						<div class="captcha-images">
-							<img id="captchaImage" alt="captcha" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABECAYAAABK3PEEAAAACXBIWXMAAC4jAAAuIwF4pT92AAABBUlEQVR4Xu3VAQkAIBDFUO0fRLCD2RSM8dg12Mbn5trnjo41MAvMtv1gBbb7FhjvW+AC6wZwvn5wgXEDOF4LLjBuAMdrwQXGDeB4LbjAuAEcrwUXGDeA47XgAuMGcLwWXGDcAI7XgguMG8DxWnCBcQM4XgsuMG4Ax2vBBcYN4HgtuMC4ARyvBRcYN4DjteAC4wZwvBZcYNwAjteCC4wbwPFacIFxAzheCy4wbgDHa8EFxg3geC24wLgBHK8FFxg3gOO14ALjBnC8Flxg3ACO14ILjBvA8VpwgXEDOF4LLjBuAMdrwQXGDeB4LbjAuAEcrwUXGDeA47XgAuMGcLwWXGDcAI73ADVez7kdh2y/AAAAAElFTkSuQmCC" class="captcha">
-							<img src="/documents/d/asset-library-32643/refresh" alt="refresh" class="refresh" id="refresh-captcha-btn">
+							<img id="captchaImage" alt="captcha"
+								src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABECAYAAABK3PEEAAAACXBIWXMAAC4jAAAuIwF4pT92AAABBUlEQVR4Xu3VAQkAIBDFUO0fRLCD2RSM8dg12Mbn5trnjo41MAvMtv1gBbb7FhjvW+AC6wZwvn5wgXEDOF4LLjBuAMdrwQXGDeB4LbjAuAEcrwUXGDeA47XgAuMGcLwWXGDcAI7XgguMG8DxWnCBcQM4XgsuMG4Ax2vBBcYN4HgtuMC4ARyvBRcYN4DjteAC4wZwvBZcYNwAjteCC4wbwPFacIFxAzheCy4wbgDHa8EFxg3geC24wLgBHK8FFxg3gOO14ALjBnC8Flxg3ACO14ILjBvA8VpwgXEDOF4LLjBuAMdrwQXGDeB4LbjAuAEcrwUXGDeA47XgAuMGcLwWXGDcAI73ADVez7kdh2y/AAAAAElFTkSuQmCC"
+								class="captcha"> <img
+								src="/documents/d/asset-library-32322/refresh" alt="refresh"
+								class="refresh" id="refresh-captcha-btn">
 						</div>
 					</div>
-					<div class="col-md-6">
-						<input class="form-control" type="text" name="captcha-solved-text" id="captcha-solved-text">
+					<div class="col-md-3">
+						<input class="form-control" type="text" name="captcha-solved-text"
+							id="captcha-solved-text">
 					</div>
 				</div>
-				<span id="captcha-message" class="hide error-text">Please enter valid captcha</span>
-				<span id="captcha-success-message" class="hide success-text">Verified successfully</span>
+				<span id="captcha-message" class="hide error-text">Please
+					enter valid captcha</span> <span id="captcha-success-message"
+					class="hide success-text">Verified successfully</span>
 			</div>
 		</div>
 	</div>
 	<div class="row mt-4">
 		<div class="col-md-12 text-center">
-			<button type="submit" class="btn btn-primary px-4">Submit</button>
+			<button class="btn btn-primary px-4" id="submit-btn"
+				onclick="validatingCaptcha()">Submit</button>
 		</div>
 	</div>
+ <table id="user-list-table" class="display" style="width:100%">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Email</th>
+                <th>Roles</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody id="user-list">
+            <!-- Dynamic content goes here -->
+        </tbody>
+    </table>
+    
+<input type="hidden" id="captchaToken" name="captchaToken" />
+<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editUserModalLabel">Edit User Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="editUserForm">
+          <div class="row">
+            <div class="col-md-4">
+              <div class="form-group">
+                <label for="edit-first-name">First Name*</label>
+                <input type="text" class="form-control" id="edit-first-name" name="edit-first-name" required>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label for="edit-last-name">Last Name*</label>
+                <input type="text" class="form-control" id="edit-last-name" name="edit-last-name" required>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label for="edit-email">Email Address*</label>
+                <input type="email" class="form-control" id="edit-email" name="edit-email" required>
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-4">
+              <div class="form-group">
+                <label for="edit-department">Department*</label>
+                <input type="text" class="form-control" id="edit-department" name="edit-department" required>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label for="edit-role">Role*</label>
+                <select class="form-control select2" id="edit-role" name="edit-role" required>
+                  <option value="">-- Select Role --</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label for="edit-password">Password*</label>
+                <input type="password" class="form-control" id="edit-password" name="edit-password" required>
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-4">
+              <div class="form-group">
+                <label for="edit-confirm-password">Confirm Password*</label>
+                <input type="password" class="form-control" id="edit-confirm-password" name="edit-confirm-password" required>
+                <span
+					id="edit-confirm-password-validation" class="hide error-text">Passwords
+					do not match</span>
+              </div>
+            </div>
+          </div>
+          <input type="hidden" id="edit-user-id" name="edit-user-id" />
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" onclick="editUser()">Save Changes</button>
+      </div>
+    </div>
+  </div>
 </div>
+
+
+</div>
+
 <script>
-$(document).ready(function () {
+$(document).ready(function() {
+	
+	settingCaptcha();
+	fetchingRole("");
+	 $("#user-list-table").DataTable({
+	        pageLength: 10,
+	        lengthMenu: [5, 10, 20, 50],
+	        order: [],
+	        autoWidth: false
+	    });
+	gettingUserList();
+	
+});
+$("#refresh-captcha-btn").on('click', function() {
 	settingCaptcha();
 });
-function settingCaptcha(){
-	
-}
-function validatingCaptcha(){
-	
-}
-function settingCaptcha(){
+function settingCaptcha() {
 	$.ajax({
-		type: "POST",
-		url: "${settingCaptachaChallangeUrl}",
-		data: {
-			"<portlet:namespace/>initiated": "initiated",
+		type : "POST",
+		url : "${settingCaptachaChallangeUrl}",
+		data : {
+			"<portlet:namespace/>initiated" : "initiated",
 		},
-		async: false,
-		success: function (data) {
+		async : false,
+		success : function(data) {
 			var captchaBase64 = data.APP_DATA[0]; // Get Base64 image
-            var captchaToken = data.APP_DATA[1]; // Get CAPTCHA token
-			  $('#captchaImage').attr('src', 'data:image/png;base64,' + captchaBase64);
-			  $('#captchaToken').val(captchaToken);
-			},
-		error: function (data) {
+			var captchaToken = data.APP_DATA[1]; // Get CAPTCHA token
+			$('#captchaImage').attr('src',
+					'data:image/png;base64,' + captchaBase64);
+			$('#captchaToken').val(captchaToken);
+		},
+		error : function(data) {
 		},
 	});
 }
-function userData(){
-	firstName=$("#first-name").val();
-	lastName=$("#last-name").val();
-	email=$("#email").val();
-	role=$("#role").val();
+var captchaFlag = true
+function validatingCaptcha() {
+	$("#submit-btn").prop('disabled', true);
+	solvedText = $('#captcha-solved-text').val();
+	captchaToken = $('#captchaToken').val();
 	$.ajax({
-		type: "POST",
-		url: "${userDataInfo}",
-		data: {
-			"<portlet:namespace/>firstName": "firstName",
-			"<portlet:namespace/>lastName": "lastName",
-			"<portlet:namespace/>email": "email",
-			"<portlet:namespace/>role": "role",
+		type : "POST",
+		url : "${challengeVerificationUrl}",
+		data : {
+			"<portlet:namespace/>solvedText" : solvedText,
+			"<portlet:namespace/>captchaToken" : captchaToken,
 		},
-		async: false,
-		success: function (data) {
-			},
-		error: function (data) {
+		success : function(data) {
+			var resCode = data.APP_DATA;
+			if (resCode !== 204) {
+				$("#captcha-message").removeClass("hide");
+				$("#captcha-success-message").addClass("hide");
+				settingCaptcha();
+				captchaFlag = false;
+				fieldValidation();
+				$("#submit-btn").prop('disabled', false);
+			} else {
+				captchaFlag = true;
+				fieldValidation();
+				$("#captcha-message").addClass("hide");
+				$("#captcha-success-message").removeClass("hide");
+				$("#submit-btn").prop('disabled', false);
+			}
+		},
+		error : function(data) {
 		},
 	});
 }
+function addingUser() {
+	firstName = $("#first-name").val();
+	lastName = $("#last-name").val();
+	email = $("#email").val();
+	role = $("#role").val();
+	password = $("#password").val();
+	confirmPassword = $("#confirm-password").val();
+	department = $("#department").val();
+	$.ajax({
+		type : "POST",
+		url : "${userDataInfo}",
+		data : {
+			"<portlet:namespace/>firstName" : firstName,
+			"<portlet:namespace/>lastName" : lastName,
+			"<portlet:namespace/>email" : email,
+			"<portlet:namespace/>role" : role,
+			"<portlet:namespace/>password" : password,
+			"<portlet:namespace/>confirmPassword" : confirmPassword,
+			"<portlet:namespace/>department" : department,
+		},
+		async : false,
+		success : function(registrationStatus) {
+			if (registrationStatus != null) {
+				var response=registrationStatus.response;
+				console.log("Response of User :"+response);
+				if(response=="0"){
+					$("#email-validation").addClass("hide");
+					Liferay.Util.openToast({message: "User Created Successfully", type: 'success'});
+					gettingUserList();
+					$("#email-validation").text("");
+					$("#first-name").val("");
+					$("#last-name").val("");
+					$("#email").val("");
+					$("#role").val("");
+					$("#password").val("");
+					$("#confirm-password").val("");
+					$("#department").val("");
+					$("#captcha-solved-text").val("");
+				}else if(response=="1"){
+					$("#email-validation").removeClass("hide");
+					$("#email-validation").text("Email Id Already Exist");
+				}
+			}
+		},
+		error : function(data) {
+		},
+	});
+}
+function fetchingRole(type) {
+	$.ajax({
+		type : "POST",
+		url : "${fetchingLiferayRole}",
+		data : {
+			"<portlet:namespace/>role" : "role",
+		},
+		async : false,
+		success : function(data) {
+			debugger;
+			var response = data.APP_DATA;
+			if(type=="edit"){
+				$("#edit-role").empty();
+				$("#edit-role").append('<option value="" selected>Select Role</option>'); // Add default option
+				$.each(response, function(index, entry) {
+					var option = '<option value="' + entry.roles + '">'
+							+ entry.roles + '</option>';
+					$("#edit-role").append(option);
+				});
+			}else{
+				$("#role").empty();
+				$("#role").append('<option value="" selected>Select Role</option>'); // Add default option
+				$.each(response, function(index, entry) {
+					var option = '<option value="' + entry.roles + '">'
+							+ entry.roles + '</option>';
+					$("#role").append(option);
+				});
+			}
+			
+		},
+		error : function(data) {
+			console.error("Error fetching roles", data);
+		},
+	});
+}
+submit = true;
+function fieldValidation() {
+	submit = true;
+	firstName = $("#first-name").val();
+	if (!firstName) {
+		$("#first-name-validation").removeClass("hide")
+		submit = false;
+	} else {
+		$("#first-name-validation").addClass("hide")
+	}
+	lastName = $("#last-name").val();
+	if (!lastName) {
+		$("#last-name-validation").removeClass("hide")
+		submit = false;
+	} else {
+		$("#last-name-validation").addClass("hide");
+	}
+	email = $("#email").val();
+	if (!email) {
+		$("#email-validation").removeClass("hide");
+		$("#email-validation").text("Please enter your Email");
+		submit = false;
+	} else {
+		$("#email-validation").addClass("hide");
+	}
+	password = $("#password").val();
+	confirmPassword = $("#confirm-password").val();
+	if (!password) {
+		$("#password-validation").removeClass("hide");
+		submit = false;
+	} else {
+		$("#password-validation").addClass("hide");
+	}
+
+	if (password !== confirmPassword || !confirmPassword) {
+		$("#confirm-password-validation").removeClass("hide");
+		submit = false;
+	} else {
+		$("#confirm-password-validation").addClass("hide");
+	}
+
+	if (!captchaFlag) {
+		submit = false;
+	}
+	if (submit) {
+		addingUser();
+	}
+}
+function gettingUserList() {
+	$.ajax({
+		type : "POST",
+		url : "${gettingUserList}",
+		data : {
+			"<portlet:namespace/>userList" : "userList",
+		},
+		async : false,
+		success: function (data) {
+		    var response = data.APP_DATA;
+		    var table = $("#user-list-table").DataTable();
+		    table.clear(); // Clear previous data from DataTable
+		    var counter = 1;
+		    var reversedArray = response.reverse();
+		    $.each(reversedArray, function (index, user) {
+		        var roles = "";
+		        if (Array.isArray(user.role)) {
+		            roles = user.role.map(function (r) {
+		                return r.name;
+		            }).join(", ");
+		        }
+		        table.row.add([
+		            counter,
+		            user.name,
+		            user.department || "",
+		            user.email,
+		            roles,
+		            "<button onclick='editRow(this, " + user.userId + ")'>Edit</button>",
+		            "<button onclick='deleteRow(this, " + user.userId + ")'>Delete</button>"
+		        ]);
+		        counter++;
+		    });
+
+		    table.draw(false); // false = don’t reset pagination
+		},
+		error : function(data) {
+		},
+	});
+}
+
+/* function editRow(button, userId) {
+    var row = $(button).closest("tr");
+    var fullName = row.find("td:eq(1)").text().trim();
+    var firstName = fullName.split(" ")[0];
+    var lastName = fullName.split(" ").slice(1).join(" ");
+    $('#edit-first-name').val(firstName);
+    $('#edit-last-name').val(lastName);
+    var department = row.find("td:eq(2)").text().trim();
+    var jobTitle = row.find("td:eq(3)").text().trim();
+    var organisation = row.find("td:eq(4)").text().trim();
+    var userGroup = row.find("td:eq(5)").text().trim();
+    var email = row.find("td:eq(6)").text().trim();
+    var role = row.find("td:eq(7)").text().trim();
+
+    $('#edit-user-id').val(userId);
+    $('#edit-email').val(email);
+    $('#edit-department').val(department);
+    $('#edit-role').val(role);
+    $('#edit-password').val('');
+    $('#edit-confirm-password').val('');
+    $('#editUserModal').modal('show');
+}
+ */
+async function editRow(button, userId) {
+	fetchingRole("edit");
+    var row = $(button).closest("tr");
+    var fullName = row.find("td:eq(1)").text().trim();
+    var firstName = fullName.split(" ")[0];
+    var lastName = fullName.split(" ").slice(1).join(" ");
+    $('#edit-first-name').val(firstName);
+    $('#edit-last-name').val(lastName);
+    var department = row.find("td:eq(2)").text().trim();
+    var email = row.find("td:eq(3)").text().trim();
+    var role = row.find("td:eq(4)").text().trim();
+
+    $('#edit-user-id').val(userId);
+    $('#edit-email').val(email);
+    $('#edit-department').val(department);
+    //$('#edit-role').val(role);
+    $('#edit-password').val('');
+    $('#edit-confirm-password').val('');
+    $('#editUserModal').modal('show');
+    var roleArray = role.split(',').map(item => item.trim());
+    $('#edit-role').val(roleArray).trigger('change');
+
+}
+function editUser(){
+		userId=$('#edit-user-id').val();
+		editFirstName= $('#edit-first-name').val();
+		editLastName= $('#edit-last-name').val();
+		editEmail= $('#edit-email').val();
+		editDepartment=  $('#edit-department').val();
+		editRole=$('#edit-role').val();
+	   	editPassword= $('#edit-password').val();
+	    editConfirmPass=$('#edit-confirm-password').val();
+	    if(editPassword){
+	    	if (editPassword !== editConfirmPass || !editConfirmPass) {
+				$("#edit-confirm-password-validation").removeClass("hide");
+				submit = false;
+			} else {
+				$("#edit-confirm-password-validation").addClass("hide");
+			}
+	    }
+		if(submit){
+			$.ajax({
+				type : "POST",
+				url : "${editUserDetails}",
+				data : {
+					"<portlet:namespace/>userId" : userId,
+					"<portlet:namespace/>editFirstName" : editFirstName,
+					"<portlet:namespace/>editLastName" : editLastName,
+					"<portlet:namespace/>editEmail" : editEmail,
+					"<portlet:namespace/>editDepartment" : editDepartment,
+					"<portlet:namespace/>editRole" : editRole,
+					"<portlet:namespace/>editPassword" : editPassword,
+					"<portlet:namespace/>editConfirmPass" : editConfirmPass,
+				},
+				async:false,
+				success : function(data) {
+					var response = data.status;
+					if(response=="1"){
+						Liferay.Util.openToast({message: "User Data Updated Successfully", type: 'success'});	
+						gettingUserList();
+						$('#editUserModal').modal('hide');
+					}else{
+						Liferay.Util.openToast({message: "Email id Already Exist", type: 'danger'});
+					}
+					
+				},
+				error : function(data) {
+				},
+			});
+		}
+}
+
 </script>
