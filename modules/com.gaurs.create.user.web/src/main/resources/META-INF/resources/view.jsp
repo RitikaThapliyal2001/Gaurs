@@ -37,7 +37,7 @@ body{
 }
 .form-group .form-control{
 	background: transparent;
-    border: 1px solid var(--gray-700);
+    border: 1px solid var(--gray-500);
     border-radius: 8px;
     font-weight: 500;
     padding-left: 0.45rem;
@@ -46,12 +46,12 @@ body{
 }
 .form-control.focus, .form-control:focus-visible, select.form-control:focus-visible{
 	background: transparent;
-    border: 1px solid var(--gray-700);
+    border: 1px solid var(--gray-500);
     box-shadow: none;
 }
 input:-internal-autofill-selected{
 	background: transparent;
-    border: 1px solid var(--gray-700);
+    border: 1px solid var(--gray-500);
     box-shadow: none;
 }
 .select-wrapper::after {
@@ -108,6 +108,47 @@ input:-internal-autofill-selected{
 .eye-icon:hover {
   color: var(--gray-900);
 }
+
+/* modal css */
+.modal-content{
+	border-radius: 0;
+}
+.modal-header, .modal-body, .modal-footer{
+	border:none;
+}
+.modal-header button{
+	font-size: 2rem;
+	background: transparent;
+    border: none;
+}
+.modal-body .form-group{
+	padding:0;
+}
+.modal-body .form-group .form-control{
+	border-radius: 0px;
+}
+.modal-footer{
+    display: flex;
+    justify-content: center;
+}
+.modal-footer button{
+	padding: 0.35rem 3rem;
+    margin: 0 0.55rem;
+    font-size: var(--h5-font-size);
+    border-radius: 0;
+    color: var(--white);
+}
+.modal-footer button:hover{
+	color: var(--white);
+}
+.modal-footer .close-btn{
+    background-color: var(--gray-800);
+    border: 1px solid var(--gray-800);
+}
+.modal-footer .update-btn{
+    background-color: #3AAF3C;
+    border: 1px solid #3AAF3C;
+}
 </style>
 <section class="user-management">
 	<div class="user-creation-form">
@@ -134,15 +175,13 @@ input:-internal-autofill-selected{
 						<span id="email-validation" class="hide error-text"></span>
 					</div>
 				</div>
-			</div>
-			<div class="row">
 				<div class="col-md-4">
 					<div class="form-group">
 						<label for="role">Role</label> 
 						<div class="select-wrapper">
 							<select class="form-control select2"
 								id="role" name="role" required>
-								<option value="">-- Select Role --</option>
+								<option selected disabled>Please Select Role</option>
 								<option value="Admin">Admin</option>
 								<option value="Manager">Manager</option>
 								<option value="User">User</option>
@@ -171,8 +210,6 @@ input:-internal-autofill-selected{
 						<span id="password-validation" class="hide error-text">Please enter Password</span>
 					</div>
 				</div>
-			</div>
-			<div class="row">
 				<div class="col-md-4">
 					<div class="form-group">
 						<label for="confirm-password">Confirm Password</label> 
@@ -207,8 +244,6 @@ input:-internal-autofill-selected{
 							class="hide success-text">Verified successfully</span>
 					</div>
 				</div>
-			</div>
-			<div class="row">
 				<div class="col-md-12 text-center">
 					<div class="form-group">
 						<button class="submit-btn" id="submit-btn"
@@ -236,86 +271,101 @@ input:-internal-autofill-selected{
 				   <!-- Dynamic content goes here -->
 			   </tbody>
 		   </table>
-		   
-	   <input type="hidden" id="captchaToken" name="captchaToken" />
-	   <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
-		 <div class="modal-dialog modal-lg">
-		   <div class="modal-content">
-			 <div class="modal-header">
-			   <h5 class="modal-title" id="editUserModalLabel">Edit User Details</h5>
-			   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-			 </div>
-			 <div class="modal-body">
-			   <form id="editUserForm">
-				 <div class="row">
-				   <div class="col-md-4">
-					 <div class="form-group">
-					   <label for="edit-first-name">First Name*</label>
-					   <input type="text" class="form-control" id="edit-first-name" name="edit-first-name" required>
-					 </div>
-				   </div>
-				   <div class="col-md-4">
-					 <div class="form-group">
-					   <label for="edit-last-name">Last Name*</label>
-					   <input type="text" class="form-control" id="edit-last-name" name="edit-last-name" required>
-					 </div>
-				   </div>
-				   <div class="col-md-4">
-					 <div class="form-group">
-					   <label for="edit-email">Email Address*</label>
-					   <input type="email" class="form-control" id="edit-email" name="edit-email" required>
-					    <span id="edit-email-validation" class="hide error-text"></span>
-					   
-					 </div>
-				   </div>
-				 </div>
-				 <div class="row mt-3">
-				   <div class="col-md-4">
-					 <div class="form-group">
-					   <label for="edit-department">Department*</label>
-					   <input type="text" class="form-control" id="edit-department" name="edit-department" required>
-					 </div>
-				   </div>
-				   <div class="col-md-4">
-					 <div class="form-group">
-					   <label for="edit-role">Role*</label>
-					   <select class="form-control select2" id="edit-role" name="edit-role" required>
-						 <option value="">-- Select Role --</option>
-					   </select>
-					 </div>
-				   </div>
-				    <input type="hidden" id="original-role-val" name="original-role-val" />
-		            <input type="hidden" id="original-email-val" name="original-email-val" />
-				   <div class="col-md-4">
-					 <div class="form-group">
-					   <label for="edit-password">Password*</label>
-					   <input type="password" class="form-control" id="edit-password" name="edit-password" required>
-					 </div>
-				   </div>
-				 </div>
-				 <div class="row mt-3">
-				   <div class="col-md-4">
-					 <div class="form-group">
-					   <label for="edit-confirm-password">Confirm Password*</label>
-					   <input type="password" class="form-control" id="edit-confirm-password" name="edit-confirm-password" required>
-					   <span
-						   id="edit-confirm-password-validation" class="hide error-text">Passwords
-						   do not match</span>
-					 </div>
-				   </div>
-				 </div>
-				 <input type="hidden" id="edit-user-id" name="edit-user-id" />
-			   </form>
-			 </div>
-			 <div class="modal-footer">
-			   <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-			   <button type="button" class="btn btn-primary" onclick="editUser()">Save Changes</button>
-			 </div>
-		   </div>
-		 </div>
+
+		   <input type="hidden" id="captchaToken" name="captchaToken" />
+			<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header">
+							<img src="" alt="Logo" class="img-fluid">
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+     							<span aria-hidden="true">&times;</span>
+ 							</button>
+						</div>
+						<div class="modal-body">
+							<form id="editUserForm">
+								<div class="row">
+									<div class="col-md-4">
+										<div class="form-group">
+										<label for="edit-first-name">First Name</label>
+										<input type="text" class="form-control" id="edit-first-name" name="edit-first-name" required>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="form-group">
+										<label for="edit-last-name">Last Name</label>
+										<input type="text" class="form-control" id="edit-last-name" name="edit-last-name" required>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="form-group">
+										<label for="edit-email">Email Address</label>
+										<input type="email" class="form-control" id="edit-email" name="edit-email" required>
+											<span id="edit-email-validation" class="hide error-text"></span>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="form-group">
+										<label for="edit-department">Department</label>
+										<input type="text" class="form-control" id="edit-department" name="edit-department" required>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="form-group">
+											<label for="edit-role">Role</label>
+											<div class="select-wrapper">
+												<select class="form-control select2"
+													id="edit-role" name="edit-role" required>
+													<option selected disabled>Please Select Role</option>
+													<!-- <option value="Admin">Admin</option>
+													<option value="Manager">Manager</option>
+													<option value="User">User</option>
+													<option value="Guest">Guest</option> -->
+												</select> 
+											</div>
+										</div>
+									</div>
+									<input type="hidden" id="original-role-val" name="original-role-val" />
+									<input type="hidden" id="original-email-val" name="original-email-val" />
+									<div class="col-md-4">
+										<div class="form-group">
+											<label for="edit-password">Password</label>
+											<div class="password-box">
+												<input type="password" class="form-control" id="edit-password" name="edit-password" required>
+												<span class="eye-icon" id="toggle-password">
+													<i id="eye-icon" class="fa fa-eye"></i>
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="form-group">
+											<label for="edit-confirm-password">Confirm Password</label>
+											<div class="password-box">
+												<input type="password" class="form-control" id="edit-confirm-password" name="edit-confirm-password" required>
+												<span class="eye-icon" id="toggle-password">
+													<i id="eye-icon" class="fa fa-eye"></i>
+												</span>
+											</div>
+											<span
+										id="edit-confirm-password-validation" class="hide error-text">Passwords
+										do not match</span>
+										</div>
+									</div>
+								</div>
+								<input type="hidden" id="edit-user-id" name="edit-user-id" />
+							</form>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn close-btn" data-bs-dismiss="modal">Close</button>
+							<button type="button" class="btn update-btn" onclick="editUser()">Update</button>
+						</div>
+					</div>
+				</div>
+			</div>	
 	   </div>
-	   </div>
-	</div>	
+	</div>
+	
 </section>
 
 <script>
