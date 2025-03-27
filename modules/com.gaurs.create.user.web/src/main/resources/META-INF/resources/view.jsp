@@ -11,202 +11,304 @@
 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<style>
+body{
+	font-family : var(--font-family-base);
+}
+.user-management{
+	background-color: var(--white);
+}
+.form-group{
+	padding: 0 2rem 0 0;
+	margin-bottom: 1rem;
+}
+.form-group label{
+	font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    color: var(--black);
+}
+.form-group .error-text{
+	font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
+    color: var(--danger);
+}
+.form-group .form-control{
+	background: transparent;
+    border: 1px solid var(--gray-700);
+    border-radius: 8px;
+    font-weight: 500;
+    padding-left: 0.45rem;
+    font-size: var(--font-size-sm);
+    color: var(--gray-800);
+}
+.form-control.focus, .form-control:focus-visible, select.form-control:focus-visible{
+	background: transparent;
+    border: 1px solid var(--gray-700);
+    box-shadow: none;
+}
+input:-internal-autofill-selected{
+	background: transparent;
+    border: 1px solid var(--gray-700);
+    box-shadow: none;
+}
+.select-wrapper::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-left: 2px solid var(--gray-900);
+  border-bottom: 2px solid var(--gray-900);
+  transform: translateY(-50%) rotate(-45deg);
+  pointer-events: none;
+}
+.select-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+.submit-btn{
+	background-color: var(--primary);
+	color: var(--white);
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semi-bold);
+    margin-top: 1rem;
+    width: 423px;
+    height: 47px;
+}
+.captcha-img{
+	height: 2.5rem;
+}
+.user-creation-form{
+	padding: 1rem;
+}
 
-<div class="container-fluid">
-	<div class="row">
-		<div class="col-md-12">
-			<p class="h5 text-center d-block my-4">Registration of User</p>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col-md-4">
-			<div class="form-group">
-				<label for="first-name">First Name*</label> <input type="text"
-					class="form-control" id="first-name" name="first-name" required>
-				<span id="first-name-validation" class="hide error-text">Please
-					enter First Name</span>
+.password-box {
+  position: relative;
+}
+
+.eye-icon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #aaa;
+  font-size: 18px;
+}
+
+.eye-icon:hover {
+  color: #333;
+}
+
+</style>
+<section class="user-management">
+	<div class="user-creation-form">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="first-name">First Name</label> 
+						<input type="text" class="form-control" id="first-name" name="first-name" placebolder="Name" required>
+						<span id="first-name-validation" class="hide error-text">Please enter First Name</span>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="last-name">Last Name</label> 
+						<input type="text" class="form-control" id="last-name" name="last-name" required>
+						<span id="last-name-validation" class="hide error-text">Please enter Last Name</span>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="product-name">Email Address</label>
+						<input type="text" class="form-control" id="email" name="email" required> 
+						<span id="email-validation" class="hide error-text"></span>
+					</div>
+				</div>
 			</div>
-		</div>
-		<div class="col-md-4">
-			<div class="form-group">
-				<label for="last-name">Last Name*</label> <input type="text"
-					class="form-control" id="last-name" name="last-name" required>
-				<span id="last-name-validation" class="hide error-text">Please
-					enter Last Name</span>
+			<div class="row">
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="role">Role</label> 
+						<div class="select-wrapper">
+							<select class="form-control select2"
+								id="role" name="role" required>
+								<option value="">-- Select Role --</option>
+								<option value="Admin">Admin</option>
+								<option value="Manager">Manager</option>
+								<option value="User">User</option>
+								<option value="Guest">Guest</option>
+							</select> 
+						</div>
+						<span id="role-validation" class="hide error-text">Please select a Role</span>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="product-name">Department</label>
+						<input type="text" class="form-control" id="department" name="department"
+							required>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="password">Password</label> 
+						<div class="password-box">
+							<input type="password" class="form-control" id="password" name="password" required>
+							<span class="eye-icon" id="toggle-password">
+        						<i id="eye-icon" class="fa fa-eye"></i>
+     					 	</span>
+						</div>
+						<span id="password-validation" class="hide error-text">Please enter Password</span>
+					</div>
+				</div>
 			</div>
-		</div>
-		<div class="col-md-4">
-			<div class="form-group">
-				<label for="product-name">Email Address<span class=required>*</span></label>
-				<input type="text" class="form-control" id="email" name="email"
-					required> <span id="email-validation"
-					class="hide error-text"></span>
-			</div>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col-md-4">
-			<div class="form-group">
-				<label for="product-name">Department<span class=required>*</span></label>
-				<input type="text" class="form-control" id="department" name="department"
-					required>
-			</div>
-		</div>
-		<div class="col-md-4">
-			<div class="form-group">
-				<label for="role">Role*</label> <select class="form-control select2"
-					id="role" name="role" required>
-					<option value="">-- Select Role --</option>
-					<option value="Admin">Admin</option>
-					<option value="Manager">Manager</option>
-					<option value="User">User</option>
-					<option value="Guest">Guest</option>
-				</select> <span id="role-validation" class="hide error-text">Please
-					select a Role</span>
-			</div>
-		</div>
-		<div class="col-md-4">
-			<div class="form-group">
-				<label for="password">Password*</label> <input type="password"
-					class="form-control" id="password" name="password" required>
-				<span id="password-validation" class="hide error-text">Please
-					enter Password</span>
-			</div>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col-md-4">
-			<div class="form-group">
-				<label for="confirm-password">Confirm Password*</label> <input
-					type="password" class="form-control" id="confirm-password"
-					name="confirm-password" required> <span
-					id="confirm-password-validation" class="hide error-text">Passwords
-					do not match</span>
-			</div>
-		</div>
-			<div class="col-md-6">
-			<div class="form-group">
-				<label for="">Enter Captcha<span class="required">*</span></label>
-				<div class="row">
-					<div class="col-md-3">
+			<div class="row">
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="confirm-password">Confirm Password</label> 
+						<div class="password-box">
+							<input type="password" class="form-control" id="confirm-password" name="confirm-password" required>
+							<span class="eye-icon" id="toggle-password">
+        						<i id="eye-icon" class="fa fa-eye"></i>
+     					 	</span>
+						</div>
+						<span id="confirm-password-validation" class="hide error-text">Passwords do not match</span>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="captchaImage">Captcha</label>
 						<div class="captcha-images">
 							<img id="captchaImage" alt="captcha"
 								src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABECAYAAABK3PEEAAAACXBIWXMAAC4jAAAuIwF4pT92AAABBUlEQVR4Xu3VAQkAIBDFUO0fRLCD2RSM8dg12Mbn5trnjo41MAvMtv1gBbb7FhjvW+AC6wZwvn5wgXEDOF4LLjBuAMdrwQXGDeB4LbjAuAEcrwUXGDeA47XgAuMGcLwWXGDcAI7XgguMG8DxWnCBcQM4XgsuMG4Ax2vBBcYN4HgtuMC4ARyvBRcYN4DjteAC4wZwvBZcYNwAjteCC4wbwPFacIFxAzheCy4wbgDHa8EFxg3geC24wLgBHK8FFxg3gOO14ALjBnC8Flxg3ACO14ILjBvA8VpwgXEDOF4LLjBuAMdrwQXGDeB4LbjAuAEcrwUXGDeA47XgAuMGcLwWXGDcAI73ADVez7kdh2y/AAAAAElFTkSuQmCC"
-								class="captcha"> <img
+								class="captcha-img"> <img
 								src="/documents/d/asset-library-32322/refresh" alt="refresh"
 								class="refresh" id="refresh-captcha-btn">
 						</div>
 					</div>
-					<div class="col-md-3">
+				</div>
+				<div class="col-md-4">
+					<div class="form-group">
+						<label for="">Enter Captcha</label>
 						<input class="form-control" type="text" name="captcha-solved-text"
-							id="captcha-solved-text">
+									id="captcha-solved-text">
+						<span id="captcha-message" class="hide error-text">Please
+							enter valid captcha</span> <span id="captcha-success-message"
+							class="hide success-text">Verified successfully</span>
 					</div>
 				</div>
-				<span id="captcha-message" class="hide error-text">Please
-					enter valid captcha</span> <span id="captcha-success-message"
-					class="hide success-text">Verified successfully</span>
+			</div>
+			<div class="row">
+				<div class="col-md-12 text-center">
+					<div class="form-group">
+						<button class="submit-btn" id="submit-btn"
+						onclick="validatingCaptcha()">Submit</button>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
-	<div class="row mt-4">
-		<div class="col-md-12 text-center">
-			<button class="btn btn-primary px-4" id="submit-btn"
-				onclick="validatingCaptcha()">Submit</button>
-		</div>
-	</div>
- <table id="user-list-table" class="display" style="width:100%">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Name</th>
-                <th>Department</th>
-                <th>Email</th>
-                <th>Roles</th>
-                <th>Edit</th>
-                <th>Delete</th>
-            </tr>
-        </thead>
-        <tbody id="user-list">
-            <!-- Dynamic content goes here -->
-        </tbody>
-    </table>
-    
-<input type="hidden" id="captchaToken" name="captchaToken" />
-<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="editUserModalLabel">Edit User Details</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <form id="editUserForm">
-          <div class="row">
-            <div class="col-md-4">
-              <div class="form-group">
-                <label for="edit-first-name">First Name*</label>
-                <input type="text" class="form-control" id="edit-first-name" name="edit-first-name" required>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="form-group">
-                <label for="edit-last-name">Last Name*</label>
-                <input type="text" class="form-control" id="edit-last-name" name="edit-last-name" required>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="form-group">
-                <label for="edit-email">Email Address*</label>
-                <input type="email" class="form-control" id="edit-email" name="edit-email" required>
-              </div>
-            </div>
-          </div>
-          <div class="row mt-3">
-            <div class="col-md-4">
-              <div class="form-group">
-                <label for="edit-department">Department*</label>
-                <input type="text" class="form-control" id="edit-department" name="edit-department" required>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="form-group">
-                <label for="edit-role">Role*</label>
-                <select class="form-control select2" id="edit-role" name="edit-role" required>
-                  <option value="">-- Select Role --</option>
-                </select>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="form-group">
-                <label for="edit-password">Password*</label>
-                <input type="password" class="form-control" id="edit-password" name="edit-password" required>
-              </div>
-            </div>
-          </div>
-          <div class="row mt-3">
-            <div class="col-md-4">
-              <div class="form-group">
-                <label for="edit-confirm-password">Confirm Password*</label>
-                <input type="password" class="form-control" id="edit-confirm-password" name="edit-confirm-password" required>
-                <span
-					id="edit-confirm-password-validation" class="hide error-text">Passwords
-					do not match</span>
-              </div>
-            </div>
-          </div>
-          <input type="hidden" id="edit-user-id" name="edit-user-id" />
-        </form>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary" onclick="editUser()">Save Changes</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-</div>
+	<div class="user-table">
+		<div class="container-fluid">
+			<table id="user-list-table" class="display" style="width:100%">
+			   <thead>
+				   <tr>
+					   <th>#</th>
+					   <th>Name</th>
+					   <th>Department</th>
+					   <th>Email</th>
+					   <th>Roles</th>
+					   <th>Edit</th>
+					   <th>Delete</th>
+				   </tr>
+			   </thead>
+			   <tbody id="user-list">
+				   <!-- Dynamic content goes here -->
+			   </tbody>
+		   </table>
+		   
+	   <input type="hidden" id="captchaToken" name="captchaToken" />
+	   <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+		 <div class="modal-dialog modal-lg">
+		   <div class="modal-content">
+			 <div class="modal-header">
+			   <h5 class="modal-title" id="editUserModalLabel">Edit User Details</h5>
+			   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			 </div>
+			 <div class="modal-body">
+			   <form id="editUserForm">
+				 <div class="row">
+				   <div class="col-md-4">
+					 <div class="form-group">
+					   <label for="edit-first-name">First Name*</label>
+					   <input type="text" class="form-control" id="edit-first-name" name="edit-first-name" required>
+					 </div>
+				   </div>
+				   <div class="col-md-4">
+					 <div class="form-group">
+					   <label for="edit-last-name">Last Name*</label>
+					   <input type="text" class="form-control" id="edit-last-name" name="edit-last-name" required>
+					 </div>
+				   </div>
+				   <div class="col-md-4">
+					 <div class="form-group">
+					   <label for="edit-email">Email Address*</label>
+					   <input type="email" class="form-control" id="edit-email" name="edit-email" required>
+					 </div>
+				   </div>
+				 </div>
+				 <div class="row mt-3">
+				   <div class="col-md-4">
+					 <div class="form-group">
+					   <label for="edit-department">Department*</label>
+					   <input type="text" class="form-control" id="edit-department" name="edit-department" required>
+					 </div>
+				   </div>
+				   <div class="col-md-4">
+					 <div class="form-group">
+					   <label for="edit-role">Role*</label>
+					   <select class="form-control select2" id="edit-role" name="edit-role" required>
+						 <option value="">-- Select Role --</option>
+					   </select>
+					 </div>
+				   </div>
+				   <div class="col-md-4">
+					 <div class="form-group">
+					   <label for="edit-password">Password*</label>
+					   <input type="password" class="form-control" id="edit-password" name="edit-password" required>
+					 </div>
+				   </div>
+				 </div>
+				 <div class="row mt-3">
+				   <div class="col-md-4">
+					 <div class="form-group">
+					   <label for="edit-confirm-password">Confirm Password*</label>
+					   <input type="password" class="form-control" id="edit-confirm-password" name="edit-confirm-password" required>
+					   <span
+						   id="edit-confirm-password-validation" class="hide error-text">Passwords
+						   do not match</span>
+					 </div>
+				   </div>
+				 </div>
+				 <input type="hidden" id="edit-user-id" name="edit-user-id" />
+			   </form>
+			 </div>
+			 <div class="modal-footer">
+			   <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+			   <button type="button" class="btn btn-primary" onclick="editUser()">Save Changes</button>
+			 </div>
+		   </div>
+		 </div>
+	   </div>
+	   </div>
+	</div>	
+</section>
 
 <script>
 $(document).ready(function() {
@@ -542,5 +644,26 @@ function editUser(){
 			});
 		}
 }
+
+/* Toggle eye icon */
+function togglePasswordVisibility(event) {
+  const eyeIcon = event.currentTarget.querySelector("i");
+  const passwordInput = event.currentTarget.previousElementSibling;
+
+  if (passwordInput.type === "password") {
+    passwordInput.type = "text";
+    eyeIcon.classList.remove("fa-eye");
+    eyeIcon.classList.add("fa-eye-slash");
+  } else {
+    passwordInput.type = "password";
+    eyeIcon.classList.remove("fa-eye-slash");
+    eyeIcon.classList.add("fa-eye");
+  }
+}
+
+// Attach event listeners to all eye icons dynamically
+document.querySelectorAll(".eye-icon").forEach((icon) => {
+  icon.addEventListener("click", togglePasswordVisibility);
+});
 
 </script>
