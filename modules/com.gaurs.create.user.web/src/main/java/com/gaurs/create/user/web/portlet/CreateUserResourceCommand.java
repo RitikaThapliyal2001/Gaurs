@@ -1,10 +1,13 @@
 package com.gaurs.create.user.web.portlet;
 
+import com.gaurs.common.util.api.ComGaursCommonUtil;
 import com.gaurs.create.user.web.constants.ComGaursCreateUserWebPortletKeys;
 import com.liferay.expando.kernel.model.ExpandoBridge;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.UserConstants;
@@ -14,6 +17,7 @@ import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.kernel.util.WebKeys;
 
@@ -27,11 +31,13 @@ import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 @Component(immediate = true, property = {
 		"javax.portlet.name=" + ComGaursCreateUserWebPortletKeys.COMGAURSCREATEUSERWEB,
 		"mvc.command.name=/user/Data/Info", }, service = MVCResourceCommand.class)
 public class CreateUserResourceCommand implements MVCResourceCommand {
+	private static Log _log = LogFactoryUtil.getLog(CreateUserResourceCommand.class.getName());
 	/**
 	 * Adding User For Gaurs Using Custom Roles Getting Roles From FrontEnd And
 	 * Creating in LR
@@ -87,7 +93,7 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 		long[] userGroupIds = null;
 		Locale locale = themeDisplay.getLocale();
 		String screenName = firstName;
-		boolean sendEmail = true;
+		boolean sendEmail = false;
 		if (Validator.isNotNull(roleId)) {
 			try {
 				User user = UserLocalServiceUtil.addUser(creatorUserId, companyId, autoPassword, password1, password2,
@@ -115,6 +121,18 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 		} else {
 			responseObject.put("response", "Provide a Role");
 		}
+		String templateFromJournalArticle = comGaursCommonUtil
+				.getTemplateFromJournalArticle(themeDisplay.getScopeGroupId(), "");
+		if (Validator.isNotNull(templateFromJournalArticle)) {
+			templateFromJournalArticle = StringUtil.replace(templateFromJournalArticle,
+					new String[] { "[$password$]"},
+					new String[] { confirmPassword});
+			comGaursCommonUtil.sendMailToUsers("Gaurs Admin",
+					"gaurs@admin.com",themeDisplay.getUser().getEmailAddress(), templateFromJournalArticle);
+			 _log.info("Mail Sent To Address ----------------" + themeDisplay.getUser().getEmailAddress());
+		}
+
+
 		/* Sending Response To ForntEnd For Confirmation */
 		resourceResponse.setContentType("application/json");
 		try {
@@ -125,4 +143,6 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 		return false;
 	}
 
+	@Reference
+	ComGaursCommonUtil comGaursCommonUtil;
 }

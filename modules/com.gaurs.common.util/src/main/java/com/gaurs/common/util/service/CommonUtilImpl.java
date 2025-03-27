@@ -1,6 +1,12 @@
 package com.gaurs.common.util.service;
 
 import com.gaurs.common.util.api.ComGaursCommonUtil;
+import com.liferay.journal.model.JournalArticle;
+import com.liferay.journal.model.JournalArticleDisplay;
+import com.liferay.journal.service.JournalArticleLocalServiceUtil;
+import com.liferay.mail.kernel.model.MailMessage;
+import com.liferay.mail.kernel.service.MailServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -13,6 +19,7 @@ import com.mashape.unirest.http.HttpResponse;
 import com.mashape.unirest.http.Unirest;
 import com.mashape.unirest.http.exceptions.UnirestException;
 
+import javax.mail.internet.InternetAddress;
 import javax.portlet.ResourceRequest;
 
 import org.json.JSONException;
@@ -224,4 +231,35 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	}
 
 
+	@Override
+	public void sendMailToUsers(String subject, String fromAddress, String addresslist, String body) {
+		try {
+			InternetAddress from = new InternetAddress(fromAddress);
+			InternetAddress[] to = InternetAddress.parse(addresslist);
+			_log.debug("InternetAddress------" + to);
+			MailMessage mailMessage = new MailMessage(from, subject, body, true);
+			mailMessage.setTo(to);
+			MailServiceUtil.sendEmail(mailMessage);
+			_log.info("Mail sent");
+		} catch (Exception e) {
+			_log.error("Could not send mail ----- " + e);
+		}
+	}
+	@Override
+	public String getTemplateFromJournalArticle(long groupId, String urlTitle) {
+		JournalArticle journalArticle = null;
+		String contentBody = StringPool.BLANK;
+		try {
+			journalArticle = JournalArticleLocalServiceUtil.getArticleByUrlTitle(groupId, urlTitle);
+			JournalArticleDisplay articleDisplay = JournalArticleLocalServiceUtil.getArticleDisplay(groupId,
+					journalArticle.getArticleId(), null, "en_US", null);
+			if (Validator.isNotNull(articleDisplay)) {
+				contentBody = articleDisplay.getContent();
+			}
+		} catch (Exception e) {
+			_log.info("WEB TEMPLATE ERROR----"+e.getCause());
+		}
+
+		return contentBody;
+	}
 }

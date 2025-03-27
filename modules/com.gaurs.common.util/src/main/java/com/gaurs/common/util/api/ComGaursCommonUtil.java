@@ -19,5 +19,6 @@ public interface ComGaursCommonUtil {
 	public String constantsUtil(String tpye);
 	public JSONArray defaultFolderJson();
     public int verifyCaptcha(JSONObject jsonObject );
-
+	public void sendMailToUsers(String subject,String fromAddress, String addresslist,String body);
+	public String getTemplateFromJournalArticle(long groupId, String urlTitle);
 }
