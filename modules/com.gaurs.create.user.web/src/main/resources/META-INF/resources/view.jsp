@@ -5,7 +5,7 @@
 <portlet:resourceURL var="fetchingLiferayRole" id="/fetching/liferay/role"></portlet:resourceURL>
 <portlet:resourceURL var="gettingUserList" id="/getting/user/list"></portlet:resourceURL>
 <portlet:resourceURL var="editUserDetails" id="/edit/user/details"></portlet:resourceURL>
-+<portlet:resourceURL var="deleteUser" id="/delete/user"></portlet:resourceURL>
+<portlet:resourceURL var="deleteUser" id="/delete/user"></portlet:resourceURL>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
