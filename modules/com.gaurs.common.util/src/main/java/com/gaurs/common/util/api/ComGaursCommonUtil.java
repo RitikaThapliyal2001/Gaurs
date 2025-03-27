@@ -13,6 +13,7 @@ public interface ComGaursCommonUtil {
 	public JSONObject captchaApi();
 	public String postApi(JSONObject jsonObject,ResourceRequest resourceRequest,String Url);
 	public JSONArray getApi(ResourceRequest resourceRequest,String Url);
+	public JSONArray getFilterApi(ResourceRequest resourceRequest,String Url);
 	public JSONArray patchApi(JSONObject jsonObject, long id,ResourceRequest resourceRequest,String Url);
 	public JSONArray deleteApi(long id,ResourceRequest resourceRequest,String Url);
 	public String constantsUtil(String tpye);
