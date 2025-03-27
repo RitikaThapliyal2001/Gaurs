@@ -1,13 +1,14 @@
 <portlet:resourceURL var ="saveProjectCreationFormDetailUrl" id="/save/project/creation/form/detail"></portlet:resourceURL>
 <portlet:resourceURL var ="projectCategoryGettingUrl" id="/project/category/get"></portlet:resourceURL>
 <portlet:resourceURL var ="projectsDataGettingUrl" id="/project/data/get"></portlet:resourceURL>
+<portlet:resourceURL var ="downloadDocStructureUrl" id="/download/Doc/Structure"></portlet:resourceURL>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-<div class="form-container">
+<div id="project-creation" class="form-container hide">
     <p class="form-title" style="font-size: 24px; font-weight: bold;">Project Creation</p>
     <div class="form-row">
         <div class="form-group col-md-6">
@@ -41,7 +42,7 @@
      </div>
     <button type="button" onclick="saveProjectCreationFormDetail()" class="btn btn-primary">Submit</button>
 </div>
- <table id="project-list-table" class="display" style="width:100%">
+ <table id="project-list-table" class="hide" style="width:100%">
         <thead>
             <tr>
                 <th>Project Id</th>
@@ -50,7 +51,7 @@
                 <th>Start Date</th>
                 <th>End Date</th>
                 <th>Status</th>
-                <!-- <th>Action</th> -->
+                <th>Action</th>
             </tr>
         </thead>
         <tbody id="project-list">
@@ -134,34 +135,51 @@ function fetchProjectsDataInTable() {
         type: "POST",
         url: "${projectsDataGettingUrl}",
         success: function(response) {
-            // Parse the response if it's a JSON string
-            var parsedData = JSON.parse(response); 
-            var reversedArray = parsedData.jsonArray.reverse(); 
+            var parsedData = JSON.parse(response);
+            var reversedArray = parsedData.jsonArray.reverse();
             var table = $("#project-list-table").DataTable();
-            
-            table.clear(); // Clear previous data from DataTable
 
-            var counter = 1;
+            table.clear(); 
+
             $.each(reversedArray, function (index, project) {
-                table.row.add([
-                    counter,
-                    project.id,
-                    project.projectTitle,
-                    project.projectCategory,
+            	debugger;
+                var category = project.projectCategory ? String(project.projectCategory) : "N/A";
+                var title = project.projectTitle ? String(project.projectTitle) : "N/A";
+                var projectId = project.id ? String(project.id) : "N/A";
+                var rowNode = table.row.add([
+                    projectId,
+                    title,
+                    category,
                     project.dateCreated,
                     project.projectExpectedDeliveryDate,
                     project.projectCategory,
-                ]);
-                counter++;
+                    '<button class="btn btn-primary download-btn">Download</button>'
+                ]).draw(false).node();
+                $(rowNode).find(".download-btn")
+                    .attr("data-id", projectId)
+                    .attr("data-category", category)
+                    .attr("data-title", title);
             });
 
-            table.draw(); 
-            console.log("data:", reversedArray);
+            console.log("Data loaded successfully:", reversedArray);
         },
         error: function(xhr, status, error) {
+            console.error("Error fetching projects:", error);
         }
     });
 }
+$(document).on("click", ".download-btn", function() {
+    var projectId = $(this).attr("data-id");
+    var projectCategory = $(this).attr("data-category");
+    var projectTitle = $(this).attr("data-title");
+
+    // Backend se ZIP file download karne ke liye direct URL request
+    window.location.href = "${downloadDocStructureUrl}?" +
+        "<portlet:namespace/>projectId=" + encodeURIComponent(projectId) + "&" +
+        "<portlet:namespace/>projectCategory=" + encodeURIComponent(projectCategory) + "&" +
+        "<portlet:namespace/>projectTitle=" + encodeURIComponent(projectTitle);
+});
+
 
 
 

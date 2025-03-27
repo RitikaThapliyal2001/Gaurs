@@ -1,5 +1,5 @@
 <portlet:resourceURL var ="saveDataOfAdditionalDetailUrl" id="/save/data/of/additional/detail"></portlet:resourceURL>
-<div class="form-container">
+<div id="project-creation-additional-detail" class="form-container hide">
     <div class="form-row">
         <div class="form-group col-md-6">
             <label for="name" class="form-label">Apartment Type</label>
