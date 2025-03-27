@@ -4,7 +4,6 @@ import com.gaurs.common.util.api.ComGaursCommonUtil;
 import com.gaurs.create.user.web.constants.ComGaursCreateUserWebPortletKeys;
 import com.liferay.expando.kernel.model.ExpandoBridge;
 import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -12,16 +11,15 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
-import com.liferay.portal.kernel.repository.event.RepositoryEventType.Update;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.portal.kernel.util.Validator;
 
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.sql.BatchUpdateException;
-import java.sql.SQLException;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -35,10 +33,11 @@ import org.osgi.service.component.annotations.Reference;
 		"mvc.command.name=/edit/user/details", }, service = MVCResourceCommand.class)
 public class EditUserDetailResourceCommand implements MVCResourceCommand {
 	private static Log _log = LogFactoryUtil.getLog(EditUserDetailResourceCommand.class.getName());
-
 	@Override
 	public synchronized boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
+		boolean sendEmailNotification=false;
+		boolean sendPasswordNotification=false;
 		String userId = ParamUtil.getString(resourceRequest, "userId");
 		String newFirstName = ParamUtil.getString(resourceRequest, "editFirstName");
 		String newLastName = ParamUtil.getString(resourceRequest, "editLastName");
@@ -46,16 +45,16 @@ public class EditUserDetailResourceCommand implements MVCResourceCommand {
 		String newConfirmPassword = ParamUtil.getString(resourceRequest, "editConfirmPass");
 		String newDepartment = ParamUtil.getString(resourceRequest, "editDepartment");
 		String newRole = ParamUtil.getString(resourceRequest, "editRole");
-		User user = null;
-	
-		User updatePassword =null;
+		String originalRole = ParamUtil.getString(resourceRequest, "originalRole");
+		User updatePassword = null;
 		if (Validator.isNotNull(newConfirmPassword)) {
 			try {
-				 updatePassword = UserLocalServiceUtil.updatePassword(
-					    Long.valueOf(userId), newConfirmPassword, newConfirmPassword, false);
+				updatePassword = UserLocalServiceUtil.updatePassword(Long.valueOf(userId), newConfirmPassword,
+						newConfirmPassword, false);
 			} catch (NumberFormatException | PortalException e) {
+				_log.error(e);
 			}
-		}else {
+		} else {
 			try {
 				updatePassword = UserLocalServiceUtil.getUser(Long.valueOf(userId));
 			} catch (NumberFormatException | PortalException e) {
@@ -65,51 +64,91 @@ public class EditUserDetailResourceCommand implements MVCResourceCommand {
 		if (Validator.isNotNull(newFirstName)) {
 			updatePassword.setFirstName(newFirstName);
 		}
-
-		if (Validator.isNotNull(newLastName)) {
-			updatePassword.setLastName(newLastName);
-		}
+		/*
+		 * if last name is null it will set to null : in case if admin want to remove
+		 * last name
+		 */
+		updatePassword.setLastName(newLastName);
 
 		if (Validator.isNotNull(newEmail)) {
 			updatePassword.setEmailAddress(newEmail);
-		}
-
-		Role role = null;
-		try {
-			role = RoleLocalServiceUtil.getRole(updatePassword.getCompanyId(), newRole);
-		} catch (PortalException e) {
-		}
-		long[] roleId = { role.getRoleId() };
-		if (Validator.isNotNull(role)) {
-			updatePassword.setRoleIds(roleId);
+			sendEmailNotification=true;
 		}
 
 		String departmentCF = "Department";
 		String departmentCFValue = newDepartment;
 		if (Validator.isNotNull(newDepartment)) {
 			try {
-				ExpandoBridge expandoBridge = user.getExpandoBridge();
+				ExpandoBridge expandoBridge = updatePassword.getExpandoBridge();
 				expandoBridge.setAttribute(departmentCF, departmentCFValue);
 			} catch (Exception e) {
 				_log.info("Custom Field Error");
 			}
 
 		}
-	
+		/*
+		 * Getting Previous Role For Removing Role
+		 * 
+		 */
+		Role roleOri = null;
+		try {
+			roleOri = RoleLocalServiceUtil.getRole(updatePassword.getCompanyId(), originalRole);
+		} catch (PortalException e) {
+			_log.error(e);
+		}
+
+		if (Validator.isNotNull(roleOri)) {
+			try {
+				RoleLocalServiceUtil.deleteUserRole(Long.valueOf(userId), roleOri.getRoleId());
+			} catch (PortalException e) {
+				_log.error(e);
+			}
+		}
+		/*
+		 * Getting New Role Id For Setting New Role
+		 * 
+		 */
+		Role newAssignRole = null;
+		try {
+			newAssignRole = RoleLocalServiceUtil.getRole(updatePassword.getCompanyId(), newRole);
+		} catch (PortalException e) {
+			_log.error(e);
+		}
+
+		if (Validator.isNotNull(newAssignRole)) {
+			long[] roleId = { newAssignRole.getRoleId() };
+			updatePassword.setRoleIds(roleId);
+			try {
+				RoleLocalServiceUtil.setUserRoles(Long.valueOf(userId), roleId);
+			} catch (NumberFormatException | PortalException e) {
+				_log.error(e);
+			}
+
+		}
 		JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
-		//For Success
+		// For Success
 		jsonObject.put("status", "1");
 		try {
 			UserLocalServiceUtil.updateUser(updatePassword);
 		} catch (Exception e) {
-			e.printStackTrace();
-			/* 
+			sendEmailNotification=false;
+			sendPasswordNotification=false;
+			_log.error(e);
+			/*
 			 * throwing exception if email is duplicate
 			 * 
-			 *  */
-			//For Error
+			 */
+			// For Error
 			jsonObject.put("status", "0");
 		}
+		/*
+		 * 
+		 *  sending mail if email change 
+		 *  
+		 *  */
+		if(Validator.isNotNull(newEmail)) {
+		}
+		
 		
 		ResourceResponse resourceResponse1 = (ResourceResponse) resourceResponse;
 		resourceResponse1.setContentType("application/json");
@@ -117,12 +156,45 @@ public class EditUserDetailResourceCommand implements MVCResourceCommand {
 		try {
 			writer = resourceResponse1.getWriter();
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
 		}
 		writer.write(jsonObject.toString());
 		writer.close();
 		return false;
+	}
+
+	/*
+	 * Method allow to send email when admin change email of user
+	 * 
+	 */
+	public void sendingEmailChangeNotification(ThemeDisplay themeDisplay,String email) {
+		
+		String templateFromJournalArticle = _commonUtilImpl
+				.getTemplateFromJournalArticle(themeDisplay.getScopeGroupId(), "");
+		if (Validator.isNotNull(templateFromJournalArticle)) {
+			templateFromJournalArticle = StringUtil.replace(templateFromJournalArticle,
+					new String[] { "[$email$]"},
+					new String[] { email});
+			_commonUtilImpl.sendMailToUsers("Gaurs Admin",
+					"admin@gaurs.com",email, templateFromJournalArticle);
+			 _log.info("Mail Sent To Address ----------------" + email);
+		}
+	}
+	/*
+	 * Method allow to send email when admin change Password of user
+	 * 
+	 */
+	public void sendingPasswordChangeNotification(ThemeDisplay themeDisplay,String password,String email) {
+		String templateFromJournalArticle = _commonUtilImpl
+				.getTemplateFromJournalArticle(themeDisplay.getScopeGroupId(), "");
+		if (Validator.isNotNull(templateFromJournalArticle)) {
+			templateFromJournalArticle = StringUtil.replace(templateFromJournalArticle,
+					new String[] { "[$password$]"},
+					new String[] { password});
+			_commonUtilImpl.sendMailToUsers("Gaurs Admin",
+					"admin@gaurs.com",email, templateFromJournalArticle);
+			 _log.info("Mail Sent To Address ----------------" + email);
+		}
+
 	}
 
 	@Reference

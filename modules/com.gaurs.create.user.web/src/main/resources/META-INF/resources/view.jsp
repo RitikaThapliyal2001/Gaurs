@@ -5,12 +5,15 @@
 <portlet:resourceURL var="fetchingLiferayRole" id="/fetching/liferay/role"></portlet:resourceURL>
 <portlet:resourceURL var="gettingUserList" id="/getting/user/list"></portlet:resourceURL>
 <portlet:resourceURL var="editUserDetails" id="/edit/user/details"></portlet:resourceURL>
++<portlet:resourceURL var="deleteUser" id="/delete/user"></portlet:resourceURL>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 <style>
 body{
 	font-family : var(--font-family-base);
@@ -81,29 +84,30 @@ input:-internal-autofill-selected{
 }
 .captcha-img{
 	height: 2.5rem;
+	width: 50%;
 }
 .user-creation-form{
 	padding: 1rem;
 }
 
+/* Password box css */
 .password-box {
   position: relative;
 }
-
+ 
 .eye-icon {
   position: absolute;
   top: 50%;
   right: 10px;
   transform: translateY(-50%);
   cursor: pointer;
-  color: #aaa;
-  font-size: 18px;
+  color: var(--gray-800);
+  font-size: var(--font-size-sm);
 }
-
+ 
 .eye-icon:hover {
-  color: #333;
+  color: var(--gray-900);
 }
-
 </style>
 <section class="user-management">
 	<div class="user-creation-form">
@@ -189,7 +193,7 @@ input:-internal-autofill-selected{
 								src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABECAYAAABK3PEEAAAACXBIWXMAAC4jAAAuIwF4pT92AAABBUlEQVR4Xu3VAQkAIBDFUO0fRLCD2RSM8dg12Mbn5trnjo41MAvMtv1gBbb7FhjvW+AC6wZwvn5wgXEDOF4LLjBuAMdrwQXGDeB4LbjAuAEcrwUXGDeA47XgAuMGcLwWXGDcAI7XgguMG8DxWnCBcQM4XgsuMG4Ax2vBBcYN4HgtuMC4ARyvBRcYN4DjteAC4wZwvBZcYNwAjteCC4wbwPFacIFxAzheCy4wbgDHa8EFxg3geC24wLgBHK8FFxg3gOO14ALjBnC8Flxg3ACO14ILjBvA8VpwgXEDOF4LLjBuAMdrwQXGDeB4LbjAuAEcrwUXGDeA47XgAuMGcLwWXGDcAI73ADVez7kdh2y/AAAAAElFTkSuQmCC"
 								class="captcha-img"> <img
 								src="/documents/d/asset-library-32322/refresh" alt="refresh"
-								class="refresh" id="refresh-captcha-btn">
+								class="refresh pl-3" id="refresh-captcha-btn">
 						</div>
 					</div>
 				</div>
@@ -260,6 +264,8 @@ input:-internal-autofill-selected{
 					 <div class="form-group">
 					   <label for="edit-email">Email Address*</label>
 					   <input type="email" class="form-control" id="edit-email" name="edit-email" required>
+					    <span id="edit-email-validation" class="hide error-text"></span>
+					   
 					 </div>
 				   </div>
 				 </div>
@@ -278,6 +284,8 @@ input:-internal-autofill-selected{
 					   </select>
 					 </div>
 				   </div>
+				    <input type="hidden" id="original-role-val" name="original-role-val" />
+		            <input type="hidden" id="original-email-val" name="original-email-val" />
 				   <div class="col-md-4">
 					 <div class="form-group">
 					   <label for="edit-password">Password*</label>
@@ -519,6 +527,7 @@ function gettingUserList() {
 		},
 		async : false,
 		success: function (data) {
+			debugger;
 		    var response = data.APP_DATA;
 		    var table = $("#user-list-table").DataTable();
 		    table.clear(); // Clear previous data from DataTable
@@ -538,41 +547,18 @@ function gettingUserList() {
 		            user.email,
 		            roles,
 		            "<button onclick='editRow(this, " + user.userId + ")'>Edit</button>",
-		            "<button onclick='deleteRow(this, " + user.userId + ")'>Delete</button>"
+					"<button onclick='deleteUser("+user.userId+")'>Delete</button>"
+
 		        ]);
 		        counter++;
 		    });
 
-		    table.draw(false); // false = don’t reset pagination
+		    table.draw(false); 
 		},
 		error : function(data) {
 		},
 	});
 }
-
-/* function editRow(button, userId) {
-    var row = $(button).closest("tr");
-    var fullName = row.find("td:eq(1)").text().trim();
-    var firstName = fullName.split(" ")[0];
-    var lastName = fullName.split(" ").slice(1).join(" ");
-    $('#edit-first-name').val(firstName);
-    $('#edit-last-name').val(lastName);
-    var department = row.find("td:eq(2)").text().trim();
-    var jobTitle = row.find("td:eq(3)").text().trim();
-    var organisation = row.find("td:eq(4)").text().trim();
-    var userGroup = row.find("td:eq(5)").text().trim();
-    var email = row.find("td:eq(6)").text().trim();
-    var role = row.find("td:eq(7)").text().trim();
-
-    $('#edit-user-id').val(userId);
-    $('#edit-email').val(email);
-    $('#edit-department').val(department);
-    $('#edit-role').val(role);
-    $('#edit-password').val('');
-    $('#edit-confirm-password').val('');
-    $('#editUserModal').modal('show');
-}
- */
 async function editRow(button, userId) {
 	fetchingRole("edit");
     var row = $(button).closest("tr");
@@ -584,7 +570,8 @@ async function editRow(button, userId) {
     var department = row.find("td:eq(2)").text().trim();
     var email = row.find("td:eq(3)").text().trim();
     var role = row.find("td:eq(4)").text().trim();
-
+    $("#original-role-val").val(role);
+    $("#original-email-val").val(email);
     $('#edit-user-id').val(userId);
     $('#edit-email').val(email);
     $('#edit-department').val(department);
@@ -597,23 +584,38 @@ async function editRow(button, userId) {
 
 }
 function editUser(){
+		submitEdit = true;
 		userId=$('#edit-user-id').val();
 		editFirstName= $('#edit-first-name').val();
 		editLastName= $('#edit-last-name').val();
 		editEmail= $('#edit-email').val();
 		editDepartment=  $('#edit-department').val();
 		editRole=$('#edit-role').val();
-	   	editPassword= $('#edit-password').val();
-	    editConfirmPass=$('#edit-confirm-password').val();
-	    if(editPassword){
-	    	if (editPassword !== editConfirmPass || !editConfirmPass) {
-				$("#edit-confirm-password-validation").removeClass("hide");
-				submit = false;
-			} else {
-				$("#edit-confirm-password-validation").addClass("hide");
-			}
-	    }
-		if(submit){
+	     editPassword= $('#edit-password').val();
+	     editConfirmPass=$('#edit-confirm-password').val();
+	     originalRole=$('#original-role-val').val();
+	     var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	     editEmail= $('#edit-email').val();
+	     confirmedEmail="";
+	        if (editEmail && !emailPattern.test(editEmail)) {
+	                $("#edit-email-validation").removeClass("hide").text("Invalid email format.");
+	                submitEdit = false;
+	        } else {
+	            $("#edit-email-validation").addClass("hide");
+	        }
+	        originalEmail= $('#original-email-val').val();
+	        if (editEmail !== originalEmail) {
+	           confirmedEmail=editEmail;
+	        }
+            if (editPassword || editConfirmPass) {
+            if (!editPassword || !editConfirmPass || editPassword !== editConfirmPass) {
+              $("#edit-confirm-password-validation").removeClass("hide");
+                submitEdit = false;
+             } else {
+                  $("#edit-confirm-password-validation").addClass("hide");
+                 }
+             }
+            if(submitEdit){
 			$.ajax({
 				type : "POST",
 				url : "${editUserDetails}",
@@ -621,11 +623,13 @@ function editUser(){
 					"<portlet:namespace/>userId" : userId,
 					"<portlet:namespace/>editFirstName" : editFirstName,
 					"<portlet:namespace/>editLastName" : editLastName,
-					"<portlet:namespace/>editEmail" : editEmail,
+					"<portlet:namespace/>editEmail" : confirmedEmail,
 					"<portlet:namespace/>editDepartment" : editDepartment,
 					"<portlet:namespace/>editRole" : editRole,
 					"<portlet:namespace/>editPassword" : editPassword,
 					"<portlet:namespace/>editConfirmPass" : editConfirmPass,
+					"<portlet:namespace/>originalRole" : originalRole,
+
 				},
 				async:false,
 				success : function(data) {
@@ -665,5 +669,26 @@ function togglePasswordVisibility(event) {
 document.querySelectorAll(".eye-icon").forEach((icon) => {
   icon.addEventListener("click", togglePasswordVisibility);
 });
+function deleteUser(userId){
+       $.ajax({
+                 type : "POST",
+                 url : "${deleteUser}",
+                 data : {
+                         "<portlet:namespace/>deleteUserId" : userId,
+                 },
+                 async:false,
+               success : function(data) {
+                         var response = data.status;
+                         if(response=="0"){
+                                 gettingUserList();
+                                 Liferay.Util.openToast({message: "User Deleted Successfully", type: 'success'});
+                         }else{
+                                 Liferay.Util.openToast({message: "Error Occured While Deleting User", type: 'danger'});
+                         }
+                },
+                 error : function(data) {
+                 },
+         });
+ }
 
 </script>
