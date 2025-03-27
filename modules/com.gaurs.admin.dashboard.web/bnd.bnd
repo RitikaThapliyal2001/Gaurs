@@ -1,0 +1,7 @@
+Bundle-Name: com.gaurs.admin.dashboard.web
+Bundle-SymbolicName: com.gaurs.admin.dashboard.web
+Bundle-Version: 1.0.0
+Export-Package: com.gaurs.admin.dashboard.web.constants
+Provide-Capability:\
+	liferay.language.resources;\
+		resource.bundle.base.name="content.Language"
