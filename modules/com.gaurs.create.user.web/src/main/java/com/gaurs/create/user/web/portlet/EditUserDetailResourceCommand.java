@@ -147,7 +147,6 @@ public class EditUserDetailResourceCommand implements MVCResourceCommand {
 		 *  
 		 *  */
 		if(Validator.isNotNull(newEmail)) {
-			sendingEmailChangeNotification
 		}
 		
 		
