@@ -32,6 +32,7 @@ public class UserListResourceCommand implements MVCResourceCommand {
 		JSONArray responseArray = JSONFactoryUtil.createJSONArray();
 		List<User> users = UserLocalServiceUtil.getUsers(-1, -1);
 		String departmentVal = "";
+		String conTypeVal = "";
 		JSONObject userMap = null;
 		for (User user : users) {
 			String userTypeCF = "User Type";
@@ -41,10 +42,13 @@ public class UserListResourceCommand implements MVCResourceCommand {
 			}
 			String customFieldName = "Department";
 			departmentVal = (String) user.getExpandoBridge().getAttribute(customFieldName);
+			String consultantType = "Consultant Type";
+			conTypeVal = (String) user.getExpandoBridge().getAttribute(consultantType);
 			userMap = JSONFactoryUtil.createJSONObject();
 			userMap.put("name", user.getFirstName() + " " + user.getLastName());
 			userMap.put("department", Validator.isNotNull(departmentVal) ? departmentVal : "");
 			userMap.put("jobTitle", user.getJobTitle());
+			userMap.put("conTypeVal", Validator.isNotNull(conTypeVal) ? conTypeVal : "");
 			try {
 				userMap.put("jobTitle", user.getOrganizations());
 			} catch (PortalException e) {
@@ -58,6 +62,7 @@ public class UserListResourceCommand implements MVCResourceCommand {
 			}
 			userMap.put("email", user.getEmailAddress());
 			userMap.put("userId", user.getUserId());
+			
 			responseArray.put(userMap);
 		}
 		JSONObject jsonFeed = JSONFactoryUtil.createJSONObject();

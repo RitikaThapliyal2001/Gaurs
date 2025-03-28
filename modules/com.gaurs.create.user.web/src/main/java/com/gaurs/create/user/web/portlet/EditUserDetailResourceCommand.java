@@ -46,6 +46,7 @@ public class EditUserDetailResourceCommand implements MVCResourceCommand {
 		String newDepartment = ParamUtil.getString(resourceRequest, "editDepartment");
 		String newRole = ParamUtil.getString(resourceRequest, "editRole");
 		String originalRole = ParamUtil.getString(resourceRequest, "originalRole");
+		String editConsultant = ParamUtil.getString(resourceRequest, "editConsultant");
 		User updatePassword = null;
 		if (Validator.isNotNull(newConfirmPassword)) {
 			try {
@@ -85,6 +86,18 @@ public class EditUserDetailResourceCommand implements MVCResourceCommand {
 				_log.info("Custom Field Error");
 			}
 
+		}
+		
+		String editConsultantType = "Consultant Type";
+		String editConsultantTypeValue = editConsultant;
+		if (Validator.isNotNull(editConsultantTypeValue)) {
+			try {
+				ExpandoBridge expandoBridge = updatePassword.getExpandoBridge();
+				expandoBridge.setAttribute(editConsultantType, editConsultantTypeValue);
+			} catch (Exception e) {
+				_log.info("Custom Field Error");
+			}
+			
 		}
 		/*
 		 * Getting Previous Role For Removing Role
