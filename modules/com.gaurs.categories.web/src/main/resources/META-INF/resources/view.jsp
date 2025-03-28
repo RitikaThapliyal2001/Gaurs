@@ -112,6 +112,7 @@
     align-items: center;
     gap: 10px;
     position: relative;
+    flex: 1;
 }
 
 .dt-form-group label {
@@ -125,7 +126,7 @@
     border: 1px solid #ced4da;
     border-radius: 5px;
     font-size: 14px;
-    width: 350px;
+    width: 100%;
     height:40px;
 }
 
@@ -177,7 +178,7 @@
 .dt-modal-dialog {
     position: relative;
     width: auto;
-    max-width: 800px;
+    max-width: 900px;
     margin: 30px auto;
     pointer-events: none;
 }
@@ -199,22 +200,23 @@
 
 .dt-modal-image-section {
     flex: 1;
-    padding: 30px;
+    padding: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: #f8f9fa;
 }
 
 .dt-modal-image {
-    max-width: 100%;
-    max-height: 340px;
+    width: 100%;
+    height: 400px;
     object-fit: contain;
     border-radius: 8px;
 }
 
 .dt-modal-content-section {
     flex: 1;
-    padding: 30px;
+    padding: 40px;
     display: flex;
     flex-direction: column;
 }
@@ -228,7 +230,7 @@
 .dt-modal-title {
     margin: 0;
     line-height: 1.3;
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 600;
     color: #2c3e50;
 }
@@ -247,7 +249,8 @@
 }
 
 .dt-modal-form-group {
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+    position: relative;
 }
 
 .dt-modal-form-group label {
@@ -255,7 +258,7 @@
     margin-bottom: 8px;
     font-weight: 500;
     color: #495057;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .dt-modal-form-group input,
@@ -265,7 +268,7 @@
     padding: 12px 15px;
     border: 1px solid #e0e0e0;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 15px;
     transition: all 0.3s ease;
     background-color: #f9f9f9;
 }
@@ -280,7 +283,7 @@
 }
 
 .dt-modal-form-group textarea {
-    min-height: 100px;
+    min-height: 120px;
     resize: vertical;
 }
 
@@ -288,7 +291,7 @@
     margin-left: 10px;
     padding: 12px 24px;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 15px;
     cursor: pointer;
     border: none;
     transition: all 0.3s ease;
@@ -335,18 +338,52 @@
     line-height: 1.6;
 }
 
+@media screen and (max-width: 992px) {
+    .dt-modal-dialog {
+        max-width: 700px;
+    }
+    
+    .dt-modal-image-section,
+    .dt-modal-content-section {
+        padding: 30px;
+    }
+}
+
 @media screen and (max-width: 767px) {
+    .dt-form-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    
+    .dt-form-group {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .dt-error-message {
+        position: static;
+        margin-top: 5px;
+    }
+    
+    .dt-modal-dialog {
+        width: 95%;
+        margin: 10px auto;
+        max-width: none;
+    }
+    
     .dt-modal-content {
         flex-direction: column;
     }
     
     .dt-modal-image-section {
         padding: 20px;
-        border-radius: 12px 12px 0 0;
+        border-radius: 8px 8px 0 0;
     }
     
     .dt-modal-image {
-        max-height: 200px;
+        height: 250px;
     }
     
     .dt-modal-content-section {
@@ -355,40 +392,6 @@
     
     .dt-modal-btn {
         padding: 10px 18px;
-    }
-}
-
-@media screen and (max-width: 767px) {
-    .dt-form-container {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .dt-form-group {
-        width: 100%;
-    }
-    
-    .dt-form-group input,
-    .dt-form-group textarea {
-        width: 100%;
-    }
-    
-    .dt-modal-dialog {
-        width: 95%;
-        margin: 10px auto;
-    }
-    
-    .dt-modal-content {
-        flex-direction: column;
-    }
-    
-    .dt-modal-image-section {
-        border-radius: 8px 8px 0 0;
-        padding: 20px;
-    }
-    
-    .dt-modal-image {
-        max-height: 200px;
     }
 }
 </style>
