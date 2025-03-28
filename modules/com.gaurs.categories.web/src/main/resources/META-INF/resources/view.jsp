@@ -126,10 +126,11 @@
     border-radius: 5px;
     font-size: 14px;
     width: 350px;
+    height:40px;
 }
 
 .dt-form-group textarea {
-    height: 38px;
+    height: 40px;
     resize: none;
 }
 
@@ -170,6 +171,7 @@
     background-color: rgba(0,0,0,0.5);
     z-index: 1050;
     overflow-y: auto;
+    backdrop-filter: blur(3px);
 }
 
 .dt-modal-dialog {
@@ -189,9 +191,10 @@
     background-color: #fff;
     background-clip: padding-box;
     border: none;
-    border-radius: 8px;
+    border-radius: 12px;
     outline: 0;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
 }
 
 .dt-modal-image-section {
@@ -200,14 +203,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border-top-left-radius: 8px;
-    border-bottom-left-radius: 8px;
 }
 
 .dt-modal-image {
     max-width: 100%;
     max-height: 340px;
     object-fit: contain;
+    border-radius: 8px;
 }
 
 .dt-modal-content-section {
@@ -219,12 +221,14 @@
 
 .dt-modal-header {
     margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
 }
 
 .dt-modal-title {
     margin: 0;
-    line-height: 1.5;
-    font-size: 22px;
+    line-height: 1.3;
+    font-size: 24px;
     font-weight: 600;
     color: #2c3e50;
 }
@@ -239,7 +243,7 @@
     justify-content: flex-end;
     padding-top: 20px;
     margin-top: 20px;
-    border-top: 1px solid #e9ecef;
+    border-top: 1px solid #f0f0f0;
 }
 
 .dt-modal-form-group {
@@ -251,67 +255,107 @@
     margin-bottom: 8px;
     font-weight: 500;
     color: #495057;
+    font-size: 14px;
 }
 
 .dt-modal-form-group input,
 .dt-modal-form-group textarea,
 .dt-modal-form-group select {
     width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #ced4da;
-    border-radius: 6px;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
     font-size: 14px;
-    transition: border-color 0.2s;
+    transition: all 0.3s ease;
+    background-color: #f9f9f9;
 }
 
 .dt-modal-form-group input:focus,
 .dt-modal-form-group textarea:focus,
 .dt-modal-form-group select:focus {
-    border-color: #80bdff;
-    outline: 0;
-    box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);
+    border-color: #4a90e2;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(74,144,226,0.1);
+    outline: none;
 }
 
 .dt-modal-form-group textarea {
     min-height: 100px;
+    resize: vertical;
 }
 
 .dt-modal-btn {
     margin-left: 10px;
-    padding: 10px 20px;
-    border-radius: 6px;
+    padding: 12px 24px;
+    border-radius: 8px;
     font-size: 14px;
     cursor: pointer;
     border: none;
-    transition: all 0.2s;
+    transition: all 0.3s ease;
     font-weight: 500;
 }
 
 .dt-modal-btn.primary {
-    background-color: rgba(115, 189, 27, 1);
+    background-color: #4a90e2;
     color: white;
+}
+
+.dt-modal-btn.primary:hover {
+    background-color: #3a7bc8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
 .dt-modal-btn.secondary {
-    background-color: #6c757d;
-    color: white;
+    background-color: #f0f0f0;
+    color: #555;
+}
+
+.dt-modal-btn.secondary:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
 .dt-modal-btn.danger {
-    background-color: #dc3545;
+    background-color: #e74c3c;
     color: white;
 }
 
-.dt-modal-btn:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+.dt-modal-btn.danger:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
 .delete-modal-content p {
     font-size: 16px;
-    color: #495057;
+    color: #555;
     margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+@media screen and (max-width: 767px) {
+    .dt-modal-content {
+        flex-direction: column;
+    }
+    
+    .dt-modal-image-section {
+        padding: 20px;
+        border-radius: 12px 12px 0 0;
+    }
+    
+    .dt-modal-image {
+        max-height: 200px;
+    }
+    
+    .dt-modal-content-section {
+        padding: 25px;
+    }
+    
+    .dt-modal-btn {
+        padding: 10px 18px;
+    }
 }
 
 @media screen and (max-width: 767px) {
