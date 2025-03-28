@@ -244,6 +244,21 @@ input:-internal-autofill-selected{
 							class="hide success-text">Verified successfully</span>
 					</div>
 				</div>
+			</div>
+			<div class="row">
+	            <div class="col-md-4">
+		             <div class="form-group"><label for="consultant">Type of Consultant</label>
+		              <div class="consultant-box">
+		              	<select class="form-control select2" id="consultant" name="consultant" required="">
+						<option value="">Select Consultant</option>
+						<option value="Internal Consultant">Internal Consultant</option>
+						<option value="External Consultant">External Consultant</option>
+						</select>  
+		              </div> 
+	             </div>
+	            </div>
+           </div>
+			<div class="row">
 				<div class="col-md-12 text-center">
 					<div class="form-group">
 						<button class="submit-btn" id="submit-btn"
@@ -352,7 +367,18 @@ input:-internal-autofill-selected{
 										do not match</span>
 										</div>
 									</div>
-								</div>
+							 <div class="col-md-4">
+				             	<div class="form-group"><label for="edit-consultant">Type of Consultant</label>
+				              	<div class="edit-consultant-box">
+					              	<select class="form-control select2" id="edit-consultant" name="edit-consultant" required="">
+									<option value="">Select Consultant</option>
+									<option value="Internal Consultant">Internal Consultant</option>
+									<option value="External Consultant">External Consultant</option>
+									</select>  
+				              </div> 
+			              </div>
+			            </div>
+					</div>
 								<input type="hidden" id="edit-user-id" name="edit-user-id" />
 							</form>
 						</div>
@@ -445,6 +471,7 @@ function addingUser() {
 	password = $("#password").val();
 	confirmPassword = $("#confirm-password").val();
 	department = $("#department").val();
+	consultant = $("#consultant").val();
 	$.ajax({
 		type : "POST",
 		url : "${userDataInfo}",
@@ -456,6 +483,7 @@ function addingUser() {
 			"<portlet:namespace/>password" : password,
 			"<portlet:namespace/>confirmPassword" : confirmPassword,
 			"<portlet:namespace/>department" : department,
+			"<portlet:namespace/>consultant" : consultant,
 		},
 		async : false,
 		success : function(registrationStatus) {
@@ -475,6 +503,7 @@ function addingUser() {
 					$("#confirm-password").val("");
 					$("#department").val("");
 					$("#captcha-solved-text").val("");
+					$("#consultant").val("");
 				}else if(response=="1"){
 					$("#email-validation").removeClass("hide");
 					$("#email-validation").text("Email Id Already Exist");
@@ -577,12 +606,13 @@ function gettingUserList() {
 		},
 		async : false,
 		success: function (data) {
-			debugger;
+		    debugger;
 		    var response = data.APP_DATA;
 		    var table = $("#user-list-table").DataTable();
 		    table.clear(); // Clear previous data from DataTable
 		    var counter = 1;
 		    var reversedArray = response.reverse();
+
 		    $.each(reversedArray, function (index, user) {
 		        var roles = "";
 		        if (Array.isArray(user.role)) {
@@ -590,21 +620,25 @@ function gettingUserList() {
 		                return r.name;
 		            }).join(", ");
 		        }
-		        table.row.add([
+
+		        // Add row to DataTable
+		        var rowNode = table.row.add([
 		            counter,
 		            user.name,
 		            user.department || "",
 		            user.email,
 		            roles,
 		            "<button onclick='editRow(this, " + user.userId + ")'>Edit</button>",
-					"<button onclick='deleteUser("+user.userId+")'>Delete</button>"
+		            "<button onclick='deleteUser(" + user.userId + ")'>Delete</button>"
+		        ]).draw(false).node(); // Get row reference
 
-		        ]);
+		        // Append hidden input to the row (without affecting table columns)
+		        $(rowNode).append('<input type="hidden" id="con-val-' + user.userId + '" value="' + (user.conTypeVal || '') + '">');
+
 		        counter++;
 		    });
-
-		    table.draw(false); 
 		},
+
 		error : function(data) {
 		},
 	});
@@ -620,11 +654,13 @@ async function editRow(button, userId) {
     var department = row.find("td:eq(2)").text().trim();
     var email = row.find("td:eq(3)").text().trim();
     var role = row.find("td:eq(4)").text().trim();
+    var consultant = $("#con-val-"+userId).val();
     $("#original-role-val").val(role);
     $("#original-email-val").val(email);
     $('#edit-user-id').val(userId);
     $('#edit-email').val(email);
     $('#edit-department').val(department);
+    $('#edit-consultant').val(consultant);
     //$('#edit-role').val(role);
     $('#edit-password').val('');
     $('#edit-confirm-password').val('');
@@ -641,6 +677,7 @@ function editUser(){
 		editEmail= $('#edit-email').val();
 		editDepartment=  $('#edit-department').val();
 		editRole=$('#edit-role').val();
+		editConsultant=$('#edit-consultant').val();
 	     editPassword= $('#edit-password').val();
 	     editConfirmPass=$('#edit-confirm-password').val();
 	     originalRole=$('#original-role-val').val();
@@ -679,6 +716,7 @@ function editUser(){
 					"<portlet:namespace/>editPassword" : editPassword,
 					"<portlet:namespace/>editConfirmPass" : editConfirmPass,
 					"<portlet:namespace/>originalRole" : originalRole,
+					"<portlet:namespace/>editConsultant" : editConsultant,
 
 				},
 				async:false,

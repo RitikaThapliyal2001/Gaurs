@@ -54,6 +54,7 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 		String password = ParamUtil.getString(resourceRequest, "password");
 		String confirmPassword = ParamUtil.getString(resourceRequest, "confirmPassword");
 		String department = ParamUtil.getString(resourceRequest, "department");
+		String consultant = ParamUtil.getString(resourceRequest, "consultant");
 		long roleId = 0;
 		Role customRole = null;
 		/*
@@ -106,11 +107,19 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 
 					ExpandoBridge expandoBridge = user.getExpandoBridge();
 					expandoBridge.setAttribute(departmentCF, departmentCFValue);
+					
+					
 					String userTypeCF = "User Type";
 					String userTypeCFValue = "Gaurs User";
 
 					ExpandoBridge userType = user.getExpandoBridge();
 					userType.setAttribute(userTypeCF, userTypeCFValue);
+					
+					String consultantType = "Consultant Type";
+					String consultantValue = consultant;
+
+					ExpandoBridge expandoConsultant = user.getExpandoBridge();
+					expandoConsultant.setAttribute(consultantType, consultantValue);
 
 					UserLocalServiceUtil.updateUser(user);
 				}
