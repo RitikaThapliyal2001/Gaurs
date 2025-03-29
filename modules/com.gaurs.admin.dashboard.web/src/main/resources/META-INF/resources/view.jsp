@@ -283,6 +283,39 @@
             font-size: 14px;
             line-height: 1.5;
         }
+        
+        //calender 
+        .gaur-dashboard-header{
+		font-weight:600;
+		}
+		.gaur-dashboard-header .month-btn{
+		    display: flex;
+		    justify-content: center;
+		    align-items: center;
+		    padding: 10px 20px;
+		    border-radius: 8px;
+		    gap: 10px;
+		    font-size: 16px;
+		    font-weight: 500;
+		    border: 1px solid #0000001F;
+		    background: transparent;
+		}
+		button:focus {
+		outline:none;
+		}
+ //recnet ticket
+ 
+ .recent-heading{
+		 font-size: 2rem;
+		color: #272833b8;
+		font-weight: 600;
+		text-transform: capitalize;
+ }
+ 
+ .recent-ticket-list{
+			 text-align: center;
+			padding: 98px 40px;
+ }
     </style>
 <body>
     <section class="outer-main">
@@ -290,7 +323,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="gaur-dashboard-header">
-                        <p>Dashboard</p>
+                        <p class="mb-0">Dashboard</p>
                         <button class="month-btn">
                             <span>
                                 <svg width="14" height="15" viewBox="0 0 14 15" fill="none"
