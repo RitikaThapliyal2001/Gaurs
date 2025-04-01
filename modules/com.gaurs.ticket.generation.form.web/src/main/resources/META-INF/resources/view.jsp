@@ -144,38 +144,32 @@
                                         <div class="filter-container">
                                             <div class="filter-group">
                                                 <label for="userNameFilter">User Name</label>
-                                                <select id="userNameFilter"
-                                                    onfocus="gettingDistinctDepartment('nameOfApplicant')"></select>
+                                                <select id="userNameFilter" onchange="searchTickets();"></select>
                                             </div>
 
                                             <div class="filter-group">
                                                 <label for="departmentFilter">Department</label>
-                                                <select id="departmentFilter"
-                                                    onfocus="gettingDistinctDepartment('departmentName')"></select>
+                                                <select id="departmentFilter" onchange="searchTickets();"></select>
                                             </div>
 
                                             <div class="filter-group">
                                                 <label for="priorityFilter">Priority</label>
-                                                <select id="priorityFilter"
-                                                    onfocus="gettingDistinctDepartment('priority')"></select>
+                                                <select id="priorityFilter" onchange="searchTickets();"></select>
                                             </div>
 
                                             <div class="filter-group">
                                                 <label for="statusFilter">Ticket Status</label>
-                                                <select id="statusFilter"
-                                                    onfocus="gettingDistinctDepartment('ticketStatus')"></select>
+                                                <select id="statusFilter" onchange="searchTickets();"></select>
                                             </div>
 
                                             <div class="filter-group">
                                                 <label for="assignedToFilter">Assigned To</label>
-                                                <select id="assignedToFilter"
-                                                    onfocus="gettingDistinctDepartment('assignedTo')"></select>
+                                                <select id="assignedToFilter" onchange="searchTickets();"></select>
                                             </div>
 
                                             <div class="filter-group">
                                                 <label for="ticketIdFilter">Ticket ID</label>
-                                                <select id="ticketIdFilter"
-                                                    onfocus="gettingDistinctDepartment('referenceNumber')"></select>
+                                                <select id="ticketIdFilter" onchange="searchTickets();"></select>
                                             </div>
                                         </div>
 
@@ -217,6 +211,7 @@
 
                             <Script>
                                 $(document).ready(function () {
+                                	populateFilters();
                                     ticketDetailGetting();
                                 });
 
@@ -236,8 +231,16 @@
                                             if (reversedArray.length === 0) {
                                                 // No data found case
                                                 /*   $("#dataTable").append(`<h2 class="ticket-heading">🚫 No Ticket Details Available</h2>`); */
+                                            	$("#dataTable").append(`<div class="recent-ticket-list text-center">
+                                                        <svg width="400" height="560" viewBox="0 0 123 104" fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg">
+                                                            <path
+                                                                d="M2.99976 18.68H6.28976V10.53C6.29302 9.74786 6.60161 8.99792 7.14976 8.44C7.70938 7.87967 8.46785 7.56334 9.25976 7.56H12.4898V3C12.4898 2.20435 12.8058 1.44129 13.3684 0.87868C13.9311 0.31607 14.6941 0 15.4898 0L51.7098 0C52.5054 0 53.2685 0.31607 53.8311 0.87868C54.3937 1.44129 54.7098 2.20435 54.7098 3V7.56H102.87C103.657 7.56331 104.411 7.87577 104.97 8.43C105.524 8.98878 105.836 9.74298 105.84 10.53V18.67H109.18C109.975 18.67 110.738 18.9861 111.301 19.5487C111.864 20.1113 112.18 20.8744 112.18 21.67C112.175 21.8646 112.155 22.0585 112.12 22.25L108.93 45.69C112.884 48.347 116.185 51.866 118.584 55.9823C120.983 60.0987 122.418 64.7053 122.78 69.4558C123.142 74.2064 122.423 78.9772 120.676 83.4098C118.929 87.8424 116.2 91.8213 112.695 95.0473C109.189 98.2734 104.997 100.663 100.435 102.036C95.8726 103.409 91.0585 103.73 86.3544 102.974C81.6503 102.219 77.1786 100.407 73.2755 97.6751C69.3724 94.9429 66.1395 91.3615 63.8198 87.2H13.9998C13.0009 87.2011 12.0118 87.0039 11.0898 86.62C10.1534 86.247 9.29782 85.697 8.56976 85C7.8649 84.2944 7.29248 83.4679 6.87976 82.56C6.45091 81.6379 6.17723 80.6513 6.06976 79.64L-0.000236336 22C-0.0843257 21.2098 0.148534 20.4185 0.647235 19.7998C1.14594 19.1812 1.86973 18.7856 2.65976 18.7H2.96976L2.99976 18.68ZM98.3898 58.31H98.2298L94.1498 62.39L91.3498 65.19L84.4798 58.31C84.1811 58.0198 83.7812 57.8575 83.3648 57.8575C82.9484 57.8575 82.5484 58.0198 82.2498 58.31L77.9298 62.63C77.6379 62.9257 77.4742 63.3245 77.4742 63.74C77.4742 64.1555 77.6379 64.5543 77.9298 64.85L84.8098 71.73L77.9298 78.6C77.6372 78.8974 77.4733 79.2978 77.4733 79.715C77.4733 80.1322 77.6372 80.5326 77.9298 80.83L82.2598 85.15C82.5555 85.4419 82.9543 85.6056 83.3698 85.6056C83.7853 85.6056 84.1841 85.4419 84.4798 85.15L91.3498 78.27L93.2598 80.18L97.4898 84.41L98.2298 85.15C98.5255 85.4419 98.9242 85.6056 99.3398 85.6056C99.7553 85.6056 100.154 85.4419 100.45 85.15L104.78 81C105.044 80.7295 105.204 80.3734 105.23 79.9958C105.255 79.6182 105.145 79.2438 104.92 78.94H104.78L100.7 74.86L97.8998 72.07L99.8098 70L104 65.74L104.74 65C105.032 64.7043 105.195 64.3055 105.195 63.89C105.195 63.4745 105.032 63.0757 104.74 62.78L100.41 58.45C100.139 58.1853 99.7832 58.0258 99.4056 58.0001C99.028 57.9745 98.6536 58.0843 98.3498 58.31H98.3898ZM103.29 42.7L105.74 24.64H6.26976L11.9998 79C12.0357 79.3445 12.1234 79.6816 12.2598 80C12.3856 80.2887 12.5616 80.5528 12.7798 80.78C12.9423 80.939 13.132 81.0677 13.3398 81.16C13.5378 81.2347 13.7481 81.272 13.9598 81.27H61.2598C59.4864 75.5644 59.3708 69.4724 60.9262 63.7036C62.4816 57.9348 65.6442 52.7267 70.0454 48.686C74.4466 44.6452 79.9054 41.9382 85.7858 40.8802C91.6661 39.8222 97.7261 40.4567 103.26 42.71L103.29 42.7ZM12.2298 13.51V18.66L99.8698 17.73V13.51H51.7098C50.9141 13.51 50.1511 13.1939 49.5884 12.6313C49.0258 12.0687 48.7098 11.3056 48.7098 10.51V6H18.4298V10.59C18.4298 11.3856 18.1137 12.1487 17.5511 12.7113C16.9885 13.2739 16.2254 13.59 15.4298 13.59L12.2298 13.51Z"
+                                                                fill="#EFEFEF"></path>
+                                                        </svg>
+                                                        <p class="recent-heading">No Tickets Data found</p>
+                                                    </div>`); 
                                             } else {
-                                                /*    $("#dataTable").append(`<h2 class="ticket-heading">🎫 Ticket Details</h2>`); */
 
                                                 $.each(reversedArray, function (index, entry) {
                                                     if (entry.dueDate) {
@@ -269,7 +272,7 @@
                                                         "<span class='department'><strong>Department :</strong> " + entry.departmentName + "</span>" +
                                                         "</div>" +
                                                         "<div class='task-details'>" +
-                                                        "<span class='task-title'>Task Title</span> <span class='priority " + priorityClass + "'>" + entry.priority + "</span>" +
+                                                        "<span class='task-title'>Task Title</span>" +
                                                         "<p>" + entry.description + "</p>" +
                                                         "</div>" +
                                                         "</div>" +
@@ -328,45 +331,49 @@
                                         }
                                     });
                                 }
-                                const isLoaded = {};
 
-                                function gettingDistinctDepartment(fieldName) {
-                                    let selectId = "";
-                                    if (fieldName === 'departmentName') selectId = "departmentFilter";
-                                    else if (fieldName === 'priority') selectId = "priorityFilter";
-                                    else if (fieldName === 'ticketStatus') selectId = "statusFilter";
-                                    else if (fieldName === 'assignedTo') selectId = "assignedToFilter";
-                                    else if (fieldName === 'referenceNumber') selectId = "ticketIdFilter";
-                                    else if (fieldName === 'nameOfApplicant') selectId = "userNameFilter";
+                                function populateFilters() {
+                            	    debugger;
 
-                                    // If already loaded, skip
-                                    if (isLoaded[selectId]) return;
+                            	    $.ajax({
+                            	        type: "POST",
+                            	        url: "${gettingDistinctCategory}",  
+                            	        success: function (data) {
+                            	        	debugger;
+                            	            let response = jQuery.parseJSON(data);
+                            	            let distinctData = response.data;  
 
-                                    $("#" + selectId).empty();
-                                    $("#" + selectId).append("<option value=''>Please Select</option>");
+                            	            // Dropdown Mapping
+                            	            let fieldToSelectId = {
+                            	                "departmentName": "departmentFilter",
+                            	                "priority": "priorityFilter",
+                            	                "ticketStatus": "statusFilter",
+                            	                "assignedTo": "assignedToFilter",
+                            	                "referenceNumber": "ticketIdFilter",
+                            	                "nameOfApplicant": "userNameFilter"
+                            	            };
 
-                                    $.ajax({
-                                        type: "POST",
-                                        url: "${gettingDistinctCategory}",  // Make sure this resolves properly from JSP
-                                        data: {
-                                            "<portlet:namespace/>fieldName": fieldName,
-                                        },
-                                        success: function (data) {
-                                            let response = jQuery.parseJSON(data);
-                                            let stages = response.data;
+                            	            // Loop through each field and populate the respective dropdown
+                            	            $.each(fieldToSelectId, function (fieldName, selectId) {
+                            	                let $select = $("#" + selectId);
+                            	                $select.empty().append("<option value=''>Please Select</option>");
 
-                                            $.each(stages, function (key, value) {
-                                                $("#" + selectId).append("<option value='" + value.trim() + "'>" + value.trim() + "</option>");
-                                            });
-                                            isLoaded[selectId] = true;  // Mark as loaded
-                                        },
-                                        error: function (data) {
-                                            console.log("Error fetching data for " + fieldName);
-                                        },
-                                    });
-                                }
+                            	                if (distinctData[fieldName]) {
+                            	                    $.each(distinctData[fieldName], function (index, value) {
+                            	                        $select.append("<option value='" + value.trim() + "'>" + value.trim() + "</option>");
+                            	                    });
+                            	                }
+                            	            });
 
+                            	            console.log("Filters populated successfully!");
+                            	        },
+                            	        error: function () {
+                            	            console.log("Error fetching distinct values.");
+                            	        }
+                            	    });
+                            	}
                                 function searchTickets() {
+                                	debugger;
                                     let user = $('#userNameFilter').val();
                                     let dept = $('#departmentFilter').val();
                                     let priority = $('#priorityFilter').val();
@@ -386,17 +393,27 @@
                                             "<portlet:namespace/>ticketId": ticketId
                                         },
                                         success: function (response) {
+                                        	debugger;
                                             var parsedData = JSON.parse(response);
                                             console.log("Parsed Data:", parsedData.jsonAray);
 
                                             $("#dataTable").empty();
 
-                                            var reversedArray = JSON.parse(response).reverse();
+                                            var reversedArray = parsedData.reverse();
+
                                             if (reversedArray.length === 0) {
                                                 // No data found case
-                                                $("#dataTable").append(`<h2 class="ticket-heading">🚫 No Ticket Details Available</h2>`);
+                                                /*   $("#dataTable").append(`<h2 class="ticket-heading">🚫 No Ticket Details Available</h2>`); */
+                                            	$("#dataTable").append(`<div class="recent-ticket-list text-center">
+                                                        <svg width="400" height="560" viewBox="0 0 123 104" fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg">
+                                                            <path
+                                                                d="M2.99976 18.68H6.28976V10.53C6.29302 9.74786 6.60161 8.99792 7.14976 8.44C7.70938 7.87967 8.46785 7.56334 9.25976 7.56H12.4898V3C12.4898 2.20435 12.8058 1.44129 13.3684 0.87868C13.9311 0.31607 14.6941 0 15.4898 0L51.7098 0C52.5054 0 53.2685 0.31607 53.8311 0.87868C54.3937 1.44129 54.7098 2.20435 54.7098 3V7.56H102.87C103.657 7.56331 104.411 7.87577 104.97 8.43C105.524 8.98878 105.836 9.74298 105.84 10.53V18.67H109.18C109.975 18.67 110.738 18.9861 111.301 19.5487C111.864 20.1113 112.18 20.8744 112.18 21.67C112.175 21.8646 112.155 22.0585 112.12 22.25L108.93 45.69C112.884 48.347 116.185 51.866 118.584 55.9823C120.983 60.0987 122.418 64.7053 122.78 69.4558C123.142 74.2064 122.423 78.9772 120.676 83.4098C118.929 87.8424 116.2 91.8213 112.695 95.0473C109.189 98.2734 104.997 100.663 100.435 102.036C95.8726 103.409 91.0585 103.73 86.3544 102.974C81.6503 102.219 77.1786 100.407 73.2755 97.6751C69.3724 94.9429 66.1395 91.3615 63.8198 87.2H13.9998C13.0009 87.2011 12.0118 87.0039 11.0898 86.62C10.1534 86.247 9.29782 85.697 8.56976 85C7.8649 84.2944 7.29248 83.4679 6.87976 82.56C6.45091 81.6379 6.17723 80.6513 6.06976 79.64L-0.000236336 22C-0.0843257 21.2098 0.148534 20.4185 0.647235 19.7998C1.14594 19.1812 1.86973 18.7856 2.65976 18.7H2.96976L2.99976 18.68ZM98.3898 58.31H98.2298L94.1498 62.39L91.3498 65.19L84.4798 58.31C84.1811 58.0198 83.7812 57.8575 83.3648 57.8575C82.9484 57.8575 82.5484 58.0198 82.2498 58.31L77.9298 62.63C77.6379 62.9257 77.4742 63.3245 77.4742 63.74C77.4742 64.1555 77.6379 64.5543 77.9298 64.85L84.8098 71.73L77.9298 78.6C77.6372 78.8974 77.4733 79.2978 77.4733 79.715C77.4733 80.1322 77.6372 80.5326 77.9298 80.83L82.2598 85.15C82.5555 85.4419 82.9543 85.6056 83.3698 85.6056C83.7853 85.6056 84.1841 85.4419 84.4798 85.15L91.3498 78.27L93.2598 80.18L97.4898 84.41L98.2298 85.15C98.5255 85.4419 98.9242 85.6056 99.3398 85.6056C99.7553 85.6056 100.154 85.4419 100.45 85.15L104.78 81C105.044 80.7295 105.204 80.3734 105.23 79.9958C105.255 79.6182 105.145 79.2438 104.92 78.94H104.78L100.7 74.86L97.8998 72.07L99.8098 70L104 65.74L104.74 65C105.032 64.7043 105.195 64.3055 105.195 63.89C105.195 63.4745 105.032 63.0757 104.74 62.78L100.41 58.45C100.139 58.1853 99.7832 58.0258 99.4056 58.0001C99.028 57.9745 98.6536 58.0843 98.3498 58.31H98.3898ZM103.29 42.7L105.74 24.64H6.26976L11.9998 79C12.0357 79.3445 12.1234 79.6816 12.2598 80C12.3856 80.2887 12.5616 80.5528 12.7798 80.78C12.9423 80.939 13.132 81.0677 13.3398 81.16C13.5378 81.2347 13.7481 81.272 13.9598 81.27H61.2598C59.4864 75.5644 59.3708 69.4724 60.9262 63.7036C62.4816 57.9348 65.6442 52.7267 70.0454 48.686C74.4466 44.6452 79.9054 41.9382 85.7858 40.8802C91.6661 39.8222 97.7261 40.4567 103.26 42.71L103.29 42.7ZM12.2298 13.51V18.66L99.8698 17.73V13.51H51.7098C50.9141 13.51 50.1511 13.1939 49.5884 12.6313C49.0258 12.0687 48.7098 11.3056 48.7098 10.51V6H18.4298V10.59C18.4298 11.3856 18.1137 12.1487 17.5511 12.7113C16.9885 13.2739 16.2254 13.59 15.4298 13.59L12.2298 13.51Z"
+                                                                fill="#EFEFEF"></path>
+                                                        </svg>
+                                                        <p class="recent-heading">No matching tickets found</p>
+                                                    </div>`); 
                                             } else {
-                                                $("#dataTable").append(`<h2 class="ticket-heading">🎫 Ticket Details</h2>`);
 
                                                 $.each(reversedArray, function (index, entry) {
                                                     if (entry.dueDate) {
@@ -407,76 +424,82 @@
                                                         var dateTime = entry.createdDate;
                                                         var createDate = dateTime.substring(0, 10);
                                                     }
+
                                                     console.log(entry);
 
                                                     var priorityClass = "";
-                                                    var priorityMetaClass = "";
-
                                                     if (entry.priority === "Low") {
-                                                        priorityClass = "priority-low";
-                                                        priorityMetaClass = "meta-low";
+                                                        priorityClass = "low";
                                                     } else if (entry.priority === "Normal") {
-                                                        priorityClass = "priority-normal";
-                                                        priorityMetaClass = "meta-normal";
+                                                        priorityClass = "normal";
                                                     } else if (entry.priority === "High") {
-                                                        priorityClass = "priority-high";
-                                                        priorityMetaClass = "meta-high";
+                                                        priorityClass = "high";
                                                     } else if (entry.priority === "Open") {
-                                                        priorityClass = "priority-open";
-                                                        priorityMetaClass = "meta-open";
+                                                        priorityClass = "open";
                                                     }
 
-                                                    var newCard = "<div class='ticket-card " + priorityClass + "'>" +
-                                                        "<div class='ticket-header'>" + entry.nameOfApplicant + " <span>#" + entry.referenceNumber + "</span> <strong>Department:</strong> " + entry.departmentName + "</div>" +
-                                                        "<div class='task-title'>Task Title <span class='" + priorityMetaClass + " meta-box'>" + entry.priority + "</span></div>" +
-                                                        "<div class='task-desc'>" + entry.description + "</div>" +
-                                                        "<div class='ticket-meta'>" +
-                                                        /*  "<p><strong>Created Date:</strong> \
-                                                        <input type='date' value='" + createDate + "' onchange=\"ticketUpdateData('" + entry.id + "', 'createdDate', this.value)\"/> \
-                                                    </p>" + */
+                                                    var newCard = "<div class='task-card " + priorityClass + "' id='taskCard'>" +
+                                                        "<div class='task-left'>" +
+                                                        "<div class='user-info'>" +
+                                                        "<span class='user-name'>" + entry.nameOfApplicant + "</span> <span class='user-id'>#" + entry.referenceNumber + "</span>" +
+                                                        "<span class='department'><strong>Department :</strong> " + entry.departmentName + "</span>" +
+                                                        "</div>" +
+                                                        "<div class='task-details'>" +
+                                                        "<span class='task-title'>Task Title</span>" +
+                                                        "<p>" + entry.description + "</p>" +
+                                                        "</div>" +
+                                                        "</div>" +
+                                                        "<div class='task-right'>" +
+                                                        "<div class='dates'>" +
+                                                        "<span><strong>Created Date :</strong> " + createDate + "</span>" +
 
-                                                        "<p><strong>Created Date:</strong> " + createDate + "</p>" +
 
-                                                        "<p ><strong>Due Date:</strong> \
-                        <input type='date' value='" + onlyDate + "' onchange=\"ticketUpdateData('" + entry.id + "', 'dueDate', this.value)\"/> \
-                    </p>" +
+                                                        /* "<span class='due-date'><strong>Due Date :</strong> " + onlyDate + 
+                                                        "<svg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'>" +
+                                                            "<path d='M11.25 4.25H0.75M8.91667 0.75V1.91667M3.08333 0.75V1.91667M9.5 6H8.33333M6.58333 6H5.41667M3.66667 6H2.5M9.5 7.75H8.33333M6.58333 7.75H5.41667M3.66667 7.75H2.5M9.5 9.5H8.33333M6.58333 9.5H5.41667M3.66667 9.5H2.5M9.38333 11.25H2.61667C1.96328 11.25 1.63655 11.25 1.387 11.1228C1.16749 11.011 0.988992 10.8325 0.877167 10.613C0.750001 10.3635 0.75 10.0367 0.75 9.38333V3.78333C0.75 3.12994 0.750001 2.80324 0.877167 2.55368C0.988992 2.33415 1.16749 2.15568 1.387 2.04383C1.63655 1.91667 1.96328 1.91667 2.61667 1.91667H9.38333C10.0367 1.91667 10.3634 1.91667 10.613 2.04383C10.8325 2.15568 11.011 2.33415 11.1228 2.55368C11.25 2.80324 11.25 3.12994 11.25 3.78333V9.38333C11.25 10.0367 11.25 10.3635 11.1228 10.613C11.011 10.8325 10.8325 11.011 10.613 11.1228C10.3634 11.25 10.0367 11.25 9.38333 11.25Z' stroke='#4D4D4D' stroke-width='0.5' stroke-linecap='round' />" +
+                                                        "</svg>" +
+                                                        "</span>" + */
 
-                                                        //  Priority Dropdown
-                                                        "<p><strong>Priority :</strong> \
-	                        <select onchange=\"ticketUpdateData('" + entry.id + "', 'priority', this.value)\"> \
-	                            <option " + (entry.priority == 'Low' ? 'selected' : '') + ">Low</option> \
-	                            <option " + (entry.priority == 'Normal' ? 'selected' : '') + ">Normal</option> \
-	                            <option " + (entry.priority == 'High' ? 'selected' : '') + ">High</option> \
-	                        </select> \
-	                    </p>" +
-
-                                                        //  Ticket Status Dropdown
-                                                        "<p><strong>Ticket Status :</strong> \
-	                        <select onchange=\"ticketUpdateData('" + entry.id + "', 'ticketStatus', this.value)\"> \
-	                            <option " + (entry.ticketStatus == 'Open' ? 'selected' : '') + ">Open</option> \
-	                            <option " + (entry.ticketStatus == 'In Progress' ? 'selected' : '') + ">In Progress</option> \
-	                            <option " + (entry.ticketStatus == 'Resolved' ? 'selected' : '') + ">Resolved</option> \
-	                            <option " + (entry.ticketStatus == 'Closed' ? 'selected' : '') + ">Closed</option> \
-	                        </select> \
-	                    </p>" +
-
-                                                        //  Assigned To Dropdown
-                                                        "<p><strong>Assigned To :</strong> \
-	                        <select onchange=\"ticketUpdateData('" + entry.id + "', 'assignedTo', this.value)\"> \
-	                            <option value='' " + (!entry.assignedTo ? 'selected' : '') + ">Please Select</option> \
-	                            <option " + (entry.assignedTo == 'Arjun' ? 'selected' : '') + ">Arjun</option> \
-	                            <option " + (entry.assignedTo == 'Akhil' ? 'selected' : '') + ">Akhil</option> \
-	                            <option " + (entry.assignedTo == 'Sahil' ? 'selected' : '') + ">Sahil</option> \
-	                        </select> \
-	                    </p>" +
-
+                                                        "<p class='mb-0 due-date'><strong>Due Date:</strong> \
+	                                <input type='date' value='" + onlyDate + "' onchange=\"ticketUpdateData('" + entry.id + "', 'dueDate', this.value)\"/> \
+	                            </p>" +
+                                                        "</div>" +
+                                                        "<div class='controls'>" +
+                                                        "<div class='boxes'>" +
+                                                        "<label for='priority'><strong>Priority :</strong></label>" +
+                                                        "<select id='mySelect' onchange=\"ticketUpdateData('" + entry.id + "', 'priority', this.value);changeBackgroundColor(this,this.value);\" class='select-box'>" +
+                                                        "<option " + (entry.priority == 'Low' ? 'selected' : '') + ">Low</option>" +
+                                                        "<option " + (entry.priority == 'Normal' ? 'selected' : '') + ">Normal</option>" +
+                                                        "<option " + (entry.priority == 'High' ? 'selected' : '') + ">High</option>" +
+                                                        "</select>" +
+                                                        "<label for='status1'class='mr-2'><strong>Ticket Status :</strong></label>" +
+                                                        "<select  id='status1' onchange=\"ticketUpdateData('" + entry.id + "', 'ticketStatus', this.value)\" class='dropdown status-dropdown'>" +
+                                                        "<option " + (entry.ticketStatus == 'Open' ? 'selected' : '') + ">Open</option>" +
+                                                        "<option " + (entry.ticketStatus == 'In Progress' ? 'selected' : '') + ">In Progress</option>" +
+                                                        "<option " + (entry.ticketStatus == 'Resolved' ? 'selected' : '') + ">Resolved</option>" +
+                                                        "<option " + (entry.ticketStatus == 'Closed' ? 'selected' : '') + ">Closed</option>" +
+                                                        "</select>" +
+                                                        "</div>" +
+                                                        "</div>" +
+                                                        "<div class='assigned-box'>" +
+                                                        "<label for='assigned1' class='mr-2'><strong>Assigned To :</strong></label>" +
+                                                        "<select id='assigned1' onchange=\"ticketUpdateData('" + entry.id + "', 'assignedTo', this.value)\" class='dropdown assigned-dropdown'>" +
+                                                        "<option value='' " + (!entry.assignedTo ? 'selected' : '') + ">Please Select</option>" +
+                                                        "<option " + (entry.assignedTo == 'Arjun' ? 'selected' : '') + ">Arjun</option>" +
+                                                        "<option " + (entry.assignedTo == 'Akhil' ? 'selected' : '') + ">Akhil</option>" +
+                                                        "<option " + (entry.assignedTo == 'Sahil' ? 'selected' : '') + ">Sahil</option>" +
+                                                        "</select>" +
+                                                        "</div>" +
                                                         "</div>" +
                                                         "</div>";
 
                                                     $("#dataTable").append(newCard);
+                                                    var selectBox = $("#dataTable").find(".task-card:last .select-box");
+                                                    changeBackgroundColor(selectBox[0], entry.priority);
                                                 });
                                             }
                                         },
+
                                         error: function (xhr) {
                                             alert("Error fetching categories: " + xhr.responseText);
                                         }
@@ -511,7 +534,7 @@
                                     var selectBox = taskCard.querySelector('.select-box');
                                     var statusBox = taskCard.querySelector('.status-dropdown');
                                     var assignedBox = taskCard.querySelector('.assigned-dropdown');
-                                    var prioritySpan = taskCard.querySelector('.priority');
+                               /*      var prioritySpan = taskCard.querySelector('.priority'); */
 
                                     // Reset previous background and classes
                                     taskCard.classList.remove("high", "low", "normal", "open");
@@ -519,7 +542,7 @@
                                     selectBox.style.backgroundColor = "";
                                     statusBox.style.backgroundColor = "";
                                     assignedBox.style.backgroundColor = "";
-                                    prioritySpan.style.color = "";
+                              /*       prioritySpan.style.color = ""; */
 
                                     // Apply styles based on selected value
                                     if (selectedValue === "High") {
@@ -530,7 +553,7 @@
                                         statusBox.style.color = "#fff";
                                         assignedBox.style.color = "#fff";
                                         taskCard.classList.add("high");
-                                        prioritySpan.style.color = "#FF8585";
+                                      /*   prioritySpan.style.color = "#FF8585"; */
                                     } else if (selectedValue === "Low") {
                                         selectBox.style.backgroundColor = "#73BD1B";
                                         statusBox.style.backgroundColor = "#73BD1B";
@@ -539,7 +562,7 @@
                                         statusBox.style.color = "#fff";
                                         assignedBox.style.color = "#fff";
                                         taskCard.classList.add("low");
-                                        prioritySpan.style.color = "#73BD1B";
+                                      /*   prioritySpan.style.color = "#73BD1B"; */
                                     } else if (selectedValue === "Normal") {
                                         selectBox.style.backgroundColor = "#E1EAF9";
                                         statusBox.style.backgroundColor = "#E1EAF9";
@@ -548,7 +571,7 @@
                                         statusBox.style.color = "#000000";
                                         assignedBox.style.color = "#000000";
                                         taskCard.classList.add("normal");
-                                        prioritySpan.style.color = "#E1EAF9";
+                                      /*   prioritySpan.style.color = "#E1EAF9"; */
                                     } else if (selectedValue === "Open") {
                                         selectBox.style.backgroundColor = "#00BAFF";
                                         statusBox.style.backgroundColor = "#00BAFF";
@@ -557,7 +580,7 @@
                                         statusBox.style.color = "#fff";
                                         assignedBox.style.color = "#fff";
                                         taskCard.classList.add("open");
-                                        prioritySpan.style.color = "#00BAFF";
+                                        /* prioritySpan.style.color = "#00BAFF"; */
                                     }
                                 }
 
@@ -737,6 +760,7 @@
                                     gap: 34px;
                                     align-items: center;
                                     margin-top: 15px;
+                                    flex-wrap:wrap;
                                 }
 
                                 .filter-group {
@@ -1044,6 +1068,10 @@
                                     border: 1px solid #EFEFEF;
                                     margin-left: 5px;
                                 }
+                                 .recent-ticket-list{
+									 text-align: center;
+									padding: 98px 40px;
+								 }
                             </style>
 
                             <%} %>
