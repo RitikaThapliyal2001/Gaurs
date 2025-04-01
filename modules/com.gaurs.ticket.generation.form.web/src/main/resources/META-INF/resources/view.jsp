@@ -32,11 +32,6 @@
                         </form>
                     </div>
                     <style>
-                        body {
-                            font-family: Arial, sans-serif;
-                            background-color: #f4f7f8;
-                        }
-
                         .form-container {
                             background-color: #fff;
                             padding: 25px 30px;
