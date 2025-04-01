@@ -1,0 +1,5 @@
+admin-theme-css:
+    clayURL: css/clay.css
+    mainURL: css/main.css
+    name: Admin Theme CSS
+    type: themeCSS

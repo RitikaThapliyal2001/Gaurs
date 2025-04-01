@@ -14,142 +14,6 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-<style>
-body{
-	font-family : var(--font-family-base);
-}
-.user-management{
-	background-color: var(--white);
-}
-.form-group{
-	padding: 0 2rem 0 0;
-	margin-bottom: 1rem;
-}
-.form-group label{
-	font-size: var(--font-size-base);
-    font-weight: var(--font-weight-normal);
-    color: var(--black);
-}
-.form-group .error-text{
-	font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-normal);
-    color: var(--danger);
-}
-.form-group .form-control{
-	background: transparent;
-    border: 1px solid var(--gray-500);
-    border-radius: 8px;
-    font-weight: 500;
-    padding-left: 0.45rem;
-    font-size: var(--font-size-sm);
-    color: var(--gray-800);
-}
-.form-control.focus, .form-control:focus-visible, select.form-control:focus-visible{
-	background: transparent;
-    border: 1px solid var(--gray-500);
-    box-shadow: none;
-}
-input:-internal-autofill-selected{
-	background: transparent;
-    border: 1px solid var(--gray-500);
-    box-shadow: none;
-}
-.select-wrapper::after {
-  content: "";
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  border-left: 2px solid var(--gray-900);
-  border-bottom: 2px solid var(--gray-900);
-  transform: translateY(-50%) rotate(-45deg);
-  pointer-events: none;
-}
-.select-wrapper {
-  position: relative;
-  display: inline-block;
-  width: 100%;
-}
-.submit-btn{
-	background-color: var(--primary);
-	color: var(--white);
-    border: 1px solid var(--primary);
-    border-radius: 4px;
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semi-bold);
-    margin-top: 1rem;
-    width: 423px;
-    height: 47px;
-}
-.captcha-img{
-	height: 2.5rem;
-	width: 50%;
-}
-.user-creation-form{
-	padding: 1rem;
-}
-
-/* Password box css */
-.password-box {
-  position: relative;
-}
- 
-.eye-icon {
-  position: absolute;
-  top: 50%;
-  right: 10px;
-  transform: translateY(-50%);
-  cursor: pointer;
-  color: var(--gray-800);
-  font-size: var(--font-size-sm);
-}
- 
-.eye-icon:hover {
-  color: var(--gray-900);
-}
-
-/* modal css */
-.modal-content{
-	border-radius: 0;
-}
-.modal-header, .modal-body, .modal-footer{
-	border:none;
-}
-.modal-header button{
-	font-size: 2rem;
-	background: transparent;
-    border: none;
-}
-.modal-body .form-group{
-	padding:0;
-}
-.modal-body .form-group .form-control{
-	border-radius: 0px;
-}
-.modal-footer{
-    display: flex;
-    justify-content: center;
-}
-.modal-footer button{
-	padding: 0.35rem 3rem;
-    margin: 0 0.55rem;
-    font-size: var(--h5-font-size);
-    border-radius: 0;
-    color: var(--white);
-}
-.modal-footer button:hover{
-	color: var(--white);
-}
-.modal-footer .close-btn{
-    background-color: var(--gray-800);
-    border: 1px solid var(--gray-800);
-}
-.modal-footer .update-btn{
-    background-color: #3AAF3C;
-    border: 1px solid #3AAF3C;
-}
-</style>
 <section class="user-management">
 	<div class="user-creation-form">
 		<div class="container-fluid">
@@ -199,6 +63,17 @@ input:-internal-autofill-selected{
 					</div>
 				</div>
 				<div class="col-md-4">
+		             <div class="form-group"><label for="consultant">Type of Consultant</label>
+			              <div class="consultant-box select-wrapper">
+			              	<select class="form-control select2" id="consultant" name="consultant" required="">
+							<option value="">Select Consultant</option>
+							<option value="Internal Consultant">Internal Consultant</option>
+							<option value="External Consultant">External Consultant</option>
+							</select>  
+			              </div> 
+	             	</div>
+	            </div>
+				<div class="col-md-6">
 					<div class="form-group">
 						<label for="password">Password</label> 
 						<div class="password-box">
@@ -210,7 +85,7 @@ input:-internal-autofill-selected{
 						<span id="password-validation" class="hide error-text">Please enter Password</span>
 					</div>
 				</div>
-				<div class="col-md-4">
+				<div class="col-md-6">
 					<div class="form-group">
 						<label for="confirm-password">Confirm Password</label> 
 						<div class="password-box">
@@ -222,19 +97,19 @@ input:-internal-autofill-selected{
 						<span id="confirm-password-validation" class="hide error-text">Passwords do not match</span>
 					</div>
 				</div>
-				<div class="col-md-4">
-					<div class="form-group">
+				<div class="col-md-3">
+					<div class="form-group pr-0">
 						<label for="captchaImage">Captcha</label>
 						<div class="captcha-images">
 							<img id="captchaImage" alt="captcha"
 								src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABECAYAAABK3PEEAAAACXBIWXMAAC4jAAAuIwF4pT92AAABBUlEQVR4Xu3VAQkAIBDFUO0fRLCD2RSM8dg12Mbn5trnjo41MAvMtv1gBbb7FhjvW+AC6wZwvn5wgXEDOF4LLjBuAMdrwQXGDeB4LbjAuAEcrwUXGDeA47XgAuMGcLwWXGDcAI7XgguMG8DxWnCBcQM4XgsuMG4Ax2vBBcYN4HgtuMC4ARyvBRcYN4DjteAC4wZwvBZcYNwAjteCC4wbwPFacIFxAzheCy4wbgDHa8EFxg3geC24wLgBHK8FFxg3gOO14ALjBnC8Flxg3ACO14ILjBvA8VpwgXEDOF4LLjBuAMdrwQXGDeB4LbjAuAEcrwUXGDeA47XgAuMGcLwWXGDcAI73ADVez7kdh2y/AAAAAElFTkSuQmCC"
 								class="captcha-img"> <img
 								src="/documents/d/asset-library-32322/refresh" alt="refresh"
-								class="refresh pl-3" id="refresh-captcha-btn">
+								class="refresh" id="refresh-captcha-btn">
 						</div>
 					</div>
 				</div>
-				<div class="col-md-4">
+				<div class="col-md-3">
 					<div class="form-group">
 						<label for="">Enter Captcha</label>
 						<input class="form-control" type="text" name="captcha-solved-text"
@@ -244,23 +119,8 @@ input:-internal-autofill-selected{
 							class="hide success-text">Verified successfully</span>
 					</div>
 				</div>
-			</div>
-			<div class="row">
-	            <div class="col-md-4">
-		             <div class="form-group"><label for="consultant">Type of Consultant</label>
-		              <div class="consultant-box">
-		              	<select class="form-control select2" id="consultant" name="consultant" required="">
-						<option value="">Select Consultant</option>
-						<option value="Internal Consultant">Internal Consultant</option>
-						<option value="External Consultant">External Consultant</option>
-						</select>  
-		              </div> 
-	             </div>
-	            </div>
-           </div>
-			<div class="row">
-				<div class="col-md-12 text-center">
-					<div class="form-group">
+	            <div class="col-md-6">
+					<div class="form-group mt-1">
 						<button class="submit-btn" id="submit-btn"
 						onclick="validatingCaptcha()">Submit</button>
 					</div>
@@ -321,12 +181,6 @@ input:-internal-autofill-selected{
 									</div>
 									<div class="col-md-4">
 										<div class="form-group">
-										<label for="edit-department">Department</label>
-										<input type="text" class="form-control" id="edit-department" name="edit-department" required>
-										</div>
-									</div>
-									<div class="col-md-4">
-										<div class="form-group">
 											<label for="edit-role">Role</label>
 											<div class="select-wrapper">
 												<select class="form-control select2"
@@ -340,9 +194,26 @@ input:-internal-autofill-selected{
 											</div>
 										</div>
 									</div>
+									<div class="col-md-4">
+										<div class="form-group">
+										<label for="edit-department">Department</label>
+										<input type="text" class="form-control" id="edit-department" name="edit-department" required>
+										</div>
+									</div>
+									<div class="col-md-4">
+						             	<div class="form-group"><label for="edit-consultant">Type of Consultant</label>
+							            	<div class="edit-consultant-box select-wrapper">
+								              	<select class="form-control select2" id="edit-consultant" name="edit-consultant" required="">
+												<option value="">Select Consultant</option>
+												<option value="Internal Consultant">Internal Consultant</option>
+												<option value="External Consultant">External Consultant</option>
+												</select>  
+							              	</div> 
+						               </div>
+						            </div>
 									<input type="hidden" id="original-role-val" name="original-role-val" />
 									<input type="hidden" id="original-email-val" name="original-email-val" />
-									<div class="col-md-4">
+									<div class="col-md-6">
 										<div class="form-group">
 											<label for="edit-password">Password</label>
 											<div class="password-box">
@@ -353,7 +224,7 @@ input:-internal-autofill-selected{
 											</div>
 										</div>
 									</div>
-									<div class="col-md-4">
+									<div class="col-md-6">
 										<div class="form-group">
 											<label for="edit-confirm-password">Confirm Password</label>
 											<div class="password-box">
@@ -367,18 +238,7 @@ input:-internal-autofill-selected{
 										do not match</span>
 										</div>
 									</div>
-							 <div class="col-md-4">
-				             	<div class="form-group"><label for="edit-consultant">Type of Consultant</label>
-				              	<div class="edit-consultant-box">
-					              	<select class="form-control select2" id="edit-consultant" name="edit-consultant" required="">
-									<option value="">Select Consultant</option>
-									<option value="Internal Consultant">Internal Consultant</option>
-									<option value="External Consultant">External Consultant</option>
-									</select>  
-				              </div> 
-			              </div>
-			            </div>
-					</div>
+								</div>
 								<input type="hidden" id="edit-user-id" name="edit-user-id" />
 							</form>
 						</div>
@@ -523,7 +383,6 @@ function fetchingRole(type) {
 		},
 		async : false,
 		success : function(data) {
-			debugger;
 			var response = data.APP_DATA;
 			if(type=="edit"){
 				$("#edit-role").empty();
@@ -606,7 +465,6 @@ function gettingUserList() {
 		},
 		async : false,
 		success: function (data) {
-		    debugger;
 		    var response = data.APP_DATA;
 		    var table = $("#user-list-table").DataTable();
 		    table.clear(); // Clear previous data from DataTable
