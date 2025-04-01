@@ -100,17 +100,18 @@
 
 .dt-form-container {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 80px;
     margin-bottom: 0px;
     background: #fff;
     padding: 15px;
+    position: relative;
 }
 
 .dt-form-group {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    gap: 5px;
     position: relative;
     flex: 1;
 }
@@ -118,16 +119,20 @@
 .dt-form-group label {
     white-space: nowrap;
     font-weight: 500;
+    font-size: 14px;
+    color: #4a5568;
+    margin-bottom: 4px;
 }
 
 .dt-form-group input,
 .dt-form-group textarea {
     padding: 8px 12px;
-    border: 1px solid #ced4da;
+    border: 1px solid #e2e8f0;
     border-radius: 5px;
     font-size: 14px;
     width: 100%;
     height:40px;
+    transition: all 0.2s ease;
 }
 
 .dt-form-group textarea {
@@ -135,13 +140,31 @@
     resize: none;
 }
 
+.dt-form-group input:focus,
+.dt-form-group textarea:focus {
+    border-color: #3182ce;
+    box-shadow: 0 0 0 1px #3182ce;
+    outline: none;
+}
+
 .dt-error-message {
     display: none;
-    color: red;
+    color: #e53e3e;
     font-size: 12px;
+    margin-top: 4px;
+    background: #fff5f5;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border-left: 3px solid #e53e3e;
     position: absolute;
-    bottom: -18px;
-    left: 0;
+    bottom: -28px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dt-form-group.has-error input,
+.dt-form-group.has-error textarea {
+    border-color: #e53e3e;
 }
 
 .dt-primary-btn {
@@ -154,6 +177,13 @@
     border-radius: 5px;
     font-size: 14px;
     font-weight:600;
+    margin-top: 22px;
+    transition: all 0.2s ease;
+}
+
+.dt-primary-btn:hover {
+    background-color: rgba(100, 170, 20, 1);
+    transform: translateY(-1px);
 }
 
 .dt-description-cell {
@@ -204,7 +234,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f8f9fa;
 }
 
 .dt-modal-image {
@@ -358,13 +387,11 @@
     
     .dt-form-group {
         width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
     }
     
-    .dt-error-message {
-        position: static;
-        margin-top: 5px;
+    .dt-primary-btn {
+        margin-top: 10px;
+        width: 100%;
     }
     
     .dt-modal-dialog {
@@ -538,13 +565,20 @@ function categoryAdd() {
 
     if (title === "") {
         $("#titleError").text("Category is required").show();
+        $("#title").closest('.dt-form-group').addClass('has-error');
         isValid = false;
+    } else {
+        $("#title").closest('.dt-form-group').removeClass('has-error');
     }
 
     if (description === "") {
         $("#descError").text("Description is required").show();
+        $("#description").closest('.dt-form-group').addClass('has-error');
         isValid = false;
+    } else {
+        $("#description").closest('.dt-form-group').removeClass('has-error');
     }
+    
     if (!isValid) {
         return; 
     }
@@ -559,6 +593,7 @@ function categoryAdd() {
 
     if (isDuplicate) {
         $("#errorCategory").text("Category already exists!").show();
+        $("#title").closest('.dt-form-group').addClass('has-error');
         return;
     }
 
@@ -574,6 +609,7 @@ function categoryAdd() {
             $("#title").val("");
             $("#description").val("");
             $(".dt-error-message").hide();
+            $(".dt-form-group").removeClass('has-error');
         },
         error: function(xhr) {
             alert("Error adding category: " + xhr.responseText);
@@ -666,6 +702,7 @@ function saveEditButton() {
                 closeModal();
             } else {
                 $("#editTitleError").text("Category already exists!").show();
+                $("#editTitle").closest('.dt-modal-form-group').addClass('has-error');
             }
         },
         error: function(xhr) {
