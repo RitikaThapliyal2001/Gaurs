@@ -102,9 +102,9 @@
 						<label for="captchaImage">Captcha</label>
 						<div class="captcha-images">
 							<img id="captchaImage" alt="captcha"
-								src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABECAYAAABK3PEEAAAACXBIWXMAAC4jAAAuIwF4pT92AAABBUlEQVR4Xu3VAQkAIBDFUO0fRLCD2RSM8dg12Mbn5trnjo41MAvMtv1gBbb7FhjvW+AC6wZwvn5wgXEDOF4LLjBuAMdrwQXGDeB4LbjAuAEcrwUXGDeA47XgAuMGcLwWXGDcAI7XgguMG8DxWnCBcQM4XgsuMG4Ax2vBBcYN4HgtuMC4ARyvBRcYN4DjteAC4wZwvBZcYNwAjteCC4wbwPFacIFxAzheCy4wbgDHa8EFxg3geC24wLgBHK8FFxg3gOO14ALjBnC8Flxg3ACO14ILjBvA8VpwgXEDOF4LLjBuAMdrwQXGDeB4LbjAuAEcrwUXGDeA47XgAuMGcLwWXGDcAI73ADVez7kdh2y/AAAAAElFTkSuQmCC"
+								src="/documents/d/asset-library-42997/refresh"
 								class="captcha-img"> <img
-								src="/documents/d/asset-library-32322/refresh" alt="refresh"
+								src="/documents/d/asset-library-42997/refresh" alt="refresh"
 								class="refresh" id="refresh-captcha-btn">
 						</div>
 					</div>
