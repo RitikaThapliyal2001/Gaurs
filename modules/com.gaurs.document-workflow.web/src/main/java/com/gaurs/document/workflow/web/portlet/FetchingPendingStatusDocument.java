@@ -38,7 +38,7 @@ public class FetchingPendingStatusDocument implements MVCResourceCommand {
 
         // Fetch only pending documents from the workflow folder
         JSONArray pendingDocuments = GettingUploadDoccumentData.getPendingDocuments(themeDisplay, folderName, groupId, applicationId);
-System.out.println("-----pendingDocuments--------"+pendingDocuments);
+        System.out.println("-----pendingDocuments--------"+pendingDocuments);
         try {
             PrintWriter writer = resourceResponse.getWriter();
             writer.write(pendingDocuments.toString());

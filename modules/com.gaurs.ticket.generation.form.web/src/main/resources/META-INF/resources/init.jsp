@@ -10,3 +10,14 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 <liferay-theme:defineObjects />
 
 <portlet:defineObjects />
+
+  <% 
+  String friendlyURL="" ;
+   if(themeDisplay.getLayout().getFriendlyURL().contains("/ticket-generation-page")){
+   friendlyURL="ticket-generation" ; 
+   }
+   if(themeDisplay.getLayout().getFriendlyURL().contains("/ticket-admin-page")){ 
+    friendlyURL="ticket-admin"; 
+   }
+   
+   %>

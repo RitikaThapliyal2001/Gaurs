@@ -21,7 +21,7 @@ function uploadDocuments(fileID, folderName) {
         method: "POST",
         fileElementId: fileID,
         url: "${uploadDocumentsUrl}",
-        dataType: 'text', // Response is coming as plain text
+        dataType: 'text', 
         data: {
             "<portlet:namespace/>fileID": fileID,
             "<portlet:namespace/>command": "fileUpload",
@@ -30,7 +30,6 @@ function uploadDocuments(fileID, folderName) {
         async: false,
         success: function (data, status) {
             try {
-                // First, remove unwanted double quotes around JSON string
                 if (typeof data === "string") {
                     data = data.trim();
                     if (data.startsWith('"') && data.endsWith('"')) {
@@ -38,7 +37,7 @@ function uploadDocuments(fileID, folderName) {
                     }
                 }
 
-                var response = JSON.parse(data.replace(/\\"/g, '"')); // Fix escaped quotes
+                var response = JSON.parse(data.replace(/\\"/g, '"')); 
 
                 if (response.fileData && response.fileData.length > 0) {
                     var tableBody = document.querySelector("#documentTable tbody");
@@ -49,7 +48,7 @@ function uploadDocuments(fileID, folderName) {
                         var row = document.createElement("tr");
 
                         var cell1 = document.createElement("td");
-                        cell1.innerHTML = tableBody.rows.length + 1; // Auto-increment serial number
+                        cell1.innerHTML = tableBody.rows.length + 1; 
                         row.appendChild(cell1);
 
                         var cell2 = document.createElement("td");
@@ -60,7 +59,7 @@ function uploadDocuments(fileID, folderName) {
                         var link = document.createElement("a");
                         link.href = file.fileURL;
                         link.target = "_blank";
-                        link.innerHTML = file.fileName; // Show document name as the link text
+                        link.innerHTML = file.fileName; 
                         cell3.appendChild(link);
                         row.appendChild(cell3);
 
@@ -102,8 +101,7 @@ function fetchUploadedFiles() {
                     }
                 }
 
-                var response = JSON.parse(data.replace(/\\"/g, '"')); // Fix escaped quotes
-
+                var response = JSON.parse(data.replace(/\\"/g, '"')); 
                 if (response.length > 0) {
                     var tableBody = document.querySelector("#documentTable tbody");
 
@@ -124,9 +122,9 @@ function fetchUploadedFiles() {
 
                         var cell3 = document.createElement("td");
                         var link = document.createElement("a");
-                        link.href = file.downloadLink; // Updated key to use "downloadLink"
+                        link.href = file.downloadLink;
                         link.target = "_blank";
-                        link.innerHTML = file.fileName; // Show document name as the link text
+                        link.innerHTML = file.fileName; 
                         cell3.appendChild(link);
                         row.appendChild(cell3);
 
@@ -181,14 +179,14 @@ function fetchUploadedPendingFiles() {
                     }
                 }
 
-                var response = JSON.parse(data.replace(/\\"/g, '"')); // Fix escaped quotes
-                console.log("📥 Parsed JSON Response:", response);
+                var response = JSON.parse(data.replace(/\\"/g, '"')); 
+                console.log("Parsed JSON Response:", response);
 
                 var tableBody = document.querySelector("#documentTable1 tbody");
 
                 // Ensure tableBody exists
                 if (!tableBody) {
-                    console.error("❌ Table body element with ID 'documentTable1' not found.");
+                    console.error("Table body element with ID 'documentTable1' not found.");
                     alert("Table body not found! Ensure it exists in the DOM.");
                     return;
                 }
@@ -242,16 +240,16 @@ function fetchUploadedPendingFiles() {
                     tableBody.appendChild(row);
                 });
 
-                console.log("✅ Table updated successfully.");
+                console.log("Table updated successfully.");
             } catch (e) {
-                console.error("❌ Error parsing JSON response: ", e);
+                console.error("Error parsing JSON response: ", e);
                 alert("Error parsing server response.");
             }
         },
 
 
         error: function(xhr, status, error) {
-            console.error("❌ Error fetching pending documents:", status, error);
+            console.error(" Error fetching pending documents:", status, error);
             alert("Error fetching pending documents. Please try again.");
         }
     });

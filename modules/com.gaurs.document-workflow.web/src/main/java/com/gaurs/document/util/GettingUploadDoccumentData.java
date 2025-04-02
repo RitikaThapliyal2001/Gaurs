@@ -52,25 +52,25 @@ public class GettingUploadDoccumentData {
         JSONArray jsonArray = JSONFactoryUtil.createJSONArray();
         
         try {
-            System.out.println("🔍 [START] Fetching Pending Documents...");
-            System.out.println("📌 Parameters → GroupID: " + groupId + ", ApplicationID: " + applicationId + ", FolderName: " + folderName);
+            System.out.println("Fetching Pending Documents...");
+            System.out.println("Parameters → GroupID: " + groupId + ", ApplicationID: " + applicationId + ", FolderName: " + folderName);
 
             // Navigate to Workflow → Application ID → Folder Name
             DLFolder appFolder = DLFolderLocalServiceUtil.getFolder(groupId, DLFolderConstants.DEFAULT_PARENT_FOLDER_ID, "Workflow");
-            System.out.println("📂 Found 'Workflow' folder: " + appFolder.getFolderId());
+            System.out.println("Found 'Workflow' folder: " + appFolder.getFolderId());
 
             DLFolder targetFolder = DLFolderLocalServiceUtil.getFolder(groupId, appFolder.getFolderId(), String.valueOf(applicationId));
-            System.out.println("📂 Found 'ApplicationID' folder: " + targetFolder.getFolderId());
+            System.out.println("Found 'ApplicationID' folder: " + targetFolder.getFolderId());
 
             DLFolder supportingFolder = DLFolderLocalServiceUtil.getFolder(groupId, targetFolder.getFolderId(), folderName);
-            System.out.println("📂 Found 'FolderName' folder: " + supportingFolder.getFolderId());
+            System.out.println("Found 'FolderName' folder: " + supportingFolder.getFolderId());
 
             List<DLFileEntry> fileEntries = DLFileEntryLocalServiceUtil.getFileEntries(groupId, supportingFolder.getFolderId());
-            System.out.println("📂 Total Documents Found: " + fileEntries.size());
+            System.out.println("Total Documents Found: " + fileEntries.size());
 
             for (DLFileEntry fileEntry : fileEntries) {
                 int docStatus = fileEntry.getStatus();
-                System.out.println("🔍 Checking File: " + fileEntry.getFileName() + " | Status: " + docStatus);
+                System.out.println("Checking File: " + fileEntry.getFileName() + " | Status: " + docStatus);
 
                 // Check if document is in pending status
                 if (docStatus == WorkflowConstants.STATUS_PENDING) {
@@ -85,22 +85,22 @@ public class GettingUploadDoccumentData {
                     fileObject.put("downloadLink", fileUrl);
 
                     jsonArray.put(fileObject);
-                    System.out.println("✅ Added Pending Document: " + fileEntry.getFileName());
+                    System.out.println("Added Pending Document: " + fileEntry.getFileName());
                 } else {
-                    System.out.println("❌ Skipping File: " + fileEntry.getFileName() + " (Not Pending, Status: " + docStatus + ")");
+                    System.out.println("Skipping File: " + fileEntry.getFileName() + " (Not Pending, Status: " + docStatus + ")");
                 }
             }
 
             if (jsonArray.length() == 0) {
-                System.out.println("⚠️ No pending documents found.");
+                System.out.println("No pending documents found.");
             }
 
-            System.out.println("🔍 [END] Fetching Pending Documents Completed.");
+            System.out.println("END Fetching Pending Documents Completed.");
         } catch (NoSuchFolderException e) {
-            System.err.println("❌ ERROR: Folder not found! Please check the folder hierarchy.");
+            System.err.println("ERROR: Folder not found! Please check the folder hierarchy.");
             e.printStackTrace();
         } catch (Exception e) {
-            System.err.println("❌ ERROR: An unexpected error occurred while fetching pending documents.");
+            System.err.println("ERROR: An unexpected error occurred while fetching pending documents.");
             e.printStackTrace();
         }
 

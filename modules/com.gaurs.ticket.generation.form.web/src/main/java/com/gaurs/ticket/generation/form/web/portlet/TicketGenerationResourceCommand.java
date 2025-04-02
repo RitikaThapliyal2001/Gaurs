@@ -35,7 +35,6 @@ public class TicketGenerationResourceCommand implements MVCResourceCommand{
 		String departmentName = ParamUtil.getString(resourceRequest, "departmentName");
 		String description = ParamUtil.getString(resourceRequest, "description");
 		String referenceNumber = ParamUtil.getString(resourceRequest, "referenceNumber");
-		System.out.println("Generated Number: " + referenceNumber);
 		if (Validator.isNull(referenceNumber)) {
 		SecureRandom random = new SecureRandom();
 		int num = random.nextInt(10000);  
@@ -43,8 +42,6 @@ public class TicketGenerationResourceCommand implements MVCResourceCommand{
 		}
 		 SimpleDateFormat isoFormat = new SimpleDateFormat("yyyy-MM-dd");
 		String formattedDate = isoFormat.format(new Date());
-		System.out.println("Generated Number: " + referenceNumber);
-		System.out.println("formattedDate" + formattedDate);
 		
 		  JSONObject apiRequestJSON = JSONFactoryUtil.createJSONObject();
           apiRequestJSON.put("nameOfApplicant", applicantName);

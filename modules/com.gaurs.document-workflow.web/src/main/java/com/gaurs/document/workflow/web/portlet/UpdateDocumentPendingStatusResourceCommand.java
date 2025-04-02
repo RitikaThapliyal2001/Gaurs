@@ -43,13 +43,13 @@ public class UpdateDocumentPendingStatusResourceCommand implements MVCResourceCo
 	    JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
 
 	    try {
-	        System.out.println("📌 fileEntryId: " + fileEntryId);
-	        System.out.println("📌 action: " + action);
+	        System.out.println("fileEntryId: " + fileEntryId);
+	        System.out.println("action: " + action);
 
 	        DLFileEntry fileEntry = _dlFileEntryLocalService.getDLFileEntry(fileEntryId);
 
 	        if (fileEntry != null) {
-	            System.out.println("📌 fileEntry found: " + fileEntry.getTitle());
+	            System.out.println("fileEntry found: " + fileEntry.getTitle());
 
 	            // Fetch latest file version
 	            DLFileVersion latestFileVersion = _dlFileVersionLocalService.getLatestFileVersion(fileEntry.getFileEntryId(), false);
@@ -60,18 +60,18 @@ public class UpdateDocumentPendingStatusResourceCommand implements MVCResourceCo
 	            }
 
 	            long fileVersionId = latestFileVersion.getFileVersionId();
-	            System.out.println("📌 Latest File Version ID: " + fileVersionId);
+	            System.out.println("Latest File Version ID: " + fileVersionId);
 
 	            // Get userId correctly
-	            long userId = fileEntry.getUserId(); // ✅ Get from fileEntry instead of request
+	            long userId = fileEntry.getUserId(); // Get from fileEntry instead of request
 
 	            // Create ServiceContext
 	            ServiceContext serviceContext = new ServiceContext();
 	            serviceContext.setCompanyId(fileEntry.getCompanyId());
 	            serviceContext.setScopeGroupId(fileEntry.getGroupId());
-	            serviceContext.setUserId(userId); // ✅ Ensure correct User ID
+	            serviceContext.setUserId(userId); //  Ensure correct User ID
 
-	            System.out.println("📌 User ID: " + userId);
+	            System.out.println("User ID: " + userId);
 
 	            int status;
 	            if ("approve".equalsIgnoreCase(action)) {
@@ -85,8 +85,8 @@ public class UpdateDocumentPendingStatusResourceCommand implements MVCResourceCo
 	            // Prepare Workflow Context
 	            Map<String, Serializable> workflowContext = new HashMap<>();
 	            workflowContext.put(WorkflowConstants.CONTEXT_ENTRY_CLASS_NAME, DLFileEntry.class.getName());
-	            workflowContext.put(WorkflowConstants.CONTEXT_ENTRY_CLASS_PK, String.valueOf(fileVersionId)); // ✅ FIXED
-	            workflowContext.put(WorkflowConstants.CONTEXT_USER_ID, userId); // ✅ Ensures correct User ID
+	            workflowContext.put(WorkflowConstants.CONTEXT_ENTRY_CLASS_PK, String.valueOf(fileVersionId)); 
+	            workflowContext.put(WorkflowConstants.CONTEXT_USER_ID, userId); //  Ensures correct User ID
 
 	            // Update document workflow status
 	            _dlFileEntryLocalService.updateStatus(userId, fileVersionId, status, serviceContext, workflowContext);
@@ -99,7 +99,7 @@ public class UpdateDocumentPendingStatusResourceCommand implements MVCResourceCo
 	        }
 
 	    } catch (Exception e) {
-	        System.out.println("❌ Error: " + e.getMessage());
+	        System.out.println("Error: " + e.getMessage());
 	        e.printStackTrace();
 	        responseJSON.put("status", "error");
 	        responseJSON.put("message", "Error updating document status: " + e.getMessage());

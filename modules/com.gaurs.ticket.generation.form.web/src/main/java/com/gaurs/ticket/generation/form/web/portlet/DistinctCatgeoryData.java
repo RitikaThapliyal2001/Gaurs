@@ -43,18 +43,13 @@ public class DistinctCatgeoryData implements MVCResourceCommand {
                 JSONObject ticketObj = apiResponse.getJSONObject(i);
                 
                 // Iterate through all keys in the JSON object
-//                for (String key : ticketObj.keySet()) {
-//                    if (Validator.isNotNull(ticketObj.getString(key))) {
-//                        // Get or initialize set for the key
-//                        distinctValuesMap.computeIfAbsent(key, k -> new HashSet<>()).add(ticketObj.getString(key));
-//                    }
-//                }
                 
                 for (String key : ticketObj.keySet()) {
                     String value = ticketObj.getString(key);
                     if (Validator.isNotNull(value)) {
+                    	  String titleCaseValue = toTitleCase(value.trim());
                         // Convert value to lowercase before adding to Set (to avoid case-sensitive duplicates)
-                        distinctValuesMap.computeIfAbsent(key, k -> new HashSet<>()).add(value.trim().toUpperCase());
+                        distinctValuesMap.computeIfAbsent(key, k -> new HashSet<>()).add(titleCaseValue);
                     }
                 }
 
@@ -80,6 +75,18 @@ public class DistinctCatgeoryData implements MVCResourceCommand {
         }
 
         return false;
+    }
+    private String toTitleCase(String value) {
+        StringBuilder titleCaseValue = new StringBuilder();
+        String[] words = value.split(" ");
+        for (String word : words) {
+            if (!word.isEmpty()) {
+                titleCaseValue.append(word.substring(0, 1).toUpperCase());
+                titleCaseValue.append(word.substring(1).toLowerCase());
+                titleCaseValue.append(" ");
+            }
+        }
+        return titleCaseValue.toString().trim();
     }
 
     @Reference
