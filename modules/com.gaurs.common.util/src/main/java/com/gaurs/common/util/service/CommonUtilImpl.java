@@ -204,32 +204,7 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 		_log.info("Captcha Verification Challange--" + response.getCode());
 		return response.getCode();
 	}
-	public JSONArray getFilterApi(ResourceRequest resourceRequest, String Url) {
-		getAccessToken(resourceRequest);
-		HttpResponse<String> response = null;
-		try {
-
-			response = Unirest.get(Url).header("Accept", "application/json")
-					.header("Content-Type", "application/json").header("Authorization", "Bearer " + tokenValue)
-					.asString();
-
-		} catch (UnirestException e) {
-		}
-		_log.info("RESPONSE OF GET API----------------" + response.getCode());
-		// Getting response Array in JSON OBJECT
-		JSONObject responseObj = null;
-		try {
-			responseObj = new JSONFactoryUtil().createJSONObject(response.getBody());
-		} catch (Exception e) {
-		}
-		if (response.getCode() == 200) {
-			return responseObj.getJSONArray("items");
-		} else {
-
-		}
-		return null;
-	}
-
+	
 
 	@Override
 	public void sendMailToUsers(String subject, String fromAddress, String addresslist, String body) {
@@ -261,5 +236,32 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 		}
 
 		return contentBody;
+	}
+
+	@Override
+	public JSONArray getFilterApi(ResourceRequest resourceRequest, String Url) {
+		getAccessToken(resourceRequest);
+		HttpResponse<String> response = null;
+		try {
+
+			response = Unirest.get(Url).header("Accept", "application/json")
+					.header("Content-Type", "application/json").header("Authorization", "Bearer " + tokenValue)
+					.asString();
+
+		} catch (UnirestException e) {
+		}
+		_log.info("RESPONSE OF GET API----------------" + response.getCode());
+		// Getting response Array in JSON OBJECT
+		JSONObject responseObj = null;
+		try {
+			responseObj = new JSONFactoryUtil().createJSONObject(response.getBody());
+		} catch (Exception e) {
+		}
+		if (response.getCode() == 200) {
+			return responseObj.getJSONArray("items");
+		} else {
+
+		}
+		return null;
 	}
 }

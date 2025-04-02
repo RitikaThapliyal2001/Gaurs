@@ -20,8 +20,8 @@ function gettingLatestTicketData(){
 		            var ticketBody = $('.ticket-body');
 		            ticketBody.empty(); // Clear old data
 
-		            var reversedArray = parsedData.jsonAray.reverse();
-		            if (reversedArray.length === 0) {
+		        
+		            if (parsedData.jsonAray.length === 0) {
 		                // No data found case
 		             	ticketBody.append(`<div class="recent-ticket-list text-center">
                             <svg width="400" height="560" viewBox="0 0 123 104" fill="none"
@@ -33,7 +33,7 @@ function gettingLatestTicketData(){
                             <p class="recent-heading">Recent Tickets list is empty</p>
                         </div>`); 
 		            } else {
-		            $.each(reversedArray, function (index, entry) {
+		            $.each(parsedData.jsonAray, function (index, entry) {
 		                var createdDate = entry.createdDate ? entry.createdDate.substring(0, 10) : '';
 		                var dueDate = (entry.dueDate && entry.dueDate !== "") ? entry.dueDate.substring(0, 10) : 'Not Available';
 

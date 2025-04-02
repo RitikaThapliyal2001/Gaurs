@@ -10,3 +10,14 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 <liferay-theme:defineObjects />
 
 <portlet:defineObjects />
+
+
+<% 
+String friendlyURL = "";
+if(themeDisplay.getLayout().getFriendlyURL().contains("/document-workflow-page")){
+	friendlyURL = "document-workflow";
+}
+if(themeDisplay.getLayout().getFriendlyURL().contains("/document-admin-page")){
+	friendlyURL = "document-admin";
+}
+%>

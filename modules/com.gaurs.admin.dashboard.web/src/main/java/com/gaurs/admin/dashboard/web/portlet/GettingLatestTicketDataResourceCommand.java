@@ -30,7 +30,7 @@ public class GettingLatestTicketDataResourceCommand implements MVCResourceComman
 			throws PortletException {
 		
 		JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
-		JSONArray api = commonUtilService.getFilterApi(resourceRequest,commonUtilService.constantsUtil("Ticket")+"?pageSize=4&sort=createdDate:desc");
+		JSONArray api = commonUtilService.getFilterApi(resourceRequest,commonUtilService.constantsUtil("Ticket")+"?pageSize=4&sort=dateCreated:desc");
       System.out.println("------latest four data"+api);
 		
       responseJSON.put("jsonAray", api);
