@@ -15,7 +15,7 @@
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 <section class="user-management">
-	<div class="user-creation-form">
+	<div class="form-content">
 		<div class="container-fluid">
 			<div class="row">
 				<div class="col-md-4">
@@ -45,7 +45,7 @@
 						<div class="select-wrapper">
 							<select class="form-control select2"
 								id="role" name="role" required>
-								<option selected disabled>Please Select Role</option>
+								<option selected disabled>Select Role</option>
 								<option value="Admin">Admin</option>
 								<option value="Manager">Manager</option>
 								<option value="User">User</option>
@@ -66,9 +66,9 @@
 		             <div class="form-group"><label for="consultant">Type of Consultant</label>
 			              <div class="consultant-box select-wrapper">
 			              	<select class="form-control select2" id="consultant" name="consultant" required="">
-							<option value="">Select Consultant</option>
-							<option value="Internal Consultant">Internal Consultant</option>
-							<option value="External Consultant">External Consultant</option>
+								<option selected disabled>Select Consultant</option>
+								<option value="Internal Consultant">Internal Consultant</option>
+								<option value="External Consultant">External Consultant</option>
 							</select>  
 			              </div> 
 	             	</div>
@@ -78,9 +78,9 @@
 						<label for="password">Password</label> 
 						<div class="password-box">
 							<input type="password" class="form-control" id="password" name="password" required>
-							<span class="eye-icon" id="toggle-password">
+							<!-- <span class="eye-icon" id="toggle-password">
         						<i id="eye-icon" class="fa fa-eye"></i>
-     					 	</span>
+     					 	</span> -->
 						</div>
 						<span id="password-validation" class="hide error-text">Please enter Password</span>
 					</div>
@@ -120,7 +120,7 @@
 					</div>
 				</div>
 	            <div class="col-md-6">
-					<div class="form-group mt-1">
+					<div class="form-group  mt-2 pt-1">
 						<button class="submit-btn" id="submit-btn"
 						onclick="validatingCaptcha()">Submit</button>
 					</div>
@@ -130,16 +130,15 @@
 	</div>
 	<div class="user-table">
 		<div class="container-fluid">
-			<table id="user-list-table" class="display" style="width:100%">
+			<table id="user-list-table" class="dt-table display" style="width:100%">
 			   <thead>
 				   <tr>
-					   <th>#</th>
+					   <th>Sr. No.</th>
 					   <th>Name</th>
 					   <th>Department</th>
 					   <th>Email</th>
 					   <th>Roles</th>
-					   <th>Edit</th>
-					   <th>Delete</th>
+					   <th>Actions</th>
 				   </tr>
 			   </thead>
 			   <tbody id="user-list">
@@ -148,113 +147,13 @@
 		   </table>
 
 		   <input type="hidden" id="captchaToken" name="captchaToken" />
-			<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
-				<div class="modal-dialog modal-lg">
-					<div class="modal-content">
-						<div class="modal-header">
-							<img src="" alt="Logo" class="img-fluid">
-							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
-     							<span aria-hidden="true">&times;</span>
- 							</button>
-						</div>
-						<div class="modal-body">
-							<form id="editUserForm">
-								<div class="row">
-									<div class="col-md-4">
-										<div class="form-group">
-										<label for="edit-first-name">First Name</label>
-										<input type="text" class="form-control" id="edit-first-name" name="edit-first-name" required>
-										</div>
-									</div>
-									<div class="col-md-4">
-										<div class="form-group">
-										<label for="edit-last-name">Last Name</label>
-										<input type="text" class="form-control" id="edit-last-name" name="edit-last-name" required>
-										</div>
-									</div>
-									<div class="col-md-4">
-										<div class="form-group">
-										<label for="edit-email">Email Address</label>
-										<input type="email" class="form-control" id="edit-email" name="edit-email" required>
-											<span id="edit-email-validation" class="hide error-text"></span>
-										</div>
-									</div>
-									<div class="col-md-4">
-										<div class="form-group">
-											<label for="edit-role">Role</label>
-											<div class="select-wrapper">
-												<select class="form-control select2"
-													id="edit-role" name="edit-role" required>
-													<option selected disabled>Please Select Role</option>
-													<!-- <option value="Admin">Admin</option>
-													<option value="Manager">Manager</option>
-													<option value="User">User</option>
-													<option value="Guest">Guest</option> -->
-												</select> 
-											</div>
-										</div>
-									</div>
-									<div class="col-md-4">
-										<div class="form-group">
-										<label for="edit-department">Department</label>
-										<input type="text" class="form-control" id="edit-department" name="edit-department" required>
-										</div>
-									</div>
-									<div class="col-md-4">
-						             	<div class="form-group"><label for="edit-consultant">Type of Consultant</label>
-							            	<div class="edit-consultant-box select-wrapper">
-								              	<select class="form-control select2" id="edit-consultant" name="edit-consultant" required="">
-												<option value="">Select Consultant</option>
-												<option value="Internal Consultant">Internal Consultant</option>
-												<option value="External Consultant">External Consultant</option>
-												</select>  
-							              	</div> 
-						               </div>
-						            </div>
-									<input type="hidden" id="original-role-val" name="original-role-val" />
-									<input type="hidden" id="original-email-val" name="original-email-val" />
-									<div class="col-md-6">
-										<div class="form-group">
-											<label for="edit-password">Password</label>
-											<div class="password-box">
-												<input type="password" class="form-control" id="edit-password" name="edit-password" required>
-												<span class="eye-icon" id="toggle-password">
-													<i id="eye-icon" class="fa fa-eye"></i>
-												</span>
-											</div>
-										</div>
-									</div>
-									<div class="col-md-6">
-										<div class="form-group">
-											<label for="edit-confirm-password">Confirm Password</label>
-											<div class="password-box">
-												<input type="password" class="form-control" id="edit-confirm-password" name="edit-confirm-password" required>
-												<span class="eye-icon" id="toggle-password">
-													<i id="eye-icon" class="fa fa-eye"></i>
-												</span>
-											</div>
-											<span
-										id="edit-confirm-password-validation" class="hide error-text">Passwords
-										do not match</span>
-										</div>
-									</div>
-								</div>
-								<input type="hidden" id="edit-user-id" name="edit-user-id" />
-							</form>
-						</div>
-						<div class="modal-footer">
-							<button type="button" class="btn close-btn" data-bs-dismiss="modal">Close</button>
-							<button type="button" class="btn update-btn" onclick="editUser()">Update</button>
-						</div>
-					</div>
-				</div>
-			</div>	
-	   </div>
-	</div>
-	
+		</div>
+	</div>	
 </section>
 
 <script>
+var deleteUserId = null;
+var deleteRowReference = null;
 $(document).ready(function() {
 	
 	settingCaptcha();
@@ -486,8 +385,10 @@ function gettingUserList() {
 		            user.department || "",
 		            user.email,
 		            roles,
-		            "<button onclick='editRow(this, " + user.userId + ")'>Edit</button>",
-		            "<button onclick='deleteUser(" + user.userId + ")'>Delete</button>"
+		            '<div class="dt-actions">' +
+                    '<button class="dt-action-btn edit" onclick="editRow(this, ' + user.userId + ')"><i class="fas fa-edit"></i></button>' +
+                    '<button class="dt-action-btn delete" onclick="deleteRow(this, ' + user.userId + ')"><i class="fas fa-trash"></i></button>' +
+                    '</div>'
 		        ]).draw(false).node(); // Get row reference
 
 		        // Append hidden input to the row (without affecting table columns)
@@ -615,12 +516,18 @@ function togglePasswordVisibility(event) {
 document.querySelectorAll(".eye-icon").forEach((icon) => {
   icon.addEventListener("click", togglePasswordVisibility);
 });
-function deleteUser(userId){
+function deleteRow(button, id) {
+	deleteUserId = id;
+    deleteRowReference = $(button).closest("tr");
+    $('#deleteUserModal').modal('show');
+}
+function deleteUser(){
+		if (deleteUserId === null || deleteRowReference === null) return;
        $.ajax({
                  type : "POST",
                  url : "${deleteUser}",
                  data : {
-                         "<portlet:namespace/>deleteUserId" : userId,
+                         "<portlet:namespace/>deleteUserId" : deleteUserId,
                  },
                  async:false,
                success : function(data) {
@@ -631,10 +538,10 @@ function deleteUser(userId){
                          }else{
                                  Liferay.Util.openToast({message: "Error Occured While Deleting User", type: 'danger'});
                          }
+                         $('#deleteUserModal').modal('hide');
                 },
                  error : function(data) {
                  },
          });
  }
-
 </script>
