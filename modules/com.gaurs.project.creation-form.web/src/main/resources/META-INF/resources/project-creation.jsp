@@ -14,6 +14,7 @@
         <div class="form-group col-md-6">
             <label for="name" class="form-label">Project Title</label>
             <input type="text" id="project-title" class="form-control" placeholder="Project Title" required />
+            <p class="tab-form-sub-heading fieldAlert hide" id="projectTitleValidation" style="color: red;">Please Enter Project Title</p>
         </div>
 		<div class="form-group col-md-6">
 		    <label for="date" class="form-label">Project Date</label>
@@ -66,6 +67,15 @@ function saveProjectCreationFormDetail(){
     var description = $("#project-desc").val();
     var projectCategory = $("#project-category option:selected").text();
     var expectedDeliveryDate = $("#project-expected-delivery-date").val();
+    submitForm=true;
+	if(!projectTitle){
+		$("#projectTitleValidation").removeClass("hide");
+		$("#project-title").focus();
+		submitForm= false;
+	}else{
+		$("#projectTitleValidation").addClass("hide");
+	}
+	if(submitForm){
     $.ajax({
         type: "POST",
         url: "${saveProjectCreationFormDetailUrl}",
@@ -78,16 +88,22 @@ function saveProjectCreationFormDetail(){
         },
         async: false, 
         success: function (data) {
+        	var result = data.APP_DATA;
+         projectCategory=result.projectCategory;
+         projectTitle=result.projectTitle;
+         folderId=result.folderId;
             console.log("Project details saved successfully");
             $("#project-title").val("");
             $("#project-date").val("");
             $("#project-desc").val("");
             $("#project-expected-delivery-date").val("");
+            window.location.replace("/project-creation?folderId=" + folderId);
+ 
         },
         error: function (data) {
             alert("Error saving project details: " + data.responseText);
         }
-    });
+    });}
 }
 
 // This function loads the categories and populates the dropdown
@@ -142,17 +158,20 @@ function fetchProjectsDataInTable() {
             table.clear(); 
 
             $.each(reversedArray, function (index, project) {
-            	debugger;
-                var category = project.projectCategory ? String(project.projectCategory) : "N/A";
-                var title = project.projectTitle ? String(project.projectTitle) : "N/A";
-                var projectId = project.id ? String(project.id) : "N/A";
+                var category = project.projectCategory ? String(project.projectCategory) : "Not Available";
+                var title = project.projectTitle ? String(project.projectTitle) : "Not Available";
+                var projectExpectedDeliveryDate = project.projectExpectedDeliveryDate ? formatDate(project.projectExpectedDeliveryDate) : "Not Available";
+                var projectId = project.id ? String(project.id) : "Not Available";
+                var projectCategory = project.projectCategory ? String(project.projectCategory) : "Not Available";
+                var dateCreated = project.dateCreated ? formatDate(project.dateCreated) : "Not Available";
+                
                 var rowNode = table.row.add([
                     projectId,
                     title,
                     category,
-                    project.dateCreated,
-                    project.projectExpectedDeliveryDate,
-                    project.projectCategory,
+                    dateCreated,
+                    projectExpectedDeliveryDate,
+                    projectCategory,
                     '<button class="btn btn-primary download-btn">Download</button>'
                 ]).draw(false).node();
                 $(rowNode).find(".download-btn")
@@ -168,6 +187,24 @@ function fetchProjectsDataInTable() {
         }
     });
 }
+function formatDate(dateString) {
+    // Ensure the dateString is not empty or undefined
+    if (!dateString) {
+        console.error("Invalid date string:", dateString);  
+        return "Invalid Date";  // Return a fallback for empty or invalid date
+    }
+    // Split the date string at the 'T' and return only the date part (before the 'T')
+    var dateParts = dateString.split('T');
+    // If there's a valid date part, return it
+    if (dateParts.length > 0) {
+        return dateParts[0];  // Return only the date (e.g., "2025-03-28")
+    } else {
+        console.error("Invalid date format:", dateString);
+        return "Invalid Date";  // Fallback in case the string doesn't match the expected format
+    }
+}
+
+
 $(document).on("click", ".download-btn", function() {
     var projectId = $(this).attr("data-id");
     var projectCategory = $(this).attr("data-category");
