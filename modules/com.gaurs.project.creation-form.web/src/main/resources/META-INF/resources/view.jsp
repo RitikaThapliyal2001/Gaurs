@@ -1,10 +1,8 @@
 <%@ include file="/init.jsp" %>
-<p>
-<b><liferay-ui:message key="comgaursprojectcreationformweb.caption"/></b>
-</p>
 <%
     String friendlyURL = themeDisplay.getLayout().getFriendlyURL();
 %>
+<div id="document-show"></div>
 <script>
     var currentFriendlyURL = "<%=friendlyURL%>";
     if (currentFriendlyURL.indexOf("/projects") !== -1) {
@@ -15,3 +13,4 @@
     	$("#project-creation").removeClass("hide");
     }
 </script>
+
