@@ -2,47 +2,144 @@
 <portlet:resourceURL var ="projectCategoryGettingUrl" id="/project/category/get"></portlet:resourceURL>
 <portlet:resourceURL var ="projectsDataGettingUrl" id="/project/data/get"></portlet:resourceURL>
 <portlet:resourceURL var ="downloadDocStructureUrl" id="/download/Doc/Structure"></portlet:resourceURL>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> -->
+
+<!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-<div id="project-creation" class="form-container hide">
-    <p class="form-title" style="font-size: 24px; font-weight: bold;">Project Creation</p>
-    <div class="form-row">
-        <div class="form-group col-md-6">
-            <label for="name" class="form-label">Project Title</label>
-            <input type="text" id="project-title" class="form-control" placeholder="Project Title" required />
-            <p class="tab-form-sub-heading fieldAlert hide" id="projectTitleValidation" style="color: red;">Please Enter Project Title</p>
-        </div>
-		<div class="form-group col-md-6">
-		    <label for="date" class="form-label">Project Date</label>
-		    <input type="date" id="project-date" class="form-control" required />
-		</div>
-    </div>
-    <div class="form-row">
-	    <div class="form-group col-md-12">
-	        <label for="project-desc" class="form-label">Description</label>
-	        <textarea id="project-desc" class="form-control" rows="4" placeholder="Type Something Here...." required></textarea>
-	    </div>
-    </div>
-    <div class="form-row">
-       <div class="form-group col-md-6">
-    <label for="project-category" class="form-label">Project Category</label>
-    <select id="project-category" class="form-control" required>
-        <option value="" disabled selected>Select a Category</option>
-        <!-- Categories will be populated here dynamically -->
-    </select>
-</div>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script> -->
+<style>
+.project-creation-info {
+	padding: 2rem;
+}
 
-		<div class="form-group col-md-6">
-		    <label for="date" class="form-label">Project Expected Delivery Date</label>
-		    <input type="date" id="project-expected-delivery-date" class="form-control" required />
-		</div>
-     </div>
-    <button type="button" onclick="saveProjectCreationFormDetail()" class="btn btn-primary">Submit</button>
-</div>
+.project-creation-info .form-title {
+	color: #000000;
+	font-weight: 600;
+	font-size: 20px;
+	line-height: 44px;
+	margin-bottom: 10px;
+}
+
+.form-group {
+	padding: 0 2rem 0 0;
+	margin-bottom: 1rem;
+}
+
+.form-group .form-main-heading {
+	font-size: 16px;
+	line-height: 20px;
+	color: #000000;
+	font-weight: 600;
+}
+
+.form-group .form-control {
+	background: transparent;
+	border: 1px solid #EFEFEF;
+	border-radius: 8px;
+	font-weight: 500;
+	padding: 24px 12px;
+	font-size: 14px;
+	color: #4D4D4D;
+}
+
+input.form-control:focus, textarea.form-control:focus, select.form-control:focus
+	{
+	outline: none;
+	box-shadow: none;
+}
+
+.select-wrapper::after {
+	content: "";
+	position: absolute;
+	right: 20px;
+	top: 50%;
+	width: 8px;
+	height: 8px;
+	border-left: 2px solid #272833;
+	border-bottom: 2px solid #272833;
+	transform: translateY(-50%) rotate(-45deg);
+	pointer-events: none;
+}
+
+.select-wrapper {
+	position: relative;
+	display: inline-block;
+	width: 100%;
+}
+
+.form-control.focus, .form-control:focus-visible, select.form-control:focus-visible
+	{
+	background: transparent;
+	border: 1px solid #EFEFEF;
+	box-shadow: none;
+}
+</style>
+ <section class="project-creation-section">
+        <div class="project-creation-info" id="project-creation">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <p class="form-title">Project Creation</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <p class="form-main-heading">Project Title</p>
+                            <input type="text" id="project-title" class="form-control"
+                                placeholder="Project Title">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <p class="form-main-heading">Project Date</p>
+                            <input type="date" id="project-date" class="form-control"
+                                placeholder="Day  /  Month  /   Year">
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <p class="form-main-heading">Description</p>
+                            <textarea rows="3" id="project-desc" class="form-control"
+                                maxlength="255" placeholder="Description"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <p class="form-main-heading">Project Category</p>
+                            <div class="select-wrapper">
+                               <!--  <select class="form-control select2" id="project-category"
+                                    name="project-category" placeholder="Project Category">
+                                    <option value="" selected="">Project Category</option>
+                                    <option value="Residential">Residential</option>
+                                    <option value="Premium">Premium</option>
+                                    <option value="Commercial">Commercial</option>
+                                    <option value="Retail">Retail</option>
+                                    <option value="Town Shipe">Town Shipe</option>
+                                    <option value="Luxury">Luxury</option>
+                                </select> -->
+							<select id="project-category" class="form-control select2"  name="project-category" placeholder="Project Category" required>
+								<option value="" disabled selected>Select a Category</option>
+							</select>
+						</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <p class="form-main-heading">Project Expected Delivery Date</p>
+                            <input type="date" id="project-expected-delivery-date"
+                                class="form-control" placeholder="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+<!--             <button type="button" onclick="saveProjectCreationFormDetail()" class="btn btn-primary">Submit</button>
+ -->        </div>
+    </section>
+
  <table id="project-list-table" class="hide" style="width:100%">
         <thead>
             <tr>
@@ -62,6 +159,7 @@
 <script>
 
 function saveProjectCreationFormDetail(){
+	debugger;
     var projectTitle = $("#project-title").val();
     var projectDate = $("#project-date").val();
     var description = $("#project-desc").val();
@@ -88,6 +186,7 @@ function saveProjectCreationFormDetail(){
         },
         async: false, 
         success: function (data) {
+        	debugger;
         	var result = data.APP_DATA;
          projectCategory=result.projectCategory;
          projectTitle=result.projectTitle;
@@ -97,7 +196,7 @@ function saveProjectCreationFormDetail(){
             $("#project-date").val("");
             $("#project-desc").val("");
             $("#project-expected-delivery-date").val("");
-            window.location.replace("/project-creation?folderId=" + folderId);
+            window.location.replace("/project-creation?folderId=" + folderId+"&_current_stage=Documents");
  
         },
         error: function (data) {
@@ -223,12 +322,12 @@ $(document).on("click", ".download-btn", function() {
 $(document).ready(function() {
     projectCategoryGetting();
     fetchProjectsDataInTable();
-    $("#project-list-table").DataTable({
+   /*  $("#project-list-table").DataTable({
         pageLength: 10,
         lengthMenu: [5, 10, 20, 50],
         order: [],
         autoWidth: false
-    });
+    }); */
 });
 
 </script>

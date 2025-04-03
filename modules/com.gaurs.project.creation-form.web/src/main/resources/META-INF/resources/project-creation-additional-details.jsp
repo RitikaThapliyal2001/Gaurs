@@ -1,40 +1,86 @@
 <portlet:resourceURL var ="saveDataOfAdditionalDetailUrl" id="/save/data/of/additional/detail"></portlet:resourceURL>
-<div id="project-creation-additional-detail" class="form-container hide">
-    <div class="form-row">
-        <div class="form-group col-md-6">
-            <label for="name" class="form-label">Apartment Type</label>
-            <input type="text" id="apartment-type" class="form-control" placeholder="Apartment Type" required />
+<style>
+.additional-detail-info{
+padding: 2rem;
+}
+.form-group {
+            padding: 0 2rem 0 0;
+            margin-bottom: 1rem;
+        }
+
+        .form-group .form-main-heading {
+            font-size: 16px;
+            line-height: 20px;
+            color: #000000;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group .form-control {
+            background: transparent;
+            border: 1px solid #EFEFEF;
+            border-radius: 8px;
+            font-weight: 500;
+            padding: 24px 12px;
+            font-size: 14px;
+            color: #4D4D4D;
+        }
+
+        input.form-control:focus,
+        textarea.form-control:focus{
+            outline: none;
+            box-shadow: none;
+        }
+
+</style>
+<div id="project-creation-additional-detail" class="additional-detail-info hide">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <p class="form-main-heading">Apartment Type</p>
+                    <input type="text" id="apartment-type" class="form-control" placeholder="Studios">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <p class="form-main-heading">Location</p>
+                    <input type="text" id="location" class="form-control" placeholder="Ajantapuram, Ghaziabad">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <p class="form-main-heading">Total Number of Units</p>
+                    <input type="text" id="total-number-of-units" class="form-control" placeholder="270 Units">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <p class="form-main-heading">Cost</p>
+                    <input type="text" id="cost" class="form-control" placeholder="30.37 Lakhs Onwards">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <p class="form-main-heading">Total Number of Floor</p>
+                    <input type="text" id="total-number-of-floor" class="form-control" placeholder="10">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <p class="form-main-heading">Expected Delivery Date</p>
+                    <input type="date" id="expected-delivery-date" class="form-control"
+                        placeholder="Day  /  Month  /   Year">
+                </div>
+            </div>
         </div>
-		<div class="form-group col-md-6">
-		    <label for="text" class="form-label" >Location</label>
-		    <input type="text" id="location" class="form-control" placeholder="Location" required />
-		</div>
     </div>
-  <div class="form-row">
-        <div class="form-group col-md-6">
-            <label for="name" class="form-label">Total Number Of Units</label>
-            <input type="text" id="total-number-of-units" class="form-control" placeholder="Total Number Of Units" required />
-        </div>
-		<div class="form-group col-md-6">
-		    <label for="text" class="form-label">Cost</label>
-		    <input type="text" id="cost" class="form-control" required />
-		</div>
-    </div>
-  <div class="form-row">
-        <div class="form-group col-md-6">
-            <label for="name" class="form-label">Total Number Of Floor</label>
-            <input type="text" id="total-number-of-floor" class="form-control" placeholder="Total Number Of Floor" required />
-        </div>
-		<div class="form-group col-md-6">
-		    <label for="date" class="form-label">Expected Delivery Date</label>
-		    <input type="date" id="expected-delivery-date" class="form-control" required />
-		</div>
-    </div>
-    <button type="button" onclick="saveDataOfProjectCreationAdditionalDetail()" class="btn btn-primary">Submit</button>
+    <!-- <button type="button" onclick="" class="btn btn-primary">Submit</button> -->
 </div>
 <script>
 
 function saveDataOfProjectCreationAdditionalDetail(){
+	debugger;
     var apartmentType = $("#apartment-type").val();
     var location = $("#location").val();
     var totalNumberOfUnits = $("#total-number-of-units").val();

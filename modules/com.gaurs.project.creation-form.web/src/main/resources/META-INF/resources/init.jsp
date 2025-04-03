@@ -13,16 +13,21 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 <liferay-theme:defineObjects />
 
 <portlet:defineObjects />
-<%@ include file="/project-creation.jsp" %>
-<%@ include file="/project-creation-additional-details.jsp" %>
 <%
 long folderId=0L;
+String currentStage="";
+String portletId="";
 HttpServletRequest httpServletRequest = PortalUtil.getOriginalServletRequest(request);
 if (Validator.isNotNull(ParamUtil.getLong(request, "folderId"))) {
 	folderId = ParamUtil.getLong(request, "folderId");
 }else if (Validator.isNotNull(httpServletRequest.getParameter("folderId"))) {
 	folderId = Long.valueOf(httpServletRequest.getParameter("folderId"));
 } 
+if (Validator.isNotNull(ParamUtil.getString(request, "_current_stage"))) {
+	currentStage = ParamUtil.getString(request, "_current_stage");
+}else if (Validator.isNotNull(httpServletRequest.getParameter("_current_stage"))) {
+	currentStage = (httpServletRequest.getParameter("_current_stage"));
+} System.out.println("current stages is -------------"+currentStage);
 if(Validator.isNull(folderId)){
 	if (Validator.isNotNull(ParamUtil.getLong(request, "_com_liferay_document_library_web_portlet_DLPortlet_folderId"))) {
 		folderId = ParamUtil.getLong(request, "_com_liferay_document_library_web_portlet_DLPortlet_folderId");
@@ -30,13 +35,16 @@ if(Validator.isNull(folderId)){
 		folderId = Long.valueOf(httpServletRequest.getParameter("_com_liferay_document_library_web_portlet_DLAdminPortlet_folderId"));
 	} 
 }
- %>
- <%
- System.out.println("folderId is-----------------"+folderId);
- if(folderId>0) {%>
-<liferay-portlet:runtime 
-    portletName="com_liferay_document_library_web_portlet_DLAdminPortlet"
-    queryString='<%= "mvcRenderCommandName=/document_library/view&folderId=" + folderId + "&showActions=true" %>' 
-/>
 
- <%}%>
+
+	if (Validator.isNotNull(ParamUtil.getLong(request, "p_p_id"))) {
+		portletId = ParamUtil.getString(request, "p_p_id");
+	}else if ((Validator.isNotNull(httpServletRequest.getParameter("p_p_id")))) {
+		portletId = String.valueOf(httpServletRequest.getParameter("p_p_id"));
+	} 
+	if(portletId.equals("com_liferay_document_library_web_portlet_DLAdminPortlet")){
+		currentStage="Documents";
+	}
+
+System.out.println("folderId is-----------------"+folderId);
+ %>
