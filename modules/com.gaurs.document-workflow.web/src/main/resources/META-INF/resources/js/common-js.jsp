@@ -78,17 +78,12 @@ function uploadDocuments(fileID, folderName) {
 
 function fetchUploadedFiles() {
     debugger;
-    var folderName = "Gaur Normal User";
     var groupId = <%=themeDisplay.getScopeGroupId()%>,
-        applicationId = 0;
-
     $.ajax({
         type: "POST",
         url: "${fetchUploadedFilesUrl}",
         data: {
-            "<portlet:namespace/>folderName": folderName,
-            "<portlet:namespace/>groupId": groupId,
-            "<portlet:namespace/>applicationId": applicationId,
+            "<portlet:namespace/>folderName": folderName
         },
         success: function (data) {
             debugger;

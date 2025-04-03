@@ -31,13 +31,13 @@ public class FetchingPendingStatusDocument implements MVCResourceCommand {
             throws PortletException {
 
         long groupId = ParamUtil.getLong(resourceRequest, "groupId");
-        String folderName = ParamUtil.getString(resourceRequest, "folderName");
-        long applicationId = ParamUtil.getLong(resourceRequest, "applicationId");
+//        String folderName = ParamUtil.getString(resourceRequest, "folderName");
+//        long applicationId = ParamUtil.getLong(resourceRequest, "applicationId");
 
         ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
 
-        // Fetch only pending documents from the workflow folder
-        JSONArray pendingDocuments = GettingUploadDoccumentData.getPendingDocuments(themeDisplay, folderName, groupId, applicationId);
+        // Fetch only pending documents from the gaurs folder
+        JSONArray pendingDocuments = GettingUploadDoccumentData.getPendingDocuments(themeDisplay, groupId);
         System.out.println("-----pendingDocuments--------"+pendingDocuments);
         try {
             PrintWriter writer = resourceResponse.getWriter();
