@@ -21,6 +21,10 @@
             align-items: baseline;
         }
 
+        .gaur-dashboard-header .dashboard-title{
+            font-weight: 600;
+            font-size: 16px;
+        }
         .main-box {
             display: flex;
             justify-content: space-between;
@@ -300,6 +304,33 @@
 		button:focus {
 		outline:none;
 		}
+		
+		/*month dropdown*/
+                .custom-dropdown {
+                     border-radius: 8px;
+			   border: 1px solid #EFEFEF;
+			   padding: 4px;
+                 }
+                .dropdown-icon svg {
+                     margin-left: 10px;
+                     width: 14px;
+                     height: 16px;
+                 }
+
+                 .date-selector:focus {
+                     border-color: #aaa;
+                      outline: none;
+                 }
+
+                 .date-selector {
+                     border: none;
+                     padding: 1px 2px 1px 2px;
+                     width: 116px;
+                     margin: 5px 1px 5px 2px;
+
+                 }
+
+		
  //recnet ticket
  
  .recent-heading{
@@ -320,8 +351,8 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="gaur-dashboard-header">
-                        <p class="mb-0">Dashboard</p>
-                        <button class="month-btn">
+                        <p class="mb-0 dashboard-title">Dashboard</p>
+                      <!--   <button class="month-btn">
                             <span>
                                 <svg width="14" height="15" viewBox="0 0 14 15" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -338,16 +369,31 @@
                                         fill="black" />
                                 </svg>
                             </span>
-                        </button>
-                        <!-- <div class="month-dropdown">
-                            <button class="btn btn-secondary dropdown-toggle" type="button" data-toggle="dropdown"
-                                aria-expanded="false">
-                                Dropdown button
-                            </button>
-                            <div class="dropdown-menu">
-                                <a class="dropdown-item" href="#">Action</a>
-                            </div>
-                        </div> -->
+                        </button> -->
+                        <div class="dropdown">
+                           <span class="dropdown-icon">
+                               <div class="custom-dropdown">
+                                   <svg width="14" height="15" viewBox="0 0 14 15" fill="none"
+                                       xmlns="http://www.w3.org/2000/svg">
+                                       <path
+                                           d="M13.375 5.375H0.625M10.5417 1.125V2.54167M3.45833 1.125V2.54167M11.25 7.5H9.83333M7.70833 7.5H6.29167M4.16667 7.5H2.75M11.25 9.625H9.83333M7.70833 9.625H6.29167M4.16667 9.625H2.75M11.25 11.75H9.83333M7.70833 11.75H6.29167M4.16667 11.75H2.75M11.1083 13.875H2.89167C2.09826 13.875 1.70152 13.875 1.3985 13.7206C1.13195 13.5848 0.915205 13.368 0.779417 13.1015C0.625001 12.7985 0.625 12.4017 0.625 11.6083V4.80833C0.625 4.01492 0.625001 3.61822 0.779417 3.31518C0.915205 3.04861 1.13195 2.83189 1.3985 2.69608C1.70152 2.54167 2.09826 2.54167 2.89167 2.54167H11.1083C11.9017 2.54167 12.2984 2.54167 12.6015 2.69608C12.8681 2.83189 13.0848 3.04861 13.2206 3.31518C13.375 3.61822 13.375 4.01492 13.375 4.80833V11.6083C13.375 12.4017 13.375 12.7985 13.2206 13.1015C13.0848 13.368 12.8681 13.5848 12.6015 13.7206C12.2984 13.875 11.9017 13.875 11.1083 13.875Z"
+                                           stroke="black" stroke-linecap="round" />
+                                   </svg>
+                                   
+                               <select id="status" class="date-selector">
+								    <option value="" selected disabled>Please Select</option>
+								    <option value="this_month">This Month</option>
+								    <option value="last_month">Last Month</option>
+								    <option value="last_three_months">Last Three Months</option>
+								    <option value="last_Six_months">Last Six Months</option>
+								    <option value="last_One_Year">Last One Year</option>
+								</select>
+
+                                   
+                               </div>
+
+                           </span>
+                       </div>
                     </div>
                 </div>
                 <div class="col-md-3 mt-4">
