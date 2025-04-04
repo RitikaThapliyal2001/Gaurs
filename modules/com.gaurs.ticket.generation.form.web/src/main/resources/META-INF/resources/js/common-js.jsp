@@ -85,7 +85,7 @@
                  var parsedData = JSON.parse(response);
 
                  $("#dataTable").empty();
-                 let startEntry = (currentPage - 1) * 8 + 1; // Assuming 8 entries per page
+                 let startEntry = (currentPage - 1) * 5 + 1; // Assuming 5 entries per page
                  let endEntry = startEntry + parsedData.jsonAray.length - 1;
                  let totalEntries = parsedData.totalEntries; // Get total entries from backend
 
@@ -140,7 +140,7 @@
                  	        "<span class='department'><strong>Department :</strong> " + entry.departmentName + "</span>" +
                  	        "</div>" +
                  	        "<div class='task-details'>" +
-                 	        "<span class='task-title'>Task Title</span>" +
+                 	        "<span class='task-title'>Description</span>" +
                  	        "<p>" + entry.description + "</p>" +
                  	        "</div>" +
                  	        "</div>" +
@@ -244,7 +244,7 @@
                  var parsedData = JSON.parse(response);
 
                  $("#dataTable").empty();
-                 let startEntry = (currentPage2 - 1) * 8 + 1; // Assuming 8 entries per page
+                 let startEntry = (currentPage2 - 1) * 5 + 1; // Assuming 5 entries per page
                  let endEntry = startEntry + parsedData.jsonAray.length - 1;
                  let totalEntries = parsedData.totalEntries; // Get total entries from backend
 
@@ -299,7 +299,7 @@
                  	        "<span class='department'><strong>Department :</strong> " + entry.departmentName + "</span>" +
                  	        "</div>" +
                  	        "<div class='task-details'>" +
-                 	        "<span class='task-title'>Task Title</span>" +
+                 	        "<span class='task-title'>Description</span>" +
                  	        "<p>" + entry.description + "</p>" +
                  	        "</div>" +
                  	        "</div>" +
@@ -362,7 +362,15 @@
          // "Previous" Button
          if (currentPage2 > 1) {
              let newPageCount = currentPage2 - 1;
-             var prevButton = $("<button>Previous</button>");
+             var prevButton = $(
+                `<button>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"></path>
+                </svg>
+                Previous
+            </button>`
+
+             );
              prevButton.on("click", function () {
                  changePage2(newPageCount);
              });
@@ -372,7 +380,15 @@
          // "Next" Button
          if (currentPage2 < totalPages2) {
              let newPageCount = currentPage2 + 1;
-             var nextButton = $("<button>Next</button>");
+             var nextButton = $(
+                `<button>
+                Next
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18l6-6-6-6"></path>
+                </svg>
+            </button>`
+             
+             );
              nextButton.on("click", function () {
                  changePage2(newPageCount);
              });
@@ -386,28 +402,42 @@
      }
      
      function updatePaginationControls() {
-         $("#pagination").empty(); // Clear existing buttons
+    $("#pagination").empty(); // Clear existing buttons
 
-         // "Previous" Button
-         if (currentPage > 1) {
-             let newPageCount = currentPage - 1;
-             var prevButton = $("<button>Previous</button>");
-             prevButton.on("click", function () {
-                 changePage(newPageCount);
-             });
-             $("#pagination").append(prevButton);
-         }
+    // "Previous" Button
+    if (currentPage > 1) {
+        let newPageCount = currentPage - 1;
+        var prevButton = $(
+            `<button>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"></path>
+                </svg>
+                Previous
+            </button>`
+        );
+        prevButton.on("click", function () {
+            changePage(newPageCount);
+        });
+        $("#pagination").append(prevButton);
+    }
 
-         // "Next" Button
-         if (currentPage < totalPages) {
-             let newPageCount = currentPage + 1;
-             var nextButton = $("<button>Next</button>");
-             nextButton.on("click", function () {
-                 changePage(newPageCount);
-             });
-             $("#pagination").append(nextButton);
-         }
-     }
+    // "Next" Button
+    if (currentPage < totalPages) {
+        let newPageCount = currentPage + 1;
+        var nextButton = $(
+            `<button>
+                Next
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18l6-6-6-6"></path>
+                </svg>
+            </button>`
+        );
+        nextButton.on("click", function () {
+            changePage(newPageCount);
+        });
+        $("#pagination").append(nextButton);
+    }
+}
 
      function changePage(page) {
          currentPage = page;
@@ -474,11 +504,10 @@
                  "<portlet:namespace/>page": currentPage1
              },
              success: function (response) {
-            	 debugger;
              	  var parsedData = JSON.parse(response);
 
                  $("#dataTable").empty();
-                 let startEntry = (currentPage1 - 1) * 8 + 1; // Assuming 8 entries per page
+                 let startEntry = (currentPage1 - 1) * 5 + 1; // Assuming 5 entries per page
                  let endEntry = startEntry + parsedData.jsonAray.length - 1;
                  let totalEntries = parsedData.totalEntries; // Get total entries from backend
 
@@ -533,7 +562,7 @@
                              "<span class='department'><strong>Department :</strong> " + entry.departmentName + "</span>" +
                              "</div>" +
                              "<div class='task-details'>" +
-                             "<span class='task-title'>Task Title</span>" +
+                             "<span class='task-title'>Description</span>" +
                              "<p>" + entry.description + "</p>" +
                              "</div>" +
                              "</div>" +
@@ -598,7 +627,15 @@
          // "Previous" Button
          if (currentPage1 > 1) {
          	let newPageCount1 = currentPage1 - 1;
-             var prevButton = $("<button>Previous</button>");
+             var prevButton = $(
+                `<button>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"></path>
+                </svg>
+                Previous
+            </button>`
+
+             );
              prevButton.on("click", function () {
                  changePage1(newPageCount1);
              });
@@ -608,7 +645,14 @@
          // "Next" Button
          if (currentPage1 < totalPages1) {
          	let newPageCount1 = currentPage1 + 1;
-             var nextButton = $("<button>Next</button>");
+             var nextButton = $(
+                `<button>
+                Next
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18l6-6-6-6"></path>
+                </svg>
+            </button>`
+             );
              nextButton.on("click", function () {
                  changePage1(newPageCount1);
              });
