@@ -34,7 +34,7 @@ public class TicketGenerationDetailDataResourceCommand implements MVCResourceCom
 
         JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
         int page = ParamUtil.getInteger(resourceRequest, "page", 1);  
-        int pageSize = 8;  
+        int pageSize = 5;  
 
         // Fetch all tickets
         JSONArray allTickets = commonUtilService.getApi(resourceRequest, commonUtilService.constantsUtil("Ticket"));

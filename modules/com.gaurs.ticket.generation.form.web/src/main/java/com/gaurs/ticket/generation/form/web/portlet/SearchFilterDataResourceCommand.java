@@ -36,7 +36,7 @@ public class SearchFilterDataResourceCommand implements MVCResourceCommand {
     	
     	 JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
     	  int page = ParamUtil.getInteger(resourceRequest, "page", 1);  
-          int pageSize = 8;  
+          int pageSize = 5;  
 
         String userName = ParamUtil.getString(resourceRequest, "userName").toLowerCase();
         String department = ParamUtil.getString(resourceRequest, "department").toLowerCase();

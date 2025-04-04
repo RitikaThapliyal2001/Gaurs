@@ -37,7 +37,7 @@ public class FilterCardDataCalenderResourceCommand implements MVCResourceCommand
 
         JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
         int page = ParamUtil.getInteger(resourceRequest, "page", 1);  
-        int pageSize = 8;  
+        int pageSize = 5;  
 
         // Fetch Date Range from Request
         String startDateStr = ParamUtil.getString(resourceRequest, "startDate", "");
