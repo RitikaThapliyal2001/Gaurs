@@ -274,7 +274,7 @@ body {
     background-color: #f2dede;
     color: #a94442;
 }
-/* Captcha Styling - Only visual changes, no functional changes */
+/* Captcha Styling */
 .gaurs-captcha-container {
     margin-bottom: 25px;
 }
@@ -425,9 +425,10 @@ body {
                             <div class="gaurs-form-group">
                                 <label for="<portlet:namespace />login"><liferay-ui:message key="<%= loginLabel %>" /></label>
                                 <input type="text" class="gaurs-input" id="<portlet:namespace />login" name="<portlet:namespace />login" 
-                                    placeholder="<liferay-ui:message key='Enter Your <%= loginLabel %>' />" 
+                                    placeholder="<liferay-ui:message key='Enter Your Email' <%= loginLabel %> />" 
                                     value="<%= login %>" required>
                             </div>
+                            
                            
 							<c:if test="<%= captchaConfiguration.sendPasswordCaptchaEnabled() %>">
 							    <div class="gaurs-form-group">
@@ -466,7 +467,7 @@ body {
                             <c:choose>
                                 <c:when test="<%= PrefsPropsUtil.getBoolean(company.getCompanyId(), PropsKeys.USERS_REMINDER_QUERIES_REQUIRED, PropsValues.USERS_REMINDER_QUERIES_REQUIRED) && !user2.hasReminderQuery() %>">
                                     <div class="alert alert-info">
-                                        <liferay-ui:message key="the-password-cannot-be-reset-because-you-have-not-configured-a-reminder-query" />
+                                        <liferay-ui:message key="the password cannot be reset because you have not configured a reminder query" />
                                     </div>
                                 </c:when>
                                 <c:otherwise>
