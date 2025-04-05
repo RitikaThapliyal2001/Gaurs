@@ -7,35 +7,32 @@
 <portlet:resourceURL var="editUserDetails" id="/edit/user/details"></portlet:resourceURL>
 <portlet:resourceURL var="deleteUser" id="/delete/user"></portlet:resourceURL>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css">
+
 <section class="user-management">
 	<div class="form-content">
-		<div class="container-fluid">
+		<div class="container">
 			<div class="row">
 				<div class="col-md-4">
 					<div class="form-group">
 						<label for="first-name">First Name</label> 
-						<input type="text" class="form-control" id="first-name" name="first-name" placebolder="Name" required>
+						<input type="text" class="form-control" placeholder="Name" id="first-name" name="first-name" placebolder="Name" required>
 						<span id="first-name-validation" class="hide error-text">Please enter First Name</span>
 					</div>
 				</div>
 				<div class="col-md-4">
 					<div class="form-group">
 						<label for="last-name">Last Name</label> 
-						<input type="text" class="form-control" id="last-name" name="last-name" required>
+						<input type="text" class="form-control" placeholder="Name" id="last-name" name="last-name" required>
 						<span id="last-name-validation" class="hide error-text">Please enter Last Name</span>
 					</div>
 				</div>
 				<div class="col-md-4">
 					<div class="form-group">
 						<label for="product-name">Email Address</label>
-						<input type="text" class="form-control" id="email" name="email" required> 
+						<input type="text" class="form-control" placeholder="brooklynSimmons@example.com" id="email" name="email" required> 
 						<span id="email-validation" class="hide error-text"></span>
 					</div>
 				</div>
@@ -58,7 +55,7 @@
 				<div class="col-md-4">
 					<div class="form-group">
 						<label for="product-name">Department</label>
-						<input type="text" class="form-control" id="department" name="department"
+						<input type="text" class="form-control" placeholder="Department" id="department" name="department"
 							required>
 					</div>
 				</div>
@@ -73,11 +70,11 @@
 			              </div> 
 	             	</div>
 	            </div>
-				<div class="col-md-6">
+				<div class="col-md-4">
 					<div class="form-group">
 						<label for="password">Password</label> 
 						<div class="password-box">
-							<input type="password" class="form-control" id="password" name="password" required>
+							<input type="password" class="form-control" placeholder="Password" id="password" name="password" required>
 							<!-- <span class="eye-icon" id="toggle-password">
         						<i id="eye-icon" class="fa fa-eye"></i>
      					 	</span> -->
@@ -85,11 +82,11 @@
 						<span id="password-validation" class="hide error-text">Please enter Password</span>
 					</div>
 				</div>
-				<div class="col-md-6">
+				<div class="col-md-4">
 					<div class="form-group">
 						<label for="confirm-password">Confirm Password</label> 
 						<div class="password-box">
-							<input type="password" class="form-control" id="confirm-password" name="confirm-password" required>
+							<input type="password" class="form-control" placeholder="Confirm Password" id="confirm-password" name="confirm-password" required>
 							<span class="eye-icon" id="toggle-password">
         						<i id="eye-icon" class="fa fa-eye"></i>
      					 	</span>
@@ -97,7 +94,8 @@
 						<span id="confirm-password-validation" class="hide error-text">Passwords do not match</span>
 					</div>
 				</div>
-				<div class="col-md-3">
+				<div class="col-md-4"></div>
+				<div class="col-md-4">
 					<div class="form-group pr-0">
 						<label for="captchaImage">Captcha</label>
 						<div class="captcha-images">
@@ -109,18 +107,18 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-md-3">
+				<div class="col-md-4">
 					<div class="form-group">
 						<label for="">Enter Captcha</label>
-						<input class="form-control" type="text" name="captcha-solved-text"
+						<input class="form-control" type="text" placeholder="Captcha" name="captcha-solved-text"
 									id="captcha-solved-text">
 						<span id="captcha-message" class="hide error-text">Please
 							enter valid captcha</span> <span id="captcha-success-message"
 							class="hide success-text">Verified successfully</span>
 					</div>
 				</div>
-	            <div class="col-md-6">
-					<div class="form-group  mt-2 pt-1">
+	            <div class="col-md-4">
+					<div class="form-group  mt-2 pt-2">
 						<button class="submit-btn" id="submit-btn"
 						onclick="validatingCaptcha()">Submit</button>
 					</div>
@@ -128,44 +126,54 @@
 			</div>
 		</div>
 	</div>
-	<div class="user-table">
-		<div class="container-fluid">
-			<table id="user-list-table" class="dt-table display" style="width:100%">
-			   <thead>
-				   <tr>
-					   <th>Sr. No.</th>
-					   <th>Name</th>
-					   <th>Department</th>
-					   <th>Email</th>
-					   <th>Roles</th>
-					   <th>Actions</th>
-				   </tr>
-			   </thead>
-			   <tbody id="user-list">
-				   <!-- Dynamic content goes here -->
-			   </tbody>
-		   </table>
+	<div class="user-table data-table-box">
+		<table id="user-list-table" class="dt-table display"
+			style="width: 100%">
+			<thead>
+				<tr>
+					<th>Sr. No.</th>
+					<th>Name</th>
+					<th>Email</th>
+					<th>Roles</th>
+					<th>Department</th>
+					<th>Type of Consultant</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody id="user-list">
+				<!-- Dynamic content goes here -->
+			</tbody>
+		</table>
 
-		   <input type="hidden" id="captchaToken" name="captchaToken" />
-		</div>
+		<input type="hidden" id="captchaToken" name="captchaToken" />
 	</div>	
 </section>
-
+<!-- DataTables CDN -->
+<script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
 <script>
 var deleteUserId = null;
 var deleteRowReference = null;
 $(document).ready(function() {
-	
 	settingCaptcha();
 	fetchingRole("");
-	 $("#user-list-table").DataTable({
-	        pageLength: 10,
-	        lengthMenu: [5, 10, 20, 50],
-	        order: [],
-	        autoWidth: false
+	new DataTable('#user-list-table', {
+	        columnDefs: [
+	            {
+	                targets: [0],
+	                orderData: [0, 1]
+	            },
+	            {
+	                targets: [1],
+	                orderData: [1, 0]
+	            },
+	            {
+	                targets: [4],
+	                orderData: [4, 0]
+	            }
+	        ]
 	    });
 	gettingUserList();
-	
+	$(".data-table-box").find(".dt-layout-row").first().addClass("hide");
 });
 $("#refresh-captcha-btn").on('click', function() {
 	settingCaptcha();
@@ -382,9 +390,10 @@ function gettingUserList() {
 		        var rowNode = table.row.add([
 		            counter,
 		            user.name,
-		            user.department || "",
 		            user.email,
 		            roles,
+		            user.department || "",
+		            user.department || "",
 		            '<div class="dt-actions">' +
                     '<button class="dt-action-btn edit" onclick="editRow(this, ' + user.userId + ')"><i class="fas fa-edit"></i></button>' +
                     '<button class="dt-action-btn delete" onclick="deleteRow(this, ' + user.userId + ')"><i class="fas fa-trash"></i></button>' +
