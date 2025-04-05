@@ -90,7 +90,7 @@
                     <h3 class="dt-modal-title">Confirm Deletion</h3>
                 </div>
                 <div class="dt-modal-body delete-modal-content">
-                    <p>Are you sure you want to delete this category? This action cannot be undone.</p>
+                    <p>"Are you sure you want to delete this category? This action cannot be undone, and all projects under this category will also be permanently deleted</p>
                 </div>
                 <div class="dt-modal-footer">
                     <button class="dt-modal-btn secondary" id="cancelDeleteButton">Cancel</button>
