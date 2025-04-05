@@ -16,9 +16,10 @@
 </style>
 <div class="form-group wizard-navigation-box">
 	<div class="wizard-navigation-box-right">
-		<a id="previousButton" href="#" class="btn btn-secondary form-wizard-previous-btn"
+		<a id="save-continue" href="#" class="btn btn-secondary form-wizard-previous-btn"
 			disabled> Previous </a> 
 			<a href="#" class="btn btn-success form-wizard-next-btn"> Next </a> 
-			<a href="#" class="btn btn-secondary form-wizard-save-btn"> Save as Draft </a>
+			<!-- <a href="#" class="btn btn-secondary form-wizard-save-btn"> Save as Draft </a> -->
+			 <a href="javascript:;" class="final-submit hide wizard-next-btn" onclick="" id="save-continue">Finish</a>
 	</div>
 </div>

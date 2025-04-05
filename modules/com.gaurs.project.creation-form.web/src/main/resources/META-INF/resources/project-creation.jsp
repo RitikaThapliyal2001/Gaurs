@@ -5,10 +5,10 @@
 <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> -->
 
-<!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script> -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script> 
 <style>
 .project-creation-info {
 	padding: 2rem;
@@ -27,14 +27,22 @@
 	margin-bottom: 1rem;
 }
 
-.form-group .form-main-heading {
+.form-group label {
 	font-size: 16px;
-	line-height: 20px;
 	color: #000000;
 	font-weight: 600;
 }
 
 .form-group .form-control {
+	background: transparent;
+	border: 1px solid #EFEFEF;
+	border-radius: 8px;
+	font-weight: 500;
+	padding: 24px 12px;
+	font-size: 14px;
+	color: #4D4D4D;
+}
+.form-group textarea {
 	background: transparent;
 	border: 1px solid #EFEFEF;
 	border-radius: 8px;
@@ -76,6 +84,8 @@ input.form-control:focus, textarea.form-control:focus, select.form-control:focus
 	box-shadow: none;
 }
 </style>
+
+<fieldset class="wizard-fieldset show" id="ProjectCreationFieldset">	
  <section class="project-creation-section">
         <div class="project-creation-info" id="project-creation">
             <div class="container-fluid">
@@ -87,28 +97,28 @@ input.form-control:focus, textarea.form-control:focus, select.form-control:focus
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <p class="form-main-heading">Project Title</p>
+                            <label for="project-title">Project Title</label>
                             <input type="text" id="project-title" class="form-control"
                                 placeholder="Project Title">
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
-                            <p class="form-main-heading">Project Date</p>
+                            <label for="project-date">Project Date</label>
                             <input type="date" id="project-date" class="form-control"
                                 placeholder="Day  /  Month  /   Year">
                         </div>
                     </div>
                     <div class="col-md-12">
                         <div class="form-group">
-                            <p class="form-main-heading">Description</p>
+                            <label for="description">Description</label>
                             <textarea rows="3" id="project-desc" class="form-control"
                                 maxlength="255" placeholder="Description"></textarea>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <p class="form-main-heading">Project Category</p>
+                            <label for="project-category">Project Category</label>
                             <div class="select-wrapper">
                                <!--  <select class="form-control select2" id="project-category"
                                     name="project-category" placeholder="Project Category">
@@ -129,33 +139,17 @@ input.form-control:focus, textarea.form-control:focus, select.form-control:focus
                     
                     <div class="col-md-4">
                         <div class="form-group">
-                            <p class="form-main-heading">Project Expected Delivery Date</p>
+                            <label for="project-expected-delivery-date">Project Expected Delivery Date</label>
                             <input type="date" id="project-expected-delivery-date"
                                 class="form-control" placeholder="">
                         </div>
                     </div>
                 </div>
             </div>
-<!--             <button type="button" onclick="saveProjectCreationFormDetail()" class="btn btn-primary">Submit</button>
- -->        </div>
+        </div>
+        <%@ include file="/creation-wizard-button.jsp"%>
     </section>
-
- <table id="project-list-table" class="hide" style="width:100%">
-        <thead>
-            <tr>
-                <th>Project Id</th>
-                <th>Project Name</th>
-                <th>Category</th>
-                <th>Start Date</th>
-                <th>End Date</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody id="project-list">
-            <!-- Dynamic content goes here -->
-        </tbody>
- </table>
+</fieldset>    
 <script>
 
 function saveProjectCreationFormDetail(){
@@ -197,7 +191,6 @@ function saveProjectCreationFormDetail(){
             $("#project-desc").val("");
             $("#project-expected-delivery-date").val("");
             window.location.replace("/project-creation?folderId=" + folderId+"&_current_stage=Documents");
- 
         },
         error: function (data) {
             alert("Error saving project details: " + data.responseText);
@@ -303,7 +296,6 @@ function formatDate(dateString) {
     }
 }
 
-
 $(document).on("click", ".download-btn", function() {
     var projectId = $(this).attr("data-id");
     var projectCategory = $(this).attr("data-category");
@@ -316,18 +308,15 @@ $(document).on("click", ".download-btn", function() {
         "<portlet:namespace/>projectTitle=" + encodeURIComponent(projectTitle);
 });
 
-
-
-
 $(document).ready(function() {
     projectCategoryGetting();
     fetchProjectsDataInTable();
-   /*  $("#project-list-table").DataTable({
+    $("#project-list-table").DataTable({
         pageLength: 10,
         lengthMenu: [5, 10, 20, 50],
         order: [],
         autoWidth: false
-    }); */
+    }); 
 });
 
 </script>
