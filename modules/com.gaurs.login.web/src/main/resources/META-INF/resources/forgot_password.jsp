@@ -45,6 +45,9 @@ renderResponse.setTitle(LanguageUtil.get(request, "forgot-password"));
 body {
     font-family: 'Poppins', sans-serif;
 }
+   .portlet{
+         margin-bottom:0px;
+        }
 
 .outer-main {
     min-height: 100vh;
