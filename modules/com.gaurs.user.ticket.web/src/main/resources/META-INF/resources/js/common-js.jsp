@@ -1,0 +1,608 @@
+<portlet:resourceURL var="fetchAssignedTicketsURL" id="/fetch/assigned/ticket"></portlet:resourceURL>
+<portlet:resourceURL var="ticketUpdateDataURL" id="/ticket/update/Data"></portlet:resourceURL>
+<portlet:resourceURL var="gettingDistinctCategory" id="/getting/distinct/Data"></portlet:resourceURL>
+<portlet:resourceURL var="searchTicketsURL" id="/getting/search/Data"></portlet:resourceURL>
+<portlet:resourceURL var="filterTicketCalenderGettingURL" id="/filter/ticket/calender/search/Data"></portlet:resourceURL>
+<script>
+
+	$(document).ready(function () {
+		populateFilters();
+		fetchAssignedTickets();
+	});
+	
+	let currentPage = 1;
+    let totalPages = 1;
+
+    function fetchAssignedTickets() {
+        $.ajax({
+            type: "POST",
+            url: "${fetchAssignedTicketsURL}",
+            data: {
+                "<portlet:namespace/>page": currentPage,
+            },
+            success: function (response) {
+                var parsedData = JSON.parse(response);
+
+                $("#dataTable").empty();
+                let startEntry = (currentPage - 1) * 5 + 1; // Assuming 5 entries per page
+                let endEntry = startEntry + parsedData.jsonAray.length - 1;
+                let totalEntries = parsedData.totalEntries; // Get total entries from backend
+
+
+                if (parsedData.jsonAray.length === 0) {
+               	 startEntry=0;
+                    // No data found case
+                	$("#dataTable").append(`<div class="recent-ticket-list text-center">
+                            <svg width="400" height="560" viewBox="0 0 123 104" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M2.99976 18.68H6.28976V10.53C6.29302 9.74786 6.60161 8.99792 7.14976 8.44C7.70938 7.87967 8.46785 7.56334 9.25976 7.56H12.4898V3C12.4898 2.20435 12.8058 1.44129 13.3684 0.87868C13.9311 0.31607 14.6941 0 15.4898 0L51.7098 0C52.5054 0 53.2685 0.31607 53.8311 0.87868C54.3937 1.44129 54.7098 2.20435 54.7098 3V7.56H102.87C103.657 7.56331 104.411 7.87577 104.97 8.43C105.524 8.98878 105.836 9.74298 105.84 10.53V18.67H109.18C109.975 18.67 110.738 18.9861 111.301 19.5487C111.864 20.1113 112.18 20.8744 112.18 21.67C112.175 21.8646 112.155 22.0585 112.12 22.25L108.93 45.69C112.884 48.347 116.185 51.866 118.584 55.9823C120.983 60.0987 122.418 64.7053 122.78 69.4558C123.142 74.2064 122.423 78.9772 120.676 83.4098C118.929 87.8424 116.2 91.8213 112.695 95.0473C109.189 98.2734 104.997 100.663 100.435 102.036C95.8726 103.409 91.0585 103.73 86.3544 102.974C81.6503 102.219 77.1786 100.407 73.2755 97.6751C69.3724 94.9429 66.1395 91.3615 63.8198 87.2H13.9998C13.0009 87.2011 12.0118 87.0039 11.0898 86.62C10.1534 86.247 9.29782 85.697 8.56976 85C7.8649 84.2944 7.29248 83.4679 6.87976 82.56C6.45091 81.6379 6.17723 80.6513 6.06976 79.64L-0.000236336 22C-0.0843257 21.2098 0.148534 20.4185 0.647235 19.7998C1.14594 19.1812 1.86973 18.7856 2.65976 18.7H2.96976L2.99976 18.68ZM98.3898 58.31H98.2298L94.1498 62.39L91.3498 65.19L84.4798 58.31C84.1811 58.0198 83.7812 57.8575 83.3648 57.8575C82.9484 57.8575 82.5484 58.0198 82.2498 58.31L77.9298 62.63C77.6379 62.9257 77.4742 63.3245 77.4742 63.74C77.4742 64.1555 77.6379 64.5543 77.9298 64.85L84.8098 71.73L77.9298 78.6C77.6372 78.8974 77.4733 79.2978 77.4733 79.715C77.4733 80.1322 77.6372 80.5326 77.9298 80.83L82.2598 85.15C82.5555 85.4419 82.9543 85.6056 83.3698 85.6056C83.7853 85.6056 84.1841 85.4419 84.4798 85.15L91.3498 78.27L93.2598 80.18L97.4898 84.41L98.2298 85.15C98.5255 85.4419 98.9242 85.6056 99.3398 85.6056C99.7553 85.6056 100.154 85.4419 100.45 85.15L104.78 81C105.044 80.7295 105.204 80.3734 105.23 79.9958C105.255 79.6182 105.145 79.2438 104.92 78.94H104.78L100.7 74.86L97.8998 72.07L99.8098 70L104 65.74L104.74 65C105.032 64.7043 105.195 64.3055 105.195 63.89C105.195 63.4745 105.032 63.0757 104.74 62.78L100.41 58.45C100.139 58.1853 99.7832 58.0258 99.4056 58.0001C99.028 57.9745 98.6536 58.0843 98.3498 58.31H98.3898ZM103.29 42.7L105.74 24.64H6.26976L11.9998 79C12.0357 79.3445 12.1234 79.6816 12.2598 80C12.3856 80.2887 12.5616 80.5528 12.7798 80.78C12.9423 80.939 13.132 81.0677 13.3398 81.16C13.5378 81.2347 13.7481 81.272 13.9598 81.27H61.2598C59.4864 75.5644 59.3708 69.4724 60.9262 63.7036C62.4816 57.9348 65.6442 52.7267 70.0454 48.686C74.4466 44.6452 79.9054 41.9382 85.7858 40.8802C91.6661 39.8222 97.7261 40.4567 103.26 42.71L103.29 42.7ZM12.2298 13.51V18.66L99.8698 17.73V13.51H51.7098C50.9141 13.51 50.1511 13.1939 49.5884 12.6313C49.0258 12.0687 48.7098 11.3056 48.7098 10.51V6H18.4298V10.59C18.4298 11.3856 18.1137 12.1487 17.5511 12.7113C16.9885 13.2739 16.2254 13.59 15.4298 13.59L12.2298 13.51Z"
+                                    fill="#EFEFEF"></path>
+                            </svg>
+                            <p class="recent-heading">No Tickets Data found</p>
+                        </div>`); 
+                } else {
+
+                	$.each(parsedData.jsonAray, function (index, entry) {
+                		  var onlyDate = "Not Available";
+                		  var createDate = "Not Available"; 
+                	    if (entry.dueDate) {
+                	        var dateTimeString = entry.dueDate;
+                	        var onlyDate = dateTimeString.substring(0, 10);
+                	    }
+                	    if (entry.createdDate) {
+                	        var dateTime = entry.createdDate;
+                	        var createDate = dateTime.substring(0, 10);
+                	    }
+
+                	    var priorityClass = "";
+                	    if (entry.priority === "Low") {
+                	        priorityClass = "low";
+                	    } else if (entry.priority === "Normal") {
+                	        priorityClass = "normal";
+                	    } else if (entry.priority === "High") {
+                	        priorityClass = "high";
+                	    } else if (entry.priority === "Open") {
+                	        priorityClass = "open";
+                	    }
+
+                	    var newCard = "<div class='task-card " + priorityClass + "' id='taskCard'>" +
+                	        "<div class='task-left'>" +
+                	        "<div class='user-info'>" +
+                	        "<span class='user-name'>" + entry.nameOfApplicant + "</span> <span class='user-id'>#" + entry.referenceNumber + "</span>" +
+                	        "<span class='department'><strong>Department :</strong> " + entry.departmentName + "</span>" +
+                	        "</div>" +
+                	        "<div class='task-details'>" +
+                	        "<span class='task-title'>Description</span>" +
+                	        "<p>" + entry.description + "</p>" +
+                	        "</div>" +
+                	        "</div>" +
+                	        "<div class='task-right'>" +
+                	        "<div class='dates'>" +
+                	        "<span><strong>Created Date :</strong> " + createDate + "</span>" +
+                	        "<span><strong>Due Date:</strong> " + onlyDate + "</span>" +
+                	        "</div>" +
+                	        "<div class='controls'>" +
+                	        "<div class='boxes'>" +
+                	        "<span><strong>Priority :</strong> " + entry.priority + "</span>" +  // Removed dropdown
+                	        "<label for='status1' class='mr-2'><strong>Ticket Status :</strong></label>" +
+                	        "<select id='status1' onchange=\"ticketUpdateData('" + entry.id + "', 'ticketStatus', this.value)\" class='dropdown status-dropdown'>" +
+                	        "<option " + (entry.ticketStatus == 'Open' ? 'selected' : '') + ">Open</option>" +
+                	        "<option " + (entry.ticketStatus == 'In Progress' ? 'selected' : '') + ">In Progress</option>" +
+                	        "<option " + (entry.ticketStatus == 'Resolved' ? 'selected' : '') + ">Resolved</option>" +
+                	        "<option " + (entry.ticketStatus == 'Closed' ? 'selected' : '') + ">Closed</option>" +
+                	        "</select>" +
+                	        "</div>" +
+                	        "</div>" +
+                	        "<div class='assigned-box'>" +
+                	        "<span><strong>Assigned To :</strong> " + entry.assignedTo + "</span>" + // Removed dropdown
+                	        "</div>" +
+                	        "</div>" +
+                	        "</div>";
+
+                	    $("#dataTable").append(newCard);
+                	    var selectBox = $("#dataTable").find(".task-card:last .status-dropdown"); 
+                	    changeBackgroundColor(selectBox[0], entry.priority);
+
+                	});
+
+                }
+                totalPages = parsedData.totalPages;  // Set the total pages from the backend
+
+                $("#entryCount").empty();
+                $("#entryCount").html("<p>Showing " + startEntry + " to " + endEntry + " of " + totalEntries + " entries</p>");
+
+                // Display pagination controls
+                updatePaginationControls();
+            },
+            error: function (xhr) {
+            }
+        });
+    }
+    
+    function updatePaginationControls() {
+        $("#pagination").empty(); // Clear existing buttons
+
+        // "Previous" Button
+        if (currentPage > 1) {
+            let newPageCount = currentPage - 1;
+            var prevButton = $(
+                `<button>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6"></path>
+                    </svg>
+                    Previous
+                </button>`
+            );
+            prevButton.on("click", function () {
+                changePage(newPageCount);
+            });
+            $("#pagination").append(prevButton);
+        }
+
+        // "Next" Button
+        if (currentPage < totalPages) {
+            let newPageCount = currentPage + 1;
+            var nextButton = $(
+                `<button>
+                    Next
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18l6-6-6-6"></path>
+                    </svg>
+                </button>`
+            );
+            nextButton.on("click", function () {
+                changePage(newPageCount);
+            });
+            $("#pagination").append(nextButton);
+        }
+    }
+
+         function changePage(page) {
+             currentPage = page;
+             fetchAssignedTickets();  // Reload data for the new page
+         }
+         
+         function changeBackgroundColor(element, selectedValue) {
+             // Find the parent task card
+             var taskCard = element.closest('.task-card');
+
+
+             // Select the relevant elements inside the task card
+             var statusBox = taskCard.querySelector('.status-dropdown');
+
+             // Reset previous background and classes
+             taskCard.classList.remove("high", "low", "normal", "open"); 
+
+             statusBox.style.backgroundColor = "";
+
+             // Apply styles based on selected value
+             if (selectedValue === "High") {
+                 statusBox.style.backgroundColor = "#FF8585";
+                 statusBox.style.color = "#fff";
+                 taskCard.classList.add("high");
+             } else if (selectedValue === "Low") {
+                 statusBox.style.backgroundColor = "#73BD1B";
+                 statusBox.style.color = "#fff";
+                 taskCard.classList.add("low");
+             } else if (selectedValue === "Normal") {
+                 statusBox.style.backgroundColor = "#E1EAF9";
+                 statusBox.style.color = "#000000";
+                 taskCard.classList.add("normal");
+             } else if (selectedValue === "Open") {
+                 statusBox.style.backgroundColor = "#00BAFF";
+                 statusBox.style.color = "#fff";
+                 taskCard.classList.add("open");
+             }
+         }
+
+         function ticketUpdateData(id, fieldName, data) {
+             $.ajax({
+                 type: "POST",
+                 url: "${ticketUpdateDataURL}",
+                 data: {
+                     "<portlet:namespace/>id": id,
+                     "<portlet:namespace/>fieldName": fieldName,
+                     "<portlet:namespace/>data": data,
+                 },
+                 success: function (response) {
+                	 Liferay.Util.openToast({message: "Task Updated Successfully", type: 'success'});
+                 },
+                 error: function (xhr) {
+                 }
+             });
+         }
+         
+         function populateFilters() {
+      	    $.ajax({
+      	        type: "POST",
+      	        url: "${gettingDistinctCategory}",  
+      	        success: function (data) {
+      	            let response = jQuery.parseJSON(data);
+      	            let distinctData = response.data;  
+
+      	            // Dropdown Mapping
+      	            let fieldToSelectId = {
+      	                "departmentName": "departmentFilter",
+      	                "priority": "priorityFilter",
+      	                "ticketStatus": "statusFilter",
+      	                "referenceNumber": "ticketIdFilter",
+      	                "nameOfApplicant": "userNameFilter"
+      	            };
+
+      	            // Loop through each field and populate the respective dropdown
+      	            $.each(fieldToSelectId, function (fieldName, selectId) {
+      	                let $select = $("#" + selectId);
+      	                $select.empty().append("<option value=''>Please Select</option>");
+
+      	                if (distinctData[fieldName]) {
+      	                    $.each(distinctData[fieldName], function (index, value) {
+      	                        $select.append("<option value='" + value.trim() + "'>" + value.trim() + "</option>");
+      	                    });
+      	                }
+      	            });
+
+      	        },
+      	        error: function () {
+      	        }
+      	    });
+      	}
+         
+         let currentPage1 = 1;
+         let totalPages1 = 1;
+
+         function searchTickets() {
+             let user = $('#userNameFilter').val();
+             let dept = $('#departmentFilter').val();
+             let priority = $('#priorityFilter').val();
+             let status = $('#statusFilter').val();
+             let ticketId = $('#ticketIdFilter').val();
+
+             $.ajax({
+                 type: "POST",
+                 url: "${searchTicketsURL}",
+                 data: {
+                     "<portlet:namespace/>userName": user,
+                     "<portlet:namespace/>department": dept,
+                     "<portlet:namespace/>priority": priority,
+                     "<portlet:namespace/>status": status,
+                     "<portlet:namespace/>ticketId": ticketId,
+                     "<portlet:namespace/>page": currentPage1
+                 },
+                 success: function (response) {
+                 	  var parsedData = JSON.parse(response);
+
+                     $("#dataTable").empty();
+                     let startEntry = (currentPage1 - 1) * 5 + 1; // Assuming 5 entries per page
+                     let endEntry = startEntry + parsedData.jsonAray.length - 1;
+                     let totalEntries = parsedData.totalEntries; // Get total entries from backend
+
+                   /*   var reversedArray = parsedData.reverse(); */
+
+                     if (parsedData.jsonAray.length === 0) {
+                    	 startEntry=0;
+                         // No data found case
+                     	$("#dataTable").append(`<div class="recent-ticket-list text-center">
+                                 <svg width="400" height="560" viewBox="0 0 123 104" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                     <path
+                                         d="M2.99976 18.68H6.28976V10.53C6.29302 9.74786 6.60161 8.99792 7.14976 8.44C7.70938 7.87967 8.46785 7.56334 9.25976 7.56H12.4898V3C12.4898 2.20435 12.8058 1.44129 13.3684 0.87868C13.9311 0.31607 14.6941 0 15.4898 0L51.7098 0C52.5054 0 53.2685 0.31607 53.8311 0.87868C54.3937 1.44129 54.7098 2.20435 54.7098 3V7.56H102.87C103.657 7.56331 104.411 7.87577 104.97 8.43C105.524 8.98878 105.836 9.74298 105.84 10.53V18.67H109.18C109.975 18.67 110.738 18.9861 111.301 19.5487C111.864 20.1113 112.18 20.8744 112.18 21.67C112.175 21.8646 112.155 22.0585 112.12 22.25L108.93 45.69C112.884 48.347 116.185 51.866 118.584 55.9823C120.983 60.0987 122.418 64.7053 122.78 69.4558C123.142 74.2064 122.423 78.9772 120.676 83.4098C118.929 87.8424 116.2 91.8213 112.695 95.0473C109.189 98.2734 104.997 100.663 100.435 102.036C95.8726 103.409 91.0585 103.73 86.3544 102.974C81.6503 102.219 77.1786 100.407 73.2755 97.6751C69.3724 94.9429 66.1395 91.3615 63.8198 87.2H13.9998C13.0009 87.2011 12.0118 87.0039 11.0898 86.62C10.1534 86.247 9.29782 85.697 8.56976 85C7.8649 84.2944 7.29248 83.4679 6.87976 82.56C6.45091 81.6379 6.17723 80.6513 6.06976 79.64L-0.000236336 22C-0.0843257 21.2098 0.148534 20.4185 0.647235 19.7998C1.14594 19.1812 1.86973 18.7856 2.65976 18.7H2.96976L2.99976 18.68ZM98.3898 58.31H98.2298L94.1498 62.39L91.3498 65.19L84.4798 58.31C84.1811 58.0198 83.7812 57.8575 83.3648 57.8575C82.9484 57.8575 82.5484 58.0198 82.2498 58.31L77.9298 62.63C77.6379 62.9257 77.4742 63.3245 77.4742 63.74C77.4742 64.1555 77.6379 64.5543 77.9298 64.85L84.8098 71.73L77.9298 78.6C77.6372 78.8974 77.4733 79.2978 77.4733 79.715C77.4733 80.1322 77.6372 80.5326 77.9298 80.83L82.2598 85.15C82.5555 85.4419 82.9543 85.6056 83.3698 85.6056C83.7853 85.6056 84.1841 85.4419 84.4798 85.15L91.3498 78.27L93.2598 80.18L97.4898 84.41L98.2298 85.15C98.5255 85.4419 98.9242 85.6056 99.3398 85.6056C99.7553 85.6056 100.154 85.4419 100.45 85.15L104.78 81C105.044 80.7295 105.204 80.3734 105.23 79.9958C105.255 79.6182 105.145 79.2438 104.92 78.94H104.78L100.7 74.86L97.8998 72.07L99.8098 70L104 65.74L104.74 65C105.032 64.7043 105.195 64.3055 105.195 63.89C105.195 63.4745 105.032 63.0757 104.74 62.78L100.41 58.45C100.139 58.1853 99.7832 58.0258 99.4056 58.0001C99.028 57.9745 98.6536 58.0843 98.3498 58.31H98.3898ZM103.29 42.7L105.74 24.64H6.26976L11.9998 79C12.0357 79.3445 12.1234 79.6816 12.2598 80C12.3856 80.2887 12.5616 80.5528 12.7798 80.78C12.9423 80.939 13.132 81.0677 13.3398 81.16C13.5378 81.2347 13.7481 81.272 13.9598 81.27H61.2598C59.4864 75.5644 59.3708 69.4724 60.9262 63.7036C62.4816 57.9348 65.6442 52.7267 70.0454 48.686C74.4466 44.6452 79.9054 41.9382 85.7858 40.8802C91.6661 39.8222 97.7261 40.4567 103.26 42.71L103.29 42.7ZM12.2298 13.51V18.66L99.8698 17.73V13.51H51.7098C50.9141 13.51 50.1511 13.1939 49.5884 12.6313C49.0258 12.0687 48.7098 11.3056 48.7098 10.51V6H18.4298V10.59C18.4298 11.3856 18.1137 12.1487 17.5511 12.7113C16.9885 13.2739 16.2254 13.59 15.4298 13.59L12.2298 13.51Z"
+                                         fill="#EFEFEF"></path>
+                                 </svg>
+                                 <p class="recent-heading">No matching tickets found</p>
+                             </div>`); 
+                     } else {
+
+                    	 $.each(parsedData.jsonAray, function (index, entry) {
+                   		  var onlyDate = "Not Available";
+                   		  var createDate = "Not Available"; 
+                   	    if (entry.dueDate) {
+                   	        var dateTimeString = entry.dueDate;
+                   	        var onlyDate = dateTimeString.substring(0, 10);
+                   	    }
+                   	    if (entry.createdDate) {
+                   	        var dateTime = entry.createdDate;
+                   	        var createDate = dateTime.substring(0, 10);
+                   	    }
+
+                   	    var priorityClass = "";
+                   	    if (entry.priority === "Low") {
+                   	        priorityClass = "low";
+                   	    } else if (entry.priority === "Normal") {
+                   	        priorityClass = "normal";
+                   	    } else if (entry.priority === "High") {
+                   	        priorityClass = "high";
+                   	    } else if (entry.priority === "Open") {
+                   	        priorityClass = "open";
+                   	    }
+
+                   	    var newCard = "<div class='task-card " + priorityClass + "' id='taskCard'>" +
+                   	        "<div class='task-left'>" +
+                   	        "<div class='user-info'>" +
+                   	        "<span class='user-name'>" + entry.nameOfApplicant + "</span> <span class='user-id'>#" + entry.referenceNumber + "</span>" +
+                   	        "<span class='department'><strong>Department :</strong> " + entry.departmentName + "</span>" +
+                   	        "</div>" +
+                   	        "<div class='task-details'>" +
+                   	        "<span class='task-title'>Description</span>" +
+                   	        "<p>" + entry.description + "</p>" +
+                   	        "</div>" +
+                   	        "</div>" +
+                   	        "<div class='task-right'>" +
+                   	        "<div class='dates'>" +
+                   	        "<span><strong>Created Date :</strong> " + createDate + "</span>" +
+                   	        "<span><strong>Due Date:</strong> " + onlyDate + "</span>" +
+                   	        "</div>" +
+                   	        "<div class='controls'>" +
+                   	        "<div class='boxes'>" +
+                   	        "<span><strong>Priority :</strong> " + entry.priority + "</span>" +  // Removed dropdown
+                   	        "<label for='status1' class='mr-2'><strong>Ticket Status :</strong></label>" +
+                   	        "<select id='status1' onchange=\"ticketUpdateData('" + entry.id + "', 'ticketStatus', this.value)\" class='dropdown status-dropdown'>" +
+                   	        "<option " + (entry.ticketStatus == 'Open' ? 'selected' : '') + ">Open</option>" +
+                   	        "<option " + (entry.ticketStatus == 'In Progress' ? 'selected' : '') + ">In Progress</option>" +
+                   	        "<option " + (entry.ticketStatus == 'Resolved' ? 'selected' : '') + ">Resolved</option>" +
+                   	        "<option " + (entry.ticketStatus == 'Closed' ? 'selected' : '') + ">Closed</option>" +
+                   	        "</select>" +
+                   	        "</div>" +
+                   	        "</div>" +
+                   	        "<div class='assigned-box'>" +
+                   	        "<span><strong>Assigned To :</strong> " + entry.assignedTo + "</span>" + // Removed dropdown
+                   	        "</div>" +
+                   	        "</div>" +
+                   	        "</div>";
+
+                   	    $("#dataTable").append(newCard);
+                   	    var selectBox = $("#dataTable").find(".task-card:last .status-dropdown"); 
+                   	    changeBackgroundColor(selectBox[0], entry.priority);
+
+                   	});
+                  }
+                     
+                     totalPages1 = parsedData.totalPages;  // Set the total pages from the backend
+
+                     $("#entryCount").empty();
+                     $("#entryCount").html("<p>Showing " + startEntry + " to " + endEntry + " of " + totalEntries + " entries</p>");
+                     // Display pagination controls
+                     updatePaginationControls1();
+                 },
+
+                 error: function (xhr) {
+                 }
+             });
+         }
+
+
+         function updatePaginationControls1() {
+             $("#pagination").empty(); // Clear existing buttons
+
+             // "Previous" Button
+             if (currentPage1 > 1) {
+             	let newPageCount1 = currentPage1 - 1;
+                 var prevButton = $(
+                    `<button>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6"></path>
+                    </svg>
+                    Previous
+                </button>`
+
+                 );
+                 prevButton.on("click", function () {
+                     changePage1(newPageCount1);
+                 });
+                 $("#pagination").append(prevButton);
+             }
+
+             // "Next" Button
+             if (currentPage1 < totalPages1) {
+             	let newPageCount1 = currentPage1 + 1;
+                 var nextButton = $(
+                    `<button>
+                    Next
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18l6-6-6-6"></path>
+                    </svg>
+                </button>`
+                 );
+                 nextButton.on("click", function () {
+                     changePage1(newPageCount1);
+                 });
+                 $("#pagination").append(nextButton);
+             }
+         }
+
+         function changePage1(page) {
+             currentPage1 = page;
+             searchTickets();  // Reload data for the new page
+         }
+
+         let currentPage2 = 1;
+         let totalPages2 = 1;
+         
+         $(document).on("change", "#status", function () {
+        	    currentPage2 = 1;
+        	    filterTicketCalenderGetting();
+        	});
+
+         function filterTicketCalenderGetting() {
+                let dateRange = $("#status").val(); // Get selected date range
+        	    let startDate = "";
+        	    let endDate = "";
+
+        	    let today = new Date();
+        	    let firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        	    let lastDayOfLastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        	    
+        	    if (dateRange === "this_month") {
+        	        startDate = firstDayOfMonth.toLocaleDateString('en-CA'); 
+        	        endDate = today.toLocaleDateString('en-CA'); 
+        	    } else if (dateRange === "last_month") {
+        	        startDate = new Date(today.getFullYear(), today.getMonth() - 1, 1).toLocaleDateString('en-CA'); 
+        	        endDate = lastDayOfLastMonth.toLocaleDateString('en-CA'); 
+        	    } else if (dateRange === "last_three_months") {
+        	        startDate = new Date(today.getFullYear(), today.getMonth() - 2, 1).toLocaleDateString('en-CA'); 
+        	        endDate = today.toLocaleDateString('en-CA'); 
+        	    } else if (dateRange === "last_Six_months") {
+        	        startDate = new Date(today.getFullYear(), today.getMonth() - 5, 1).toLocaleDateString('en-CA'); 
+        	        endDate = today.toLocaleDateString('en-CA'); 
+        	    } else if (dateRange === "last_One_Year") {
+        	        startDate = new Date(today.getFullYear() - 1, today.getMonth(), 1).toLocaleDateString('en-CA'); 
+        	        endDate = today.toLocaleDateString('en-CA'); 
+        	    }
+
+
+             $.ajax({
+                 type: "POST",
+                 url: "${filterTicketCalenderGettingURL}",
+                 data: {
+                     "<portlet:namespace/>page": currentPage2,
+                     "<portlet:namespace/>startDate": startDate, 
+                     "<portlet:namespace/>endDate": endDate
+                 },
+                 success: function (response) {
+                     var parsedData = JSON.parse(response);
+
+                     $("#dataTable").empty();
+                     let startEntry = (currentPage2 - 1) * 5 + 1; // Assuming 5 entries per page
+                     let endEntry = startEntry + parsedData.jsonAray.length - 1;
+                     let totalEntries = parsedData.totalEntries; // Get total entries from backend
+
+
+                     if (parsedData.jsonAray.length === 0) {
+                    	 startEntry=0;
+                         // No data found case
+                     	$("#dataTable").append(`<div class="recent-ticket-list text-center">
+                                 <svg width="400" height="560" viewBox="0 0 123 104" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                     <path
+                                         d="M2.99976 18.68H6.28976V10.53C6.29302 9.74786 6.60161 8.99792 7.14976 8.44C7.70938 7.87967 8.46785 7.56334 9.25976 7.56H12.4898V3C12.4898 2.20435 12.8058 1.44129 13.3684 0.87868C13.9311 0.31607 14.6941 0 15.4898 0L51.7098 0C52.5054 0 53.2685 0.31607 53.8311 0.87868C54.3937 1.44129 54.7098 2.20435 54.7098 3V7.56H102.87C103.657 7.56331 104.411 7.87577 104.97 8.43C105.524 8.98878 105.836 9.74298 105.84 10.53V18.67H109.18C109.975 18.67 110.738 18.9861 111.301 19.5487C111.864 20.1113 112.18 20.8744 112.18 21.67C112.175 21.8646 112.155 22.0585 112.12 22.25L108.93 45.69C112.884 48.347 116.185 51.866 118.584 55.9823C120.983 60.0987 122.418 64.7053 122.78 69.4558C123.142 74.2064 122.423 78.9772 120.676 83.4098C118.929 87.8424 116.2 91.8213 112.695 95.0473C109.189 98.2734 104.997 100.663 100.435 102.036C95.8726 103.409 91.0585 103.73 86.3544 102.974C81.6503 102.219 77.1786 100.407 73.2755 97.6751C69.3724 94.9429 66.1395 91.3615 63.8198 87.2H13.9998C13.0009 87.2011 12.0118 87.0039 11.0898 86.62C10.1534 86.247 9.29782 85.697 8.56976 85C7.8649 84.2944 7.29248 83.4679 6.87976 82.56C6.45091 81.6379 6.17723 80.6513 6.06976 79.64L-0.000236336 22C-0.0843257 21.2098 0.148534 20.4185 0.647235 19.7998C1.14594 19.1812 1.86973 18.7856 2.65976 18.7H2.96976L2.99976 18.68ZM98.3898 58.31H98.2298L94.1498 62.39L91.3498 65.19L84.4798 58.31C84.1811 58.0198 83.7812 57.8575 83.3648 57.8575C82.9484 57.8575 82.5484 58.0198 82.2498 58.31L77.9298 62.63C77.6379 62.9257 77.4742 63.3245 77.4742 63.74C77.4742 64.1555 77.6379 64.5543 77.9298 64.85L84.8098 71.73L77.9298 78.6C77.6372 78.8974 77.4733 79.2978 77.4733 79.715C77.4733 80.1322 77.6372 80.5326 77.9298 80.83L82.2598 85.15C82.5555 85.4419 82.9543 85.6056 83.3698 85.6056C83.7853 85.6056 84.1841 85.4419 84.4798 85.15L91.3498 78.27L93.2598 80.18L97.4898 84.41L98.2298 85.15C98.5255 85.4419 98.9242 85.6056 99.3398 85.6056C99.7553 85.6056 100.154 85.4419 100.45 85.15L104.78 81C105.044 80.7295 105.204 80.3734 105.23 79.9958C105.255 79.6182 105.145 79.2438 104.92 78.94H104.78L100.7 74.86L97.8998 72.07L99.8098 70L104 65.74L104.74 65C105.032 64.7043 105.195 64.3055 105.195 63.89C105.195 63.4745 105.032 63.0757 104.74 62.78L100.41 58.45C100.139 58.1853 99.7832 58.0258 99.4056 58.0001C99.028 57.9745 98.6536 58.0843 98.3498 58.31H98.3898ZM103.29 42.7L105.74 24.64H6.26976L11.9998 79C12.0357 79.3445 12.1234 79.6816 12.2598 80C12.3856 80.2887 12.5616 80.5528 12.7798 80.78C12.9423 80.939 13.132 81.0677 13.3398 81.16C13.5378 81.2347 13.7481 81.272 13.9598 81.27H61.2598C59.4864 75.5644 59.3708 69.4724 60.9262 63.7036C62.4816 57.9348 65.6442 52.7267 70.0454 48.686C74.4466 44.6452 79.9054 41.9382 85.7858 40.8802C91.6661 39.8222 97.7261 40.4567 103.26 42.71L103.29 42.7ZM12.2298 13.51V18.66L99.8698 17.73V13.51H51.7098C50.9141 13.51 50.1511 13.1939 49.5884 12.6313C49.0258 12.0687 48.7098 11.3056 48.7098 10.51V6H18.4298V10.59C18.4298 11.3856 18.1137 12.1487 17.5511 12.7113C16.9885 13.2739 16.2254 13.59 15.4298 13.59L12.2298 13.51Z"
+                                         fill="#EFEFEF"></path>
+                                 </svg>
+                                 <p class="recent-heading">No Tickets Data found</p>
+                             </div>`); 
+                     } else {
+
+                    	 $.each(parsedData.jsonAray, function (index, entry) {
+                      		  var onlyDate = "Not Available";
+                      		  var createDate = "Not Available"; 
+                      	    if (entry.dueDate) {
+                      	        var dateTimeString = entry.dueDate;
+                      	        var onlyDate = dateTimeString.substring(0, 10);
+                      	    }
+                      	    if (entry.createdDate) {
+                      	        var dateTime = entry.createdDate;
+                      	        var createDate = dateTime.substring(0, 10);
+                      	    }
+
+                      	    var priorityClass = "";
+                      	    if (entry.priority === "Low") {
+                      	        priorityClass = "low";
+                      	    } else if (entry.priority === "Normal") {
+                      	        priorityClass = "normal";
+                      	    } else if (entry.priority === "High") {
+                      	        priorityClass = "high";
+                      	    } else if (entry.priority === "Open") {
+                      	        priorityClass = "open";
+                      	    }
+
+                      	    var newCard = "<div class='task-card " + priorityClass + "' id='taskCard'>" +
+                      	        "<div class='task-left'>" +
+                      	        "<div class='user-info'>" +
+                      	        "<span class='user-name'>" + entry.nameOfApplicant + "</span> <span class='user-id'>#" + entry.referenceNumber + "</span>" +
+                      	        "<span class='department'><strong>Department :</strong> " + entry.departmentName + "</span>" +
+                      	        "</div>" +
+                      	        "<div class='task-details'>" +
+                      	        "<span class='task-title'>Description</span>" +
+                      	        "<p>" + entry.description + "</p>" +
+                      	        "</div>" +
+                      	        "</div>" +
+                      	        "<div class='task-right'>" +
+                      	        "<div class='dates'>" +
+                      	        "<span><strong>Created Date :</strong> " + createDate + "</span>" +
+                      	        "<span><strong>Due Date:</strong> " + onlyDate + "</span>" +
+                      	        "</div>" +
+                      	        "<div class='controls'>" +
+                      	        "<div class='boxes'>" +
+                      	        "<span><strong>Priority :</strong> " + entry.priority + "</span>" +  // Removed dropdown
+                      	        "<label for='status1' class='mr-2'><strong>Ticket Status :</strong></label>" +
+                      	        "<select id='status1' onchange=\"ticketUpdateData('" + entry.id + "', 'ticketStatus', this.value)\" class='dropdown status-dropdown'>" +
+                      	        "<option " + (entry.ticketStatus == 'Open' ? 'selected' : '') + ">Open</option>" +
+                      	        "<option " + (entry.ticketStatus == 'In Progress' ? 'selected' : '') + ">In Progress</option>" +
+                      	        "<option " + (entry.ticketStatus == 'Resolved' ? 'selected' : '') + ">Resolved</option>" +
+                      	        "<option " + (entry.ticketStatus == 'Closed' ? 'selected' : '') + ">Closed</option>" +
+                      	        "</select>" +
+                      	        "</div>" +
+                      	        "</div>" +
+                      	        "<div class='assigned-box'>" +
+                      	        "<span><strong>Assigned To :</strong> " + entry.assignedTo + "</span>" + // Removed dropdown
+                      	        "</div>" +
+                      	        "</div>" +
+                      	        "</div>";
+
+                      	    $("#dataTable").append(newCard);
+                      	    var selectBox = $("#dataTable").find(".task-card:last .status-dropdown"); 
+                      	    changeBackgroundColor(selectBox[0], entry.priority);
+
+                      	});
+
+                     }
+                     
+                     totalPages2 = parsedData.totalPages;  // Set the total pages from the backend
+
+                     $("#entryCount").empty();
+                     $("#entryCount").html("<p>Showing " + startEntry + " to " + endEntry + " of " + totalEntries + " entries</p>");
+
+                     // Display pagination controls
+                     updatePaginationControls2();
+                 },
+                 error: function (xhr) {
+                 }
+             });
+         }
+         
+         function updatePaginationControls2() {
+             $("#pagination").empty(); // Clear existing buttons
+
+             // "Previous" Button
+             if (currentPage2 > 1) {
+                 let newPageCount = currentPage2 - 1;
+                 var prevButton = $(
+                    `<button>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6"></path>
+                    </svg>
+                    Previous
+                </button>`
+
+                 );
+                 prevButton.on("click", function () {
+                     changePage2(newPageCount);
+                 });
+                 $("#pagination").append(prevButton);
+             }
+
+             // "Next" Button
+             if (currentPage2 < totalPages2) {
+                 let newPageCount = currentPage2 + 1;
+                 var nextButton = $(
+                    `<button>
+                    Next
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18l6-6-6-6"></path>
+                    </svg>
+                </button>`
+                 
+                 );
+                 nextButton.on("click", function () {
+                     changePage2(newPageCount);
+                 });
+                 $("#pagination").append(nextButton);
+             }
+         }
+
+         function changePage2(page) {
+             currentPage2 = page;
+             filterTicketCalenderGetting();  // Reload data for the new page
+         }
+         
+
+</script>

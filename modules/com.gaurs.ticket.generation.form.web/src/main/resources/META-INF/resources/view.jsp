@@ -182,13 +182,6 @@
                             </div>
                         </div>
 
-                        <div id="dataTable">
-                            <!-- here data will append -->
-                        </div>
-                        </div>
-                        </div>
-
-
                         <!-- div for pagination -->
                         <div id="wrapper">
                             <div id="entryCount" class="entry-count"></div>

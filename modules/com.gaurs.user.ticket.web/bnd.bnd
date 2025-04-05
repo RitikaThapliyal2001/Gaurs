@@ -1,0 +1,7 @@
+Bundle-Name: com.gaurs.user.ticket.web
+Bundle-SymbolicName: com.gaurs.user.ticket.web
+Bundle-Version: 1.0.0
+Export-Package: com.gaurs.user.ticket.web.constants
+Provide-Capability:\
+	liferay.language.resources;\
+		resource.bundle.base.name="content.Language"
