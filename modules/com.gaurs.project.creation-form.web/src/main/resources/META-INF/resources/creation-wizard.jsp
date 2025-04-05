@@ -32,7 +32,7 @@
 }
 
 .form-wizard .form-wizard-next-btn, .form-wizard .form-wizard-submit {
-	background-color: #d65470;
+	background-color: #73BD1B;
 	color: #ffffff;
 	display: inline-block;
 	min-width: 100px;
@@ -60,12 +60,11 @@
 }
 
 .form-wizard .form-wizard-next-btn {
-	background: #047247;
-	opacity: .4;
+	background: #73BD1B;
 	color: #fff;
 	padding: 12px;
-	border: 2px solid #047247;
 	border-radius: 4px;
+	border:0;
 }
 
 .form-wizard .form-wizard-next-btn:hover, .form-wizard .form-wizard-next-btn:focus,
@@ -73,8 +72,10 @@
 	.form-wizard .form-wizard-submit:hover, .form-wizard .form-wizard-submit:focus
 	{
 	color: #ffffff;
-	opacity: 0.6;
+	opacity: 1;
 	text-decoration: none;
+	outline: 0;
+    box-shadow: none;
 }
 
 .form-wizard .wizard-fieldset {
@@ -127,21 +128,13 @@
 }
 
 .form-wizard .form-wizard-steps li::after {
+	background-color: #a7a29e2e;
 	content: "";
 	height: 6px;
 	left: -50%;
 	position: absolute;
 	right: 0;
-	top: 90%;
-	transform: translateY(-50%);
-	width: 100%;
-	background-color: #A7A29E;
-	content: "";
-	height: 2px;
-	left: -50%;
-	position: absolute;
-	right: 0;
-	top: 90%;
+	top: 87%;
 	transform: translateY(-50%);
 	width: 100%;
 }
@@ -155,15 +148,15 @@
 	z-index: 1;
 	top: 6px;
 	left: -2px;
-	width: 10px;
-	height: 10px;
+	width: 20px;
+	height: 20px;
 	border: 2px solid #a7a29e;
 }
 
 .form-wizard .form-wizard-steps li.active span, .form-wizard .form-wizard-steps li.activated span
 	{
 	background: #FAFAF9;
-	border: 2px solid #10AD6F;
+	border: 2px solid #73BD1B;
 }
 
 .form-wizard .form-wizard-steps li.active .application-form-upper-title,
@@ -187,11 +180,11 @@
 }
 
 .form-wizard .form-wizard-steps li.active span {
-	background-color: #10AD6F;
+	background-color: #73BD1B;
 }
 
 .form-wizard .form-wizard-steps li.activated::after {
-	background-color: #10AD6F;
+	background-color: #73BD1B;
 	left: 0;
 	width: 100%;
 	border-color: #10AD6F;
@@ -200,10 +193,10 @@
 .form-wizard .form-wizard-steps li.active::after {
 	left: 0;
 	width: 50%;
-	background-color: #10AD6F;
+	background-color: #73BD1B;
 	left: 0;
 	width: 50%;
-	border-color: #10AD6F;
+	border-color: #73BD1B;
 }
 
 .form-wizard .form-wizard-steps li.activated::after {
@@ -222,30 +215,6 @@
 	align-items: center;
 	justify-content: space-between;
 }
-
-/* label {
-	font-weight: bold;
-}
-
-input[type="text"] {
-	flex: 1;
-	padding: 8px;
-	border: 1px solid #ccc;
-	border-radius: 4px;
-}
-
-button {
-	background-color: #4caf50;
-	color: white;
-	border: none;
-	padding: 8px 16px;
-	border-radius: 4px;
-	cursor: pointer;
-}
-
-button:hover {
-	background-color: #45a049;
-} */
 
 /* button css */
 .form-group .wizard-navigation-box-right {
@@ -267,7 +236,7 @@ button:hover {
 	<div class="row">
 		<div class="col-lg-12 col-md-12">
 			<div class="form-wizard">
-				<form action="" method="post" role="form">
+				<div class="form">
 					<div class="form-wizard-header">
 						<ul class="list-unstyled form-wizard-steps clearfix">
 							<li class="active">
@@ -290,83 +259,49 @@ button:hover {
 						</ul>
 					</div>
 					<%@ include file="/project-creation.jsp"%>
-					<%@ include file="/project-creation-additional-details.jsp"%>
 					<%@ include file="/documents.jsp"%>
-					<%@ include file="/creation-wizard-button.jsp"%>
-				</form>
+					<%@ include file="/add-user.jsp"%>
+					<%@ include file="/project-creation-additional-details.jsp"%>
+					<%@ include file="/user-details.jsp"%>
+				</div>
 			</div>
 		</div>
 	</div>
 </div>
 
 <script>
+var nextWizardStep = true;
     jQuery(document).ready(function () {
-    	  debugger;
+    	debugger;
     	var currentStageForDoc="<%=currentStage%>";
     	var folderId="<%=folderId%>";
     	if (currentStageForDoc != "" || folderId !=0) {
         	showLastFormStep();
         	$("#documents-box").removeClass("hide");
             $(".project-creation-section").addClass('hide');
+            jQuery('#documentsFieldset').addClass('show');
         }
+    	$(".form-wizard-previous-btn").css({"opacity":"0.4", "pointer-events":"none", "cursor":"default"});
     	
-    	// click on previous button
     	
-    /* 	jQuery('.form-wizard-previous-btn').click(function () {
-    		debugger;
-    		currentStage= $(".form-wizard-header li.active .application-form-lower-heading").html();
-    		if(currentStage=="Details"){
-            	$("#previousButton").css({
-            	    "opacity": "0.4",
-            	    "pointer-events": "none",
-            	    "cursor": "default"
-            	});
-    	}
-    	}); */
       // click on next button
       jQuery('.form-wizard-next-btn').click(function () {
-    	  debugger;
-        // alert("hello")
-        currentStage= $(".form-wizard-header li.active .application-form-lower-heading").html();
-        if(currentStage=="Details"){
-        /* 	$("#previousButton").css({
-        	    "opacity": "0.4",
-        	    "pointer-events": "none",
-        	    "cursor": "default"
-        	});
- */
-        	
-        //has to hide other forms	
-        
-        	saveProjectCreationFormDetail();
-        }else  if(currentStage=="Documents"){
-        	$("#documents-box").addClass("hide");
-        //has to hide other forms	
-        	
-        }else  if(currentStage=="Users"){
-        	$("#documents-box").addClass("hide");
-        	$("#project-creation-additional-detail").removeClass("hide");
-        //has to hide other forms	
-        	
-        }else  if(currentStage=="Additional Details"){
-        	saveDataOfProjectCreationAdditionalDetail();
-        	$("#project-creation-additional-detail").addClass("hide");
-        //has to hide other forms	
-        	
-        }else  if(currentStage=="Reference Document"){
-        //has to hide other forms	
-        	
-        }
+       debugger;
         var parentFieldset = jQuery(this).parents('.wizard-fieldset');
-        var currentActiveStep = jQuery(this).parents('.form-wizard').find('.form-wizard-steps .active');
+        var currentActiveStep = jQuery(this).parents('.form-wizard').find('.form-wizard-steps .active')
+        if (parentFieldset.is('#ProjectCreationFieldset')) {  
+        saveProjectCreationFormDetail();
+        parentFieldset.find('#documents-box').removeClass("hide");
+        }if(parentFieldset.is('#doumentsFieldset')){
+        	jQuery('#userFieldset').addClass('show');
+        	saveTheDataOfAddUser();
+        }if(parentFieldset.is('#userFieldset')){
+        	jQuery('#project-creation-additional-detail').addClass('show');
+        	saveDataOfProjectCreationAdditionalDetail();
+        }
         var next = jQuery(this);
-        var nextWizardStep = true;
-        // parentFieldset.find('.wizard-required').each(function(){
-        // 	var thisValue = jQuery(this).val();
-        // 		jQuery(this).siblings(".wizard-form-error").slideUp();
-        // });
-
         if (nextWizardStep) {
+        	debugger;
           next.parents('.wizard-fieldset').removeClass("show", "400");
           currentActiveStep.removeClass('active').addClass('activated').next().addClass('active', "400");
           next.parents('.wizard-fieldset').next('.wizard-fieldset').addClass("show", "400");
@@ -387,14 +322,14 @@ button:hover {
           });
         }
       });
-      //click on previous button
+/*       //click on previous button
       jQuery('.form-wizard-previous-btn').click(function () {
         var counter = parseInt(jQuery(".wizard-counter").text());;
         var prev = jQuery(this);
         var currentActiveStep = jQuery(this).parents('.form-wizard').find('.form-wizard-steps .active');
         prev.parents('.wizard-fieldset').removeClass("show", "400");
         prev.parents('.wizard-fieldset').prev('.wizard-fieldset').addClass("show", "400");
-        currentActiveStep.removeClass('active').prev().removeClass('activated').addClass('active', "400");
+        currentActiveStep.removeClass('').prev().removeClass('activated').addClass('active', "400");
         jQuery(document).find('.wizard-fieldset').each(function () {
           if (jQuery(this).hasClass('show')) {
             var formAtrr = jQuery(this).attr('data-tab-content');
@@ -410,7 +345,7 @@ button:hover {
             });
           }
         });
-      });
+      }); */
     });
     function showLastFormStep(){
     	var currentStage = "<%=currentStage %>";

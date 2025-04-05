@@ -8,12 +8,10 @@ padding: 2rem;
             margin-bottom: 1rem;
         }
 
-        .form-group .form-main-heading {
-            font-size: 16px;
-            line-height: 20px;
-            color: #000000;
-            margin-bottom: 8px;
-            font-weight: 600;
+        .form-group label {
+	       font-size: 16px;
+	       color: #000000;
+	       font-weight: 600;
         }
 
         .form-group .form-control {
@@ -33,50 +31,52 @@ padding: 2rem;
         }
 
 </style>
-<div id="project-creation-additional-detail" class="additional-detail-info hide">
+<fieldset id="project-creation-additional-detail" class="wizard-fieldset">
+<section class="additional-detail-info">
     <div class="container-fluid">
         <div class="row">
             <div class="col-md-6">
                 <div class="form-group">
-                    <p class="form-main-heading">Apartment Type</p>
+                    <label for="apartment-type">Apartment Type</label>
                     <input type="text" id="apartment-type" class="form-control" placeholder="Studios">
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <p class="form-main-heading">Location</p>
+                    <label for="location">Location</label>
                     <input type="text" id="location" class="form-control" placeholder="Ajantapuram, Ghaziabad">
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <p class="form-main-heading">Total Number of Units</p>
+                    <label for="total-number-units">Total Number of Units</label>
                     <input type="text" id="total-number-of-units" class="form-control" placeholder="270 Units">
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <p class="form-main-heading">Cost</p>
+                    <label for="cost">Cost</label>
                     <input type="text" id="cost" class="form-control" placeholder="30.37 Lakhs Onwards">
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <p class="form-main-heading">Total Number of Floor</p>
+                    <label for="total-number-floor">Total Number of Floor</label>
                     <input type="text" id="total-number-of-floor" class="form-control" placeholder="10">
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="form-group">
-                    <p class="form-main-heading">Expected Delivery Date</p>
+                    <label for="expected-delivery-date">Expected Delivery Date</label>
                     <input type="date" id="expected-delivery-date" class="form-control"
                         placeholder="Day  /  Month  /   Year">
                 </div>
             </div>
         </div>
     </div>
-    <!-- <button type="button" onclick="" class="btn btn-primary">Submit</button> -->
-</div>
+ </section>
+ <%@ include file="/creation-wizard-button.jsp"%>
+</fieldset>
 <script>
 
 function saveDataOfProjectCreationAdditionalDetail(){
@@ -114,4 +114,4 @@ function saveDataOfProjectCreationAdditionalDetail(){
         }
     });
 }
-</script>
+</script> 

@@ -42,7 +42,7 @@
         .main-box .right .count-number {
             font-weight: 500;
             line-height: 30px;
-            font-size: 1.4rem;
+            font-size: 1.2rem;
         }
 
         .card-icon {
@@ -171,7 +171,6 @@
         /* graph bar css */
         .analytics-container {
             width: 100%;
-            margin-top: 20px;
             padding: 10px 10px;
             background-color: #fff;
         }
@@ -324,26 +323,36 @@
 
                  .date-selector {
                      border: none;
-                     padding: 1px 2px 1px 2px;
-                     width: 116px;
-                     margin: 5px 1px 5px 2px;
-
+                     padding: 6px 4px;
+                     width: 152px;
+                     background: #f8f9fa;
                  }
 
-		
- //recnet ticket
- 
- .recent-heading{
-		 font-size: 2rem;
-		color: #272833b8;
-		font-weight: 600;
-		text-transform: capitalize;
- }
- 
- .recent-ticket-list{
-			 text-align: center;
-			padding: 98px 40px;
- }
+				 /* recent task svg */
+				 .ticket-container .ticket-body .recent-ticket-list{
+				      padding:40px;
+				 }
+				  .ticket-container .ticket-body .recent-ticket-list .empty-task-heading{
+                        color: #0000005e;
+					    font-size: 32px;
+					    font-weight: 600;
+                  }
+                  .ticket-container .ticket-body .recent-ticket-list span{
+                       font-size: 24px;
+                       color: #00000061;
+                  }
+				 
+				 /* category chart svg */
+				 .card-body .outer-line .category-main-heading{
+					    color: #0000005e;
+					    font-size: 26px;
+					    font-weight: 600;
+				 }
+				 .card-body .outer-line span{
+				       font-size: 18px;
+                       color: #00000061;
+				 }
+				 
     </style>
 <body>
     <section class="outer-main">
@@ -708,7 +717,7 @@
                         <div class="col-md-12">
                             <div class="card shadow-sm">
                                 <div class="card-body">
-                                    <div class="container">
+                                    <div class="container" id="dataChart">
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div id="chart-container">
@@ -741,7 +750,6 @@
                                                 
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
                             </div>
@@ -754,7 +762,12 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <p class="bottom-box-heading mb-0">Income</p>
-                                            <span class="total-value">₹100000</span>
+                                            <span>
+												<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+												  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"></path>
+												</svg>
+                                            </span>
+                                            <span class="total-value">100000</span>
                                             <div class="income-percentage-box">
                                                 <svg width="8" height="9" viewBox="0 0 8 9" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg">
@@ -766,7 +779,12 @@
                                         </div>
                                         <div class="col-md-6">
                                             <p class="bottom-box-heading mb-0">Expenses</p>
-                                            <span class="total-value">₹500000</span>
+                                            <span>
+												<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+												  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"></path>
+												</svg>
+                                            </span>
+                                            <span class="total-value">500000</span>
                                             <div class="expenses-percentage-box">
                                                 <svg width="8" height="9" viewBox="0 0 8 9" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg">
