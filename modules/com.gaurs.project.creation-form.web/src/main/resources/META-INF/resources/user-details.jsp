@@ -1,4 +1,4 @@
- <fieldset class="wizard-fieldset" id="userDetailsFieldset">
+<fieldset class="wizard-fieldset" id="userDetailsFieldset">
 	<table id="project-list-table" class="hide" style="width:100%">
         <thead>
             <tr>
@@ -14,6 +14,5 @@
         <tbody id="project-list">
             <!-- Dynamic content goes here -->
         </tbody>
- </table>
- <%@ include file="/creation-wizard-button.jsp"%>
+    </table>
 </fieldset> 

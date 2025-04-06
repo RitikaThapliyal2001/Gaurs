@@ -262,7 +262,6 @@
 					<%@ include file="/documents.jsp"%>
 					<%@ include file="/add-user.jsp"%>
 					<%@ include file="/project-creation-additional-details.jsp"%>
-					<%@ include file="/user-details.jsp"%>
 				</div>
 			</div>
 		</div>
@@ -272,7 +271,6 @@
 <script>
 var nextWizardStep = true;
     jQuery(document).ready(function () {
-    	debugger;
     	var currentStageForDoc="<%=currentStage%>";
     	var folderId="<%=folderId%>";
     	if (currentStageForDoc != "" || folderId !=0) {
@@ -286,7 +284,6 @@ var nextWizardStep = true;
     	
       // click on next button
       jQuery('.form-wizard-next-btn').click(function () {
-       debugger;
         var parentFieldset = jQuery(this).parents('.wizard-fieldset');
         var currentActiveStep = jQuery(this).parents('.form-wizard').find('.form-wizard-steps .active')
         if (parentFieldset.is('#ProjectCreationFieldset')) {  
@@ -301,7 +298,6 @@ var nextWizardStep = true;
         }
         var next = jQuery(this);
         if (nextWizardStep) {
-        	debugger;
           next.parents('.wizard-fieldset').removeClass("show", "400");
           currentActiveStep.removeClass('active').addClass('activated').next().addClass('active', "400");
           next.parents('.wizard-fieldset').next('.wizard-fieldset').addClass("show", "400");
