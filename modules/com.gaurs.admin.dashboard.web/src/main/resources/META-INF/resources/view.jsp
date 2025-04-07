@@ -2,366 +2,356 @@
 <%@ include file="/init.jsp" %>
 <%@ include file="/js/common-js.jsp" %>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  
-    <style>
-        body {
-            font-family: 'Lato', sans-serif;
-            background-color: #f8f9fa;
-        }
 
-        .outer-main {
-            /* background: #F2F2F2; */
-        }
+<style>
+.gaur-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    }
 
-        .gaur-dashboard-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-        }
+    .gaur-dashboard-header .dashboard-title{
+        font-weight: 600;
+        font-size: 16px;
+    }
+    .main-box {
+        display: flex;
+        justify-content: space-between;
+    }
 
-        .gaur-dashboard-header .dashboard-title{
-            font-weight: 600;
-            font-size: 16px;
-        }
-        .main-box {
-            display: flex;
-            justify-content: space-between;
-        }
+    .main-box .right {
+        text-align: right;
+    }
 
-        .main-box .right {
-            text-align: right;
-        }
+    .main-box .right .sub-text {
+        color: #8E8E8E;
+        font-size: 0.9rem;
+    }
 
-        .main-box .right .sub-text {
-            color: #8E8E8E;
-            font-size: 0.9rem;
-        }
+    .main-box .right .count-number {
+        font-weight: 500;
+        line-height: 30px;
+        font-size: 1.2rem;
+    }
 
-        .main-box .right .count-number {
-            font-weight: 500;
-            line-height: 30px;
-            font-size: 1.2rem;
-        }
+    .card-icon {
+        font-size: 24px;
+        margin-right: 10px;
+    }
 
-        .card-icon {
-            font-size: 24px;
-            margin-right: 10px;
-        }
+    .chart-placeholder,
+    .pie-chart-placeholder {
+        height: 300px;
+        background-color: #f8f9fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #888;
+    }
 
-        .chart-placeholder,
-        .pie-chart-placeholder {
-            height: 300px;
-            background-color: #f8f9fa;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #888;
-        }
+    .custom-card {
+        border: 1px solid #eaeaea;
+        padding: 15px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+    }
 
-        .custom-card {
-            border: 1px solid #eaeaea;
-            padding: 15px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            background-color: #fff;
-        }
+    .custom-card .custom-progress {
+        background-color: #DEF3E6;
+        border-radius: 5px;
+        text-align: center;
+        margin-top: 30px;
+    }
 
-        .custom-card .custom-progress {
-            background-color: #DEF3E6;
-            border-radius: 5px;
-            text-align: center;
-            margin-top: 30px;
-        }
+    .custom-progress .text-success {
+        display: flex;
+        justify-content: center;
+        align-items: baseline;
+        padding: 2px;
+    }
 
-        .custom-progress .text-success {
-            display: flex;
-            justify-content: center;
-            align-items: baseline;
-            padding: 2px;
-        }
+    .custom-card .custom-progress .percentage {
+        font-size: 14px;
+        font-weight: 600;
+        color: #7BC999;
+    }
 
-        .custom-card .custom-progress .percentage {
-            font-size: 14px;
-            font-weight: 600;
-            color: #7BC999;
-        }
+    /* expired box red */
+    .custom-card .custom-progress-low {
+        background-color: #FBE1E1;
+        border-radius: 5px;
+        text-align: center;
+        margin-top: 30px;
+    }
 
-        /* expired box red */
-        .custom-card .custom-progress-low {
-            background-color: #FBE1E1;
-            border-radius: 5px;
-            text-align: center;
-            margin-top: 30px;
-        }
+    .custom-progress-low .text-success-low {
+        display: flex;
+        justify-content: center;
+        align-items: baseline;
+        padding: 2px;
+    }
 
-        .custom-progress-low .text-success-low {
-            display: flex;
-            justify-content: center;
-            align-items: baseline;
-            padding: 2px;
-        }
+    .custom-card .custom-progress-low .low-percentage {
+        font-size: 14px;
+        font-weight: 600;
+        color: #EB7383;
+    }
 
-        .custom-card .custom-progress-low .low-percentage {
-            font-size: 14px;
-            font-weight: 600;
-            color: #EB7383;
-        }
+    /* pi chart */
+    #chart-container {
+        width: 240px;
+        height: 230px;
+        position: relative;
+    }
 
-        /* pi chart */
-        #chart-container {
-            width: 240px;
-            height: 230px;
-            position: relative;
-        }
+    #projectCategoryChart {
+        width: 400px;
+        height: 380px;
+    }
 
-        #projectCategoryChart {
-            width: 400px;
-            height: 380px;
-        }
+    #chart-container canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
 
-        #chart-container canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-        }
+    .center-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 14px;
+        font-weight: bold;
+        color: #666;
+        text-align: center;
+    }
 
-        .center-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 14px;
-            font-weight: bold;
-            color: #666;
-            text-align: center;
-        }
+    .legend-container {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+    }
 
-        .legend-container {
-            display: flex;
-            justify-content: space-between;
-            font-size: 14px;
-        }
+    .chart-heading h3 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 1rem;
+        font-weight: 600;
+    }
 
-        .chart-heading h3 {
-            margin-top: 0;
-            margin-bottom: 20px;
-            font-size: 1rem;
-            font-weight: 600;
-        }
+    .legend-container ul {
+        list-style: none;
+        padding: 0;
+    }
 
-        .legend-container ul {
-            list-style: none;
-            padding: 0;
-        }
+    .legend-container li {
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+    }
 
-        .legend-container li {
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-        }
+    .legend-container span {
+        width: 6px;
+        height: 6px;
+        margin-right: 8px;
+        display: inline-block;
+    }
 
-        .legend-container span {
-            width: 6px;
-            height: 6px;
-            margin-right: 8px;
-            display: inline-block;
-        }
+    /* graph bar css */
+    .analytics-container {
+        width: 100%;
+        padding: 10px 10px;
+        background-color: #fff;
+    }
 
-        /* graph bar css */
-        .analytics-container {
-            width: 100%;
-            padding: 10px 10px;
-            background-color: #fff;
-        }
+    .analytics-container .main-heading {
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.2rem;
+    }
 
-        .analytics-container .main-heading {
-            font-size: 1rem;
-            font-weight: 500;
-            line-height: 1.2rem;
-        }
+    .analytics-container .income-percentage-box {
+        display: inline-block;
+        background-color: #DEF3E6;
+        color: #7BC999;
+        padding: 0px 8px;
+        border-radius: 4px;
+    }
+    .analytics-container .percentage{
+        font-size: 12px;
+    }
 
-        .analytics-container .income-percentage-box {
-            display: inline-block;
-            background-color: #DEF3E6;
-            color: #7BC999;
-            padding: 0px 8px;
-            border-radius: 4px;
-        }
-        .analytics-container .percentage{
-            font-size: 12px;
-        }
+    .analytics-container .expenses-percentage-box {
+        display: inline-block;
+        background-color: #FBE1E1;
+        color: #EB7383;
+        padding: 0px 8px;
+        border-radius: 4px;
+    }
 
-        .analytics-container .expenses-percentage-box {
-            display: inline-block;
-            background-color: #FBE1E1;
-            color: #EB7383;
-            padding: 0px 8px;
-            border-radius: 4px;
-        }
+    .analytics-container .summary-box {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+    }
+    .analytics-container .summary-box .bottom-box-heading{
+        font-size: 12px;
+        color: #000000B2;
+    } 
 
-        .analytics-container .summary-box {
-            margin-top: 20px;
-            display: flex;
-            justify-content: center;
-            text-align: center;
-        }
-        .analytics-container .summary-box .bottom-box-heading{
-            font-size: 12px;
-            color: #000000B2;
-        } 
+    .analytics-container .summary-box .total-value {
+        font-size: 14px;
+        font-weight: 600;
+    }
 
-        .analytics-container .summary-box .total-value {
-            font-size: 14px;
-            font-weight: 600;
-        }
+    /* Recent ticket css  */
 
-        /* Recent ticket css  */
+    .ticket-container {
+        border: 1px solid #00000040;
+        border-radius: 5px;
+        background-color: #fff;
+    }
 
-        .ticket-container {
-            border: 1px solid #00000040;
-            border-radius: 5px;
-            background-color: #fff;
-        }
+    .ticket-container .header {
+        border-bottom: 1px solid #ddd;
+        padding: 12px;
+        font-size: 1.2rem;
+        text-align: center;
+    }
 
-        .ticket-container .header {
-            border-bottom: 1px solid #ddd;
-            padding: 12px;
-            font-size: 1.2rem;
-            text-align: center;
-        }
+    .task-container {
+        padding: 10px 20px 5px 36px;
+        border-bottom: 1px solid #ddd;
+    }
 
-        .task-container {
-            padding: 10px 20px 5px 36px;
-            border-bottom: 1px solid #ddd;
-        }
+    .task-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        align-items: center;
+    }
 
-        .task-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            align-items: center;
-        }
+    .task-header .task-left,
+    .task-middle,
+    .task-right {
+        font-size: 14px;
+    }
 
-        .task-header .task-left,
-        .task-middle,
-        .task-right {
-            font-size: 14px;
-        }
+    .task-header .task-id {
+        font-size: 14px;
+        color: #4D4D4D;
+    }
 
-        .task-header .task-id {
-            font-size: 14px;
-            color: #4D4D4D;
-        }
+    .task-header .task-right .task-date {
+        color: #4D4D4D;
+    }
 
-        .task-header .task-right .task-date {
-            color: #4D4D4D;
-        }
+    .task-body .task-title {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        align-items: center;
+    }
 
-        .task-body .task-title {
-            list-style: none;
-            padding: 0;
-            display: flex;
-            align-items: center;
-        }
+    .task-body .task-title .low-priority {
+        color: #73BD1B;
+        font-weight: 700;
+    }
+    .task-body .task-title .normal-priority {
+        color: #7D9AF0;
+        font-weight: 700;
+    }
+    .task-body .task-title .high-priority {
+        color: #FF8585;
+        font-weight: 700;
+    }
 
-        .task-body .task-title .low-priority {
-            color: #73BD1B;
-            font-weight: 700;
-        }
-        .task-body .task-title .normal-priority {
-            color: #7D9AF0;
-            font-weight: 700;
-        }
-        .task-body .task-title .high-priority {
-            color: #FF8585;
-            font-weight: 700;
-        }
+    .task-container .task-body .task-description {
+        color: #4D4D4D;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    
+    //calender 
+    .gaur-dashboard-header{
+    font-weight:600;
+    }
+    .gaur-dashboard-header .month-btn{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 20px;
+        border-radius: 8px;
+        gap: 10px;
+        font-size: 16px;
+        font-weight: 500;
+        border: 1px solid #0000001F;
+        background: transparent;
+    }
+    button:focus {
+    outline:none;
+    }
+    
+    /*month dropdown*/
+            .custom-dropdown {
+                    border-radius: 8px;
+            border: 1px solid #EFEFEF;
+            padding: 4px;
+                }
+            .dropdown-icon svg {
+                    margin-left: 10px;
+                    width: 14px;
+                    height: 16px;
+                }
 
-        .task-container .task-body .task-description {
-            color: #4D4D4D;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-        
-        //calender 
-        .gaur-dashboard-header{
-		font-weight:600;
-		}
-		.gaur-dashboard-header .month-btn{
-		    display: flex;
-		    justify-content: center;
-		    align-items: center;
-		    padding: 10px 20px;
-		    border-radius: 8px;
-		    gap: 10px;
-		    font-size: 16px;
-		    font-weight: 500;
-		    border: 1px solid #0000001F;
-		    background: transparent;
-		}
-		button:focus {
-		outline:none;
-		}
-		
-		/*month dropdown*/
-                .custom-dropdown {
-                     border-radius: 8px;
-			   border: 1px solid #EFEFEF;
-			   padding: 4px;
-                 }
-                .dropdown-icon svg {
-                     margin-left: 10px;
-                     width: 14px;
-                     height: 16px;
-                 }
+                .date-selector:focus {
+                    border-color: #aaa;
+                    outline: none;
+                }
 
-                 .date-selector:focus {
-                     border-color: #aaa;
-                      outline: none;
-                 }
+                .date-selector {
+                    border: none;
+                    padding: 6px 4px;
+                    width: 152px;
+                    background: #f8f9fa;
+                }
 
-                 .date-selector {
-                     border: none;
-                     padding: 6px 4px;
-                     width: 152px;
-                     background: #f8f9fa;
-                 }
-
-				 /* recent task svg */
-				 .ticket-container .ticket-body .recent-ticket-list{
-				      padding:40px;
-				 }
-				  .ticket-container .ticket-body .recent-ticket-list .empty-task-heading{
-                        color: #0000005e;
-					    font-size: 32px;
-					    font-weight: 600;
-                  }
-                  .ticket-container .ticket-body .recent-ticket-list span{
-                       font-size: 24px;
-                       color: #00000061;
-                  }
-				 
-				 /* category chart svg */
-				 .card-body .outer-line .category-main-heading{
-					    color: #0000005e;
-					    font-size: 26px;
-					    font-weight: 600;
-				 }
-				 .card-body .outer-line span{
-				       font-size: 18px;
-                       color: #00000061;
-				 }
-				 
-    </style>
-<body>
-    <section class="outer-main">
-        <div class="container-fluid mt-4">
+                /* recent task svg */
+                .ticket-container .ticket-body .recent-ticket-list{
+                    padding:40px;
+                }
+                .ticket-container .ticket-body .recent-ticket-list .empty-task-heading{
+                    color: #0000005e;
+                    font-size: 32px;
+                    font-weight: 600;
+                }
+                .ticket-container .ticket-body .recent-ticket-list span{
+                    font-size: 24px;
+                    color: #00000061;
+                }
+                
+                /* category chart svg */
+                .card-body .outer-line .category-main-heading{
+                    color: #0000005e;
+                    font-size: 26px;
+                    font-weight: 600;
+                }
+                .card-body .outer-line span{
+                    font-size: 18px;
+                    color: #00000061;
+                }
+</style>
+<section class="outer-main">
+    <div class="form-content">
+        <div class="container-fluid">
             <div class="row">
                 <div class="col-md-12">
                     <div class="gaur-dashboard-header">
                         <p class="mb-0 dashboard-title">Dashboard</p>
-                      <!--   <button class="month-btn">
+                        <!--   <button class="month-btn">
                             <span>
                                 <svg width="14" height="15" viewBox="0 0 14 15" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -380,29 +370,26 @@
                             </span>
                         </button> -->
                         <div class="dropdown">
-                           <span class="dropdown-icon">
-                               <div class="custom-dropdown">
-                                   <svg width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                       xmlns="http://www.w3.org/2000/svg">
-                                       <path
-                                           d="M13.375 5.375H0.625M10.5417 1.125V2.54167M3.45833 1.125V2.54167M11.25 7.5H9.83333M7.70833 7.5H6.29167M4.16667 7.5H2.75M11.25 9.625H9.83333M7.70833 9.625H6.29167M4.16667 9.625H2.75M11.25 11.75H9.83333M7.70833 11.75H6.29167M4.16667 11.75H2.75M11.1083 13.875H2.89167C2.09826 13.875 1.70152 13.875 1.3985 13.7206C1.13195 13.5848 0.915205 13.368 0.779417 13.1015C0.625001 12.7985 0.625 12.4017 0.625 11.6083V4.80833C0.625 4.01492 0.625001 3.61822 0.779417 3.31518C0.915205 3.04861 1.13195 2.83189 1.3985 2.69608C1.70152 2.54167 2.09826 2.54167 2.89167 2.54167H11.1083C11.9017 2.54167 12.2984 2.54167 12.6015 2.69608C12.8681 2.83189 13.0848 3.04861 13.2206 3.31518C13.375 3.61822 13.375 4.01492 13.375 4.80833V11.6083C13.375 12.4017 13.375 12.7985 13.2206 13.1015C13.0848 13.368 12.8681 13.5848 12.6015 13.7206C12.2984 13.875 11.9017 13.875 11.1083 13.875Z"
-                                           stroke="black" stroke-linecap="round" />
-                                   </svg>
-                                   
-                               <select id="status" class="date-selector">
-								    <option value="" selected disabled>Please Select</option>
-								    <option value="this_month">This Month</option>
-								    <option value="last_month">Last Month</option>
-								    <option value="last_three_months">Last Three Months</option>
-								    <option value="last_Six_months">Last Six Months</option>
-								    <option value="last_One_Year">Last One Year</option>
-								</select>
-
-                                   
-                               </div>
-
-                           </span>
-                       </div>
+                            <span class="dropdown-icon">
+                                <div class="custom-dropdown">
+                                    <svg width="14" height="15" viewBox="0 0 14 15" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M13.375 5.375H0.625M10.5417 1.125V2.54167M3.45833 1.125V2.54167M11.25 7.5H9.83333M7.70833 7.5H6.29167M4.16667 7.5H2.75M11.25 9.625H9.83333M7.70833 9.625H6.29167M4.16667 9.625H2.75M11.25 11.75H9.83333M7.70833 11.75H6.29167M4.16667 11.75H2.75M11.1083 13.875H2.89167C2.09826 13.875 1.70152 13.875 1.3985 13.7206C1.13195 13.5848 0.915205 13.368 0.779417 13.1015C0.625001 12.7985 0.625 12.4017 0.625 11.6083V4.80833C0.625 4.01492 0.625001 3.61822 0.779417 3.31518C0.915205 3.04861 1.13195 2.83189 1.3985 2.69608C1.70152 2.54167 2.09826 2.54167 2.89167 2.54167H11.1083C11.9017 2.54167 12.2984 2.54167 12.6015 2.69608C12.8681 2.83189 13.0848 3.04861 13.2206 3.31518C13.375 3.61822 13.375 4.01492 13.375 4.80833V11.6083C13.375 12.4017 13.375 12.7985 13.2206 13.1015C13.0848 13.368 12.8681 13.5848 12.6015 13.7206C12.2984 13.875 11.9017 13.875 11.1083 13.875Z"
+                                            stroke="black" stroke-linecap="round" />
+                                    </svg>
+                                    
+	                                <select id="status" class="date-selector">
+	                                    <option value="" selected disabled>Please Select</option>
+	                                    <option value="this_month">This Month</option>
+	                                    <option value="last_month">Last Month</option>
+	                                    <option value="last_three_months">Last Three Months</option>
+	                                    <option value="last_Six_months">Last Six Months</option>
+	                                    <option value="last_One_Year">Last One Year</option>
+	                                </select>
+                                </div>
+                            </span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-3 mt-4">
@@ -423,7 +410,6 @@
                                         </linearGradient>
                                     </defs>
                                 </svg>
-
                             </div>
                             <div class="right">
                                 <div>
@@ -447,7 +433,6 @@
                     <div class="custom-card">
                         <div class="main-box">
                             <div class="left">
-
                                 <svg width="37" height="33" viewBox="0 0 37 33" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <rect width="37" height="33" rx="4" fill="#F2F1F9" />
@@ -485,7 +470,6 @@
                     <div class="custom-card">
                         <div class="main-box">
                             <div class="left">
-
                                 <svg width="37" height="33" viewBox="0 0 37 33" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <rect width="37" height="33" rx="4" fill="#F2F1F9" />
@@ -562,7 +546,6 @@
                     <div class="custom-card">
                         <div class="main-box">
                             <div class="left">
-
                                 <svg width="37" height="33" viewBox="0 0 37 33" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <rect width="37" height="33" rx="4" fill="#F2F1F9" />
@@ -638,7 +621,6 @@
                     <div class="custom-card">
                         <div class="main-box">
                             <div class="left">
-
                                 <svg width="37" height="33" viewBox="0 0 37 33" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <rect width="37" height="33" rx="4" fill="#F1F1F7" />
@@ -763,9 +745,9 @@
                                         <div class="col-md-6">
                                             <p class="bottom-box-heading mb-0">Income</p>
                                             <span>
-												<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
-												  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"></path>
-												</svg>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+                                                    <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"></path>
+                                                </svg>
                                             </span>
                                             <span class="total-value">100000</span>
                                             <div class="income-percentage-box">
@@ -780,9 +762,9 @@
                                         <div class="col-md-6">
                                             <p class="bottom-box-heading mb-0">Expenses</p>
                                             <span>
-												<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
-												  <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"></path>
-												</svg>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" class="bi bi-currency-rupee" viewBox="0 0 16 16">
+                                                    <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"></path>
+                                                </svg>
                                             </span>
                                             <span class="total-value">500000</span>
                                             <div class="expenses-percentage-box">
@@ -802,134 +784,134 @@
                     </div>
                 </div>                
                 <div class="col-md-6 mt-4">
-				    <div class="ticket-container">
-				        <div class="header">
-				            <p class="mb-0"><strong>Recent Tickets</strong></p>
-				        </div>
-				         <div class="ticket-body"></div>
-				    </div>
-				</div>
+                    <div class="ticket-container">
+                        <div class="header">
+                            <p class="mb-0"><strong>Recent Tickets</strong></p>
+                        </div>
+                            <div class="ticket-body"></div>
+                    </div>
+                </div>
                 
             </div>
-    </section>
-</body>
-   
-    <script>
+        </div>
+    </div>
+</section> 
+<script>
 
-        // Pie Chart Data
+    // Pie Chart Data
 /*         var ctx = document.getElementById('projectCategoryChart').getContext('2d');
-        var data = {
-            labels: [
-                'Residential',
-                'Premium',
-                'Commercial',
-                'Retail',
-                'Town Ship',
-                'Luxury'
+    var data = {
+        labels: [
+            'Residential',
+            'Premium',
+            'Commercial',
+            'Retail',
+            'Town Ship',
+            'Luxury'
+        ],
+        datasets: [{
+            data: [20, 15, 20, 20, 15, 15], 
+    
+            backgroundColor: [
+                '#F6F6F6', // Residential - Light Grey
+                '#FFAE4C', // Premium - Orange
+                '#262262', // Commercial - Navy Blue
+                '#BD1BBA', // Retail - Red
+                '#4C76FF', // Town Ship - Purple
+                '#73BD1B'  // Luxury - Green
             ],
-            datasets: [{
-               data: [20, 15, 20, 20, 15, 15], 
-      
-                backgroundColor: [
-                    '#F6F6F6', // Residential - Light Grey
-                    '#FFAE4C', // Premium - Orange
-                    '#262262', // Commercial - Navy Blue
-                    '#BD1BBA', // Retail - Red
-                    '#4C76FF', // Town Ship - Purple
-                    '#73BD1B'  // Luxury - Green
-                ],
-                borderWidth: 1,
-                hoverOffset: 22
-            }]
-        };
- */
-        // Chart Configuration
-        
-                var data = {
-            labels: [
-                'Residential',
-                'Premium',
-                'Commercial',
-                'Retail',
-                'Town Ship',
-                'Luxury'
+            borderWidth: 1,
+            hoverOffset: 22
+        }]
+    };
+*/
+    // Chart Configuration
+    
+            var data = {
+        labels: [
+            'Residential',
+            'Premium',
+            'Commercial',
+            'Retail',
+            'Town Ship',
+            'Luxury'
+        ],
+        datasets: [{
+            data: [20, 15, 20, 20, 15, 15], 
+    
+            backgroundColor: [
+                '#F6F6F6', // Residential - Light Grey
+                '#FFAE4C', // Premium - Orange
+                '#262262', // Commercial - Navy Blue
+                '#BD1BBA', // Retail - Red
+                '#4C76FF', // Town Ship - Purple
+                '#73BD1B'  // Luxury - Green
             ],
-            datasets: [{
-               data: [20, 15, 20, 20, 15, 15], 
-      
-                backgroundColor: [
-                    '#F6F6F6', // Residential - Light Grey
-                    '#FFAE4C', // Premium - Orange
-                    '#262262', // Commercial - Navy Blue
-                    '#BD1BBA', // Retail - Red
-                    '#4C76FF', // Town Ship - Purple
-                    '#73BD1B'  // Luxury - Green
-                ],
-                borderWidth: 1,
-                hoverOffset: 22
-            }]
-        };
- 
-        var config = {
-            type: 'doughnut',
-            data: data,
-            options: {
-                cutout: '60%', // Cutout to create inner circle
-                plugins: {
-                    legend: {
-                        display: false
-                    },
-                    tooltip: {
-                        enabled: true
-                    }
+            borderWidth: 1,
+            hoverOffset: 22
+        }]
+    };
+
+    var config = {
+        type: 'doughnut',
+        data: data,
+        options: {
+            cutout: '60%', // Cutout to create inner circle
+            plugins: {
+                legend: {
+                    display: false
                 },
-                responsive: true,
-                maintainAspectRatio: false
-            }
-        };
-
-        var projectCategoryChart = new Chart(ctx, config);
-
-
-        // sales chart bar
-        var ctx = document.getElementById('salesChart').getContext('2d');
-
-        var salesChart = new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: ['Mar 31', 'Apr 01', 'Apr 02', 'Apr 03', 'Apr 04', 'Apr 05', 'Apr 06', 'Apr 07', 'Apr 08', 'Apr 09', 'Apr 10'],
-                datasets: [{
-                    label: 'Sales',
-                    data: [88, 90, 89, 85, 82, 84, 86, 89, 91, 94, 99],
-                    backgroundColor: '#66b3ff',
-                    borderWidth: 1,
-                    borderRadius: 5,
-                }]
+                tooltip: {
+                    enabled: true
+                }
             },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    };
+
+    var projectCategoryChart = new Chart(ctx, config);
+
+
+    // sales chart bar
+    var ctx = document.getElementById('salesChart').getContext('2d');
+
+    var salesChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Mar 31', 'Apr 01', 'Apr 02', 'Apr 03', 'Apr 04', 'Apr 05', 'Apr 06', 'Apr 07', 'Apr 08', 'Apr 09', 'Apr 10'],
+            datasets: [{
+                label: 'Sales',
+                data: [88, 90, 89, 85, 82, 84, 86, 89, 91, 94, 99],
+                backgroundColor: '#66b3ff',
+                borderWidth: 1,
+                borderRadius: 5,
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    grid: {
                         display: false
                     }
                 },
-                scales: {
-                    x: {
-                        grid: {
-                            display: false
-                        }
-                    },
-                    y: {
-                        beginAtZero: false,
-                        min: 82,
-                        max: 102,
-                        grid: {
-                            color: '#f1f1f1'
-                        }
+                y: {
+                    beginAtZero: false,
+                    min: 82,
+                    max: 102,
+                    grid: {
+                        color: '#f1f1f1'
                     }
                 }
             }
-        });
-        
-      
-        </script>
+        }
+    });
+    
+    
+</script>
