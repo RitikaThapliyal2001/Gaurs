@@ -124,10 +124,6 @@
 					</div>
 				</div>
 			</div>
-		</div>
-	</div>
-	<div class="form-content">
-		<div class="container-fluid">
 			<div class="user-table data-table-box">
 				<table id="user-list-table" class="dt-table display"
 					style="width: 100%">
