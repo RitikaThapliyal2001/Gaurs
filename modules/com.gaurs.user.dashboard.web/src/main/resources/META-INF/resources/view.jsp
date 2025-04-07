@@ -322,7 +322,7 @@
 									stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
 
-							<span class="percentage ml-2">4.42%</span></small>
+							<span class="percentage ml-2">44.42%</span></small>
 					</div>
 				</div>
 			</div>
