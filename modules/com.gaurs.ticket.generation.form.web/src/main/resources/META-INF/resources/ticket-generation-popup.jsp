@@ -1,3 +1,4 @@
+<% if(friendlyURL.equals("ticket-generation")) { %>
 <div class="gaurs-popup" id="successPopup">
     <div class="gaurs-popup-content">
         <div class="gaurs-popup-icon">
@@ -21,3 +22,4 @@
         <button type="button" class="gaurs-popup-button" id="closePopup"><liferay-ui:message key="Close" /></button>
     </div>
 </div>
+<%}%>
