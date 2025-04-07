@@ -14,6 +14,11 @@
         font-weight: var(--font-weight-normal);
         color: var(--danger);
     }
+    .success-text{
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-normal);
+        color: var(--gray-800);
+    }
     .form-control{
         background: transparent;
         border: 1px solid var(--gray-500);
@@ -22,6 +27,8 @@
         padding-left: 0.45rem;
         font-size: var(--font-size-sm);
         color: var(--gray-800);
+    }
+    input, select{
         height: 2.8rem;
     }
     .select-wrapper::after {
@@ -78,8 +85,8 @@ input:-internal-autofill-selected{
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-semi-bold);
     margin-top: 1rem;
-    width: 423px;
-    height: 47px;
+    width: 100%;
+    padding: 10px;
 }
 .captcha-img{
 	height: 2.5rem;
