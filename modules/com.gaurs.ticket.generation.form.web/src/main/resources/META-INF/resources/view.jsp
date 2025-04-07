@@ -316,11 +316,15 @@
         <label for="department"><liferay-ui:message key="Department" /></label>
         <select id="department" class="gaurs-input" required>
             <option value="" disabled selected><liferay-ui:message key="Please Select Department" /></option>
-            <option value="HR">HR</option>
-            <option value="IT">IT</option>
-            <option value="Finance"><liferay-ui:message key="finance" /></option>
-            <option value="Marketing"><liferay-ui:message key="marketing" /></option>
-            <option value="Sales"><liferay-ui:message key="sales" /></option>
+            <option value="MEP">MEP</option>
+            <option value="Interior">Interior</option>
+            <option value="Transportation">Transportation</option>
+            <option value="Facade Consultation">Facade Consultation</option>
+            <option value="Lighting Design">Lighting Design</option>
+            <option value="Swimming pool and Water">Swimming pool and Water</option>
+            <option value="Structure">Structure</option>
+            <option value="Architecture">Architecture</option>
+            <option value="Others">Others</option>
         </select>
     </div>
 
@@ -334,68 +338,12 @@
         </small>
     </div>
     
-    <button type="submit" class="gaurs-button"><liferay-ui:message key="Submit Ticket" /></button>
+    <button type="button" class="gaurs-button" onclick="requestToTicket();"><liferay-ui:message key="Submit Ticket" /></button>
 
     <div class="gaurs-link">
         <a href="/group/guest/login"><liferay-ui:message key="Back to Login" /></a>
     </div>
 </form>
-
-
-<div class="gaurs-popup" id="successPopup">
-    <div class="gaurs-popup-content">
-        <div class="gaurs-popup-icon">
-            <i class="fas fa-check-circle"></i>
-        </div>
-        <h3 class="gaurs-popup-title"><liferay-ui:message key="Ticket Submitted Successfully!" /></h3>
-        <p class="gaurs-popup-message"><liferay-ui:message key="Your ticket has been submitted successfully. We'll get back to you soon." /></p>
-        
-        <div class="popup-details">
-            <div class="popup-item">
-                <span>Name of Applicant:</span> <span id="applicant_name"></span>
-            </div>
-            <div class="popup-item">
-                <span>Name of Department:</span> <span id="department_name"></span>
-            </div>
-            <div class="popup-item">
-                <span>Reference Number:</span> <span id="reference_number"></span>
-            </div>
-        </div>
-        
-        <button type="button" class="gaurs-popup-button" id="closePopup"><liferay-ui:message key="Close" /></button>
-    </div>
-</div>
-
-<script>
-$(document).ready(function() {
-    $('#ticketTitle').on('input', function() {
-        var maxLength = 255;
-        var currentLength = $(this).val().length;
-        var remaining = maxLength - currentLength;
-        $('#charCount').text(remaining);
-        
-        if (remaining < 0) {
-            $(this).val($(this).val().substring(0, maxLength));
-            $('#charCount').text(0);
-        }
-    });
-
-    $('#ticketForm').on('submit', function(e) {
-        if ($('#ticketTitle').val().length > 255) {
-            alert('Ticket title must be 255 characters or less');
-            return false;
-        }
-        
-        e.preventDefault();
-        $('#successPopup').addClass('show');
-    });
-    
-    $('#closePopup').on('click', function() {
-        $('#successPopup').removeClass('show');
-    });
-});
-</script>
-
 
 <% } %>
 
