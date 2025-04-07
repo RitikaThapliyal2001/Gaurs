@@ -546,9 +546,9 @@
 			</div>
 
 			<div class="col-md-12">
-				<div class="card shadow-sm dash-section mt-4">
+				<div class="card shadow-sm dash-section">
 				 <div>
-					<div class="mt-2">
+					<div>
 						<h2 class="table-title">Task Table</h2>
 					</div>
 					<div class="task-table">

@@ -776,7 +776,7 @@
                                 appearance: none !important;
                                 padding-right: 9px;
                                 text-align: right;
-                                width: 112px;
+                                width: 125px;
                                 position: relative;
                                 top: 1px;
                                 height:23px;
