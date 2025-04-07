@@ -80,7 +80,6 @@ padding: 2rem;
 <script>
 
 function saveDataOfProjectCreationAdditionalDetail(){
-	debugger;
     var apartmentType = $("#apartment-type").val();
     var location = $("#location").val();
     var totalNumberOfUnits = $("#total-number-of-units").val();

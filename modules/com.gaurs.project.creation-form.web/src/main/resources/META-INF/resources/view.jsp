@@ -1,6 +1,6 @@
 <%@ include file="/init.jsp" %>
 <%@ include file="/creation-wizard.jsp" %>
-<%@ include file="/user-details.jsp"%>
+<%@ include file="/project-details.jsp"%>
 <%
     String friendlyURL = themeDisplay.getLayout().getFriendlyURL();
 %>
