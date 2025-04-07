@@ -12,20 +12,23 @@
       ticketGeneration();
    }
   function ticketGeneration() {
-      var applicantName = $("#appName").val().trim();
-      var departmentName = $("#departmentName").val().trim();
-      var description = $("#description").val().trim();
+      var applicantName = $("#name").val().trim();
+      var emailTicket = $("#emailTicket").val().trim();
+      var departmentName = $("#department").val();
+      var description = $("#ticketTitle").val().trim();
       var referenceNumber = $("#reference_number").val().trim();
-
-      if (applicantName === "" || departmentName === "" || description === "") {
+      
+      if (applicantName === "" || departmentName === "" || description === "" || emailTicket==="") {
           alert("Please fill all required fields.");
           return;
       }
+   
       $.ajax({
           type: "POST",
           url: "${ticketGenerationAppUrl}",
           data: {
               "<portlet:namespace/>applicantName": applicantName,
+              "<portlet:namespace/>emailTicket": emailTicket,
               "<portlet:namespace/>departmentName": departmentName,
               "<portlet:namespace/>description": description,
               "<portlet:namespace/>referenceNumber": referenceNumber,
@@ -36,26 +39,42 @@
               var nameofDepartment = parsedData.departmentName;
               var reference_Number = parsedData.referenceNumber;
               var nameofApplicant = parsedData.applicantName;
-              $("#applicant_name").text(nameofApplicant);
-              $("#department_name").text(nameofDepartment);
-              $("#reference_number").text(reference_Number);
+              $(".popup-item #applicant_name").text(nameofApplicant);
+              $(".popup-item #department_name").text(nameofDepartment);
+              $(".popup-item #reference_number").text(reference_Number);
+             
+              $('#successPopup').addClass('show');
 
-              $("#popupOverlay").fadeIn();
               resetFields();
           },
           error: function (data) { },
       });
   }
   
-	  function closePopup() {
-	      $("#popupOverlay").fadeOut();
-	  }
 	  function resetFields() {
-	      $("#appName").val('');
-	      $("#departmentName").val('');
-	      $("#description").val('');
-	      $("#reference_number").val('');
+	      $("#name").val('');
+	      $("#emailTicket").val('');
+	      $("#department").val('');
+	      $("#ticketTitle").val('');
 	  }
+	  
+	  $(document).on('click', '#closePopup', function() {
+		    $('#successPopup').removeClass('show');
+		});
+	  
+	  $(document).on('input', '#ticketTitle', function() {
+		    var maxLength = 255;
+		    var currentLength = $(this).val().length;
+		    var remaining = maxLength - currentLength;
+		    $('#charCount').text(remaining);
+
+		    if (remaining < 0) {
+		        $(this).val($(this).val().substring(0, maxLength));
+		        $('#charCount').text(0);
+		    }
+		});
+
+
 	
  </script>
 

@@ -32,6 +32,7 @@ public class TicketGenerationResourceCommand implements MVCResourceCommand{
 			throws PortletException {
 			
 		String applicantName = ParamUtil.getString(resourceRequest, "applicantName");
+		String emailTicket = ParamUtil.getString(resourceRequest, "emailTicket");
 		String departmentName = ParamUtil.getString(resourceRequest, "departmentName");
 		String description = ParamUtil.getString(resourceRequest, "description");
 		String referenceNumber = ParamUtil.getString(resourceRequest, "referenceNumber");
@@ -45,6 +46,7 @@ public class TicketGenerationResourceCommand implements MVCResourceCommand{
 		
 		  JSONObject apiRequestJSON = JSONFactoryUtil.createJSONObject();
           apiRequestJSON.put("nameOfApplicant", applicantName);
+          apiRequestJSON.put("emailTicket", emailTicket);
           apiRequestJSON.put("departmentName", departmentName);
           apiRequestJSON.put("description", description);
           apiRequestJSON.put("referenceNumber", referenceNumber);
@@ -53,7 +55,7 @@ public class TicketGenerationResourceCommand implements MVCResourceCommand{
           apiRequestJSON.put("createdDate", formattedDate);
          
           String result=null;
-        result= commonUtilService.postApi(apiRequestJSON,resourceRequest,commonUtilService.constantsUtil("Ticket"));
+          result= commonUtilService.postApi(apiRequestJSON,resourceRequest,commonUtilService.constantsUtil("Ticket"));
         
         JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
         if(result.contains("Success")) {
