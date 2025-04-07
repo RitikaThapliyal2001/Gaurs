@@ -1,5 +1,10 @@
 .form-content{
 	padding: 1rem;
+    .dashboard-title{
+        font-weight: var(--font-weight-normal);
+        font-size: var(--font-size-base);
+        color: var(--black);
+    }
 }
 .form-group{
 	padding: 0 1rem 0 0;
@@ -21,6 +26,7 @@
     }
     .form-control{
         background: transparent;
+        background-color: var(--white);
         border: 1px solid var(--gray-500);
         border-radius: 8px;
         font-weight: 500;
@@ -69,6 +75,7 @@
 }
 .form-control.focus, .form-control:focus-visible, select.form-control:focus-visible{
 	background: transparent;
+    background-color: var(--white);
     border: 1px solid var(--gray-500);
     box-shadow: none;
 }
@@ -97,6 +104,7 @@ input:-internal-autofill-selected{
 .modal{
     .modal-content{
         border-radius: 0;
+        background-color: #f8f9fa;
     }
     .modal-header, .modal-body, .modal-footer{
         border:none;

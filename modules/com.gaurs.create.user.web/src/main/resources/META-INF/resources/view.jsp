@@ -13,7 +13,7 @@
 
 <section class="user-management">
 	<div class="form-content">
-		<div class="container">
+		<div class="container-fluid">
 			<div class="row">
 				<div class="col-md-4">
 					<div class="form-group">
@@ -30,7 +30,7 @@
 					</div>
 				</div>
 				<div class="col-md-4">
-					<div class="form-group">
+					<div class="form-group pr-0">
 						<label for="product-name">Email Address</label>
 						<input type="text" class="form-control" placeholder="brooklynSimmons@example.com" id="email" name="email" required> 
 						<span id="email-validation" class="hide error-text"></span>
@@ -60,7 +60,7 @@
 					</div>
 				</div>
 				<div class="col-md-4">
-		             <div class="form-group"><label for="consultant">Type of Consultant</label>
+		             <div class="form-group pr-0"><label for="consultant">Type of Consultant</label>
 			              <div class="consultant-box select-wrapper">
 			              	<select class="form-control select2" id="consultant" name="consultant" required="">
 								<option selected disabled>Select Consultant</option>
@@ -118,35 +118,35 @@
 					</div>
 				</div>
 	            <div class="col-md-4">
-					<div class="form-group  mt-2 pt-2">
+					<div class="form-group  mt-2 pt-2 pr-0">
 						<button class="submit-btn" id="submit-btn"
 						onclick="validatingCaptcha()">Submit</button>
 					</div>
 				</div>
 			</div>
+			<div class="user-table data-table-box">
+				<table id="user-list-table" class="dt-table display"
+					style="width: 100%">
+					<thead>
+						<tr>
+							<th>Sr. No.</th>
+							<th>Name</th>
+							<th>Email</th>
+							<th>Roles</th>
+							<th>Department</th>
+							<th>Type of Consultant</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody id="user-list">
+						<!-- Dynamic content goes here -->
+					</tbody>
+				</table>
+		
+				<input type="hidden" id="captchaToken" name="captchaToken" />
+			</div>	
 		</div>
 	</div>
-	<div class="user-table data-table-box">
-		<table id="user-list-table" class="dt-table display"
-			style="width: 100%">
-			<thead>
-				<tr>
-					<th>Sr. No.</th>
-					<th>Name</th>
-					<th>Email</th>
-					<th>Roles</th>
-					<th>Department</th>
-					<th>Type of Consultant</th>
-					<th>Actions</th>
-				</tr>
-			</thead>
-			<tbody id="user-list">
-				<!-- Dynamic content goes here -->
-			</tbody>
-		</table>
-
-		<input type="hidden" id="captchaToken" name="captchaToken" />
-	</div>	
 </section>
 <!-- DataTables CDN -->
 <script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
@@ -392,8 +392,8 @@ function gettingUserList() {
 		            user.name,
 		            user.email,
 		            roles,
-		            user.department || "",
-		            user.department || "",
+		            user.department || "Not Available",
+		            user.conTypeVal || "Not Available",
 		            '<div class="dt-actions">' +
                     '<button class="dt-action-btn edit" onclick="editRow(this, ' + user.userId + ')"><i class="fas fa-edit"></i></button>' +
                     '<button class="dt-action-btn delete" onclick="deleteRow(this, ' + user.userId + ')"><i class="fas fa-trash"></i></button>' +

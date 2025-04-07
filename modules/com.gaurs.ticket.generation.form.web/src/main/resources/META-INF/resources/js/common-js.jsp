@@ -8,9 +8,17 @@
 <% if(friendlyURL.equals("ticket-generation")){ %>   
 
 <script>
-  function requestToTicket() {
-      ticketGeneration();
-   }
+ 
+	$(document).on('submit', '#ticketForm', function(event) {
+	    event.preventDefault();
+	 
+	    if (!this.checkValidity()) {
+	        return;
+	    }
+	 
+	    ticketGeneration();
+	});
+
   function ticketGeneration() {
       var applicantName = $("#name").val().trim();
       var emailTicket = $("#emailTicket").val().trim();
@@ -18,11 +26,6 @@
       var description = $("#ticketTitle").val().trim();
       var referenceNumber = $("#reference_number").val().trim();
       
-      if (applicantName === "" || departmentName === "" || description === "" || emailTicket==="") {
-          alert("Please fill all required fields.");
-          return;
-      }
-   
       $.ajax({
           type: "POST",
           url: "${ticketGenerationAppUrl}",
@@ -206,7 +209,7 @@
                  totalPages = parsedData.totalPages;  // Set the total pages from the backend
 
                  $("#entryCount").empty();
-                 $("#entryCount").html("<p>Showing " + startEntry + " to " + endEntry + " of " + totalEntries + " entries</p>");
+                 $("#entryCount").html("<p class='dt-info px-0'>Showing " + startEntry + " to " + endEntry + " of " + totalEntries + " entries</p>");
 
                  // Display pagination controls
                  updatePaginationControls();
@@ -365,7 +368,7 @@
                  totalPages2 = parsedData.totalPages;  // Set the total pages from the backend
 
                  $("#entryCount").empty();
-                 $("#entryCount").html("<p>Showing " + startEntry + " to " + endEntry + " of " + totalEntries + " entries</p>");
+                 $("#entryCount").html("<p class='dt-info px-0'>Showing " + startEntry + " to " + endEntry + " of " + totalEntries + " entries</p>");
 
                  // Display pagination controls
                  updatePaginationControls2();
@@ -382,7 +385,7 @@
          if (currentPage2 > 1) {
              let newPageCount = currentPage2 - 1;
              var prevButton = $(
-                `<button>
+                `<button class="dt-paging-button mr-0">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M15 18l-6-6 6-6"></path>
                 </svg>
@@ -400,7 +403,7 @@
          if (currentPage2 < totalPages2) {
              let newPageCount = currentPage2 + 1;
              var nextButton = $(
-                `<button>
+                `<button class="dt-paging-button mr-0">
                 Next
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 18l6-6-6-6"></path>
@@ -427,7 +430,7 @@
     if (currentPage > 1) {
         let newPageCount = currentPage - 1;
         var prevButton = $(
-            `<button>
+            `<button class="dt-paging-button mr-0">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M15 18l-6-6 6-6"></path>
                 </svg>
@@ -444,7 +447,7 @@
     if (currentPage < totalPages) {
         let newPageCount = currentPage + 1;
         var nextButton = $(
-            `<button>
+            `<button class="dt-paging-button mr-0">
                 Next
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 18l6-6-6-6"></path>
@@ -629,7 +632,7 @@
                  totalPages1 = parsedData.totalPages;  // Set the total pages from the backend
 
                  $("#entryCount").empty();
-                 $("#entryCount").html("<p>Showing " + startEntry + " to " + endEntry + " of " + totalEntries + " entries</p>");
+                 $("#entryCount").html("<p class='dt-info px-0'>Showing " + startEntry + " to " + endEntry + " of " + totalEntries + " entries</p>");
                  // Display pagination controls
                  updatePaginationControls1();
              },
@@ -647,7 +650,7 @@
          if (currentPage1 > 1) {
          	let newPageCount1 = currentPage1 - 1;
              var prevButton = $(
-                `<button>
+                `<button class="dt-paging-button mr-0">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M15 18l-6-6 6-6"></path>
                 </svg>
@@ -665,7 +668,7 @@
          if (currentPage1 < totalPages1) {
          	let newPageCount1 = currentPage1 + 1;
              var nextButton = $(
-                `<button>
+                `<button class="dt-paging-button mr-0">
                 Next
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 18l6-6-6-6"></path>

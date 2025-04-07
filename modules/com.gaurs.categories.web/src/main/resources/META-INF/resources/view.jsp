@@ -10,7 +10,7 @@
 <script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
 <section class="project-category">
 	<div class="form-content">
-		<div class="container">
+		<div class="container-fluid">
 			<div class="row">
 				<div class="col-md-4">
 					<div class="form-group">
@@ -29,168 +29,35 @@
 					</div>
 				</div>
 				<div class="col-md-4">
-					<div class="form-group  mt-2 pt-2">
+					<div class="form-group  mt-2 pt-2 pr-0">
 						<button class="submit-btn" id="addButton"
 						onclick="categoryAdd()">Add Category</button>
 					</div>
 				</div>
 			</div>
 		</div>
-	</div>
-	<div class="user-table data-table-box">
-		<table id="dataTable" class="dt-table display">
-	        <thead>
-	            <tr>
-	                <th>Sr. No.</th>
-	                <th>Category</th>
-	                <th>Description</th>
-	                <th>Total Projects</th>
-	                <th>Created Date</th>
-	                <th>Status</th>
-	                <th>Actions</th>
-	            </tr>
-	        </thead>
-	        <tbody id="dataTableList">
-				<!-- Dynamic content goes here -->
-			</tbody>
-	    </table>
+		<div class="container-fluid">
+			<div class="user-table data-table-box">
+				<table id="dataTable" class="dt-table display">
+			        <thead>
+			            <tr>
+			                <th>Sr. No.</th>
+			                <th>Category</th>
+			                <th>Description</th>
+			                <th>Total Projects</th>
+			                <th>Created Date</th>
+			                <th>Status</th>
+			                <th>Actions</th>
+			            </tr>
+			        </thead>
+			        <tbody id="dataTableList">
+						<!-- Dynamic content goes here -->
+					</tbody>
+			    </table>
+			</div>
+		</div>
 	</div>
 </section>
-<!-- Delete modal -->
-<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true" style="display: none;">
-	<div class="modal-dialog modal-lg">
-		<div class="modal-content">
-			<div class="modal-header">
-				<img src="<%=themeDisplay.getCompanyLogo() %>" alt="Logo" height="48" width="120">
-				<button type="button" class="close" data-dismiss="modal"
-					aria-label="Close">
-					<span aria-hidden="true">&times;</span>
-				</button>
-			</div>
-			<div class="modal-body">
-				<div class="row">
-					<div class="col-md-12">
-						<div class="form-group">
-							<label for="edit-first-name">Category</label>
-							<input type="text" class="form-control" placeholder="Category" id="editTitle" name="editTitle">
-						</div>
-					</div>
-					<div class="col-md-12">
-						<div class="form-group">
-							<label for="edit-first-name">Description</label>
-							<textarea class="form-control" id="editDescription" name="description" placeholder="Description..."></textarea>
-						</div>
-					</div>
-					<div class="col-md-12">
-		             <div class="form-group"><label for="consultant">Status</label>
-			              <div class="select-wrapper">
-			              	<select class="form-control select2" id="editStatus" name="editStatus">
-								<option selected disabled>Select Status</option>
-								<option value="Active">Active</option>
-                            	<option value="Inactive">Inactive</option>
-							</select>  
-			              </div> 
-	             	</div>
-	            </div>
-				</div>
-			</div>
-			<div class="modal-footer">
-				<button type="button" class="btn close-btn hidePopup" data-bs-dismiss="modal">Cancel</button>
-				<button type="button" class="btn update-btn hidePopup" onclick="saveEditButton()">Update</button>
-			</div>
-		</div>
-	</div>
-</div>
-<!-- Delete modal -->
-<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteUserModalLabel" aria-hidden="true" style="display: none;">
-	<div class="modal-dialog modal-lg">
-		<div class="modal-content">
-			<div class="modal-header">
-				<img src="<%=themeDisplay.getCompanyLogo() %>" alt="Logo" height="48" width="120">
-				<button type="button" class="close" data-dismiss="modal"
-					aria-label="Close">
-					<span aria-hidden="true">&times;</span>
-				</button>
-			</div>
-			<div class="modal-body">
-				<div class="form-content">
-					<div class="row">
-						<div class="col-md-12">
-							 <h3>Confirm Deletion</h3>
-						</div>
-						<div class="col-md-12">
-							 <p>Are you sure you want to delete this category? All projects within it will also be deleted. This action cannot be undone.</p>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="modal-footer">
-				<button type="button" class="btn close-btn hidePopup" data-bs-dismiss="modal">Cancel</button>
-				<button type="button" class="btn update-btn hidePopup" id="confirmDeleteButton">Delete</button>
-			</div>
-		</div>
-	</div>
-</div>
-
-<div id="editModal" class="dt-modal-overlay">
-    <div class="dt-modal-dialog">
-        <div class="dt-modal-content">
-            <div class="dt-modal-image-section">
-                <img src="/documents/d/guest/8801957" class="dt-modal-image" alt="Edit">
-            </div>
-            <div class="dt-modal-content-section">
-                <div class="dt-modal-header">
-                    <h3 class="dt-modal-title">Edit Category</h3>
-                </div>
-                <div class="dt-modal-body">
-                    <div class="dt-modal-form-group">
-                        <label for="editTitle">Category:</label>
-                        <input type="text" id="editTitle" name="editTitle">
-                        <span class="dt-error-message" id="editTitleError"></span>
-                    </div>
-                    <div class="dt-modal-form-group">
-                        <label for="editDescription">Description:</label>
-                        <textarea id="editDescription" name="editDescription"></textarea>
-                    </div>
-                    <div class="dt-modal-form-group">
-                        <label for="editStatus">Status:</label>
-                        <select id="editStatus" name="editStatus">
-                            <option value="Active">Active</option>
-                            <option value="Inactive">Inactive</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="dt-modal-footer">
-                    <button class="dt-modal-btn secondary" onclick="closeModal()">Cancel</button>
-                    <button class="dt-modal-btn primary" id="saveEditButton" onClick="saveEditButton()">Save Changes</button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="deleteModal" class="dt-modal-overlay">
-    <div class="dt-modal-dialog">
-        <div class="dt-modal-content">
-            <div class="dt-modal-image-section">
-                <img src="/documents/d/guest/wavy_bus-26_single-11" class="dt-modal-image" alt="Delete">
-            </div>
-            <div class="dt-modal-content-section">
-                <div class="dt-modal-header">
-                    <h3 class="dt-modal-title">Confirm Deletion</h3>
-                </div>
-                <div class="dt-modal-body delete-modal-content">
-                    <p>Are you sure you want to delete this category? This action cannot be undone, and all projects under this category will also be permanently deleted</p>
-                </div>
-                <div class="dt-modal-footer">
-                    <button class="dt-modal-btn secondary" id="cancelDeleteButton">Cancel</button>
-                    <button class="dt-modal-btn danger" id="confirmDeleteButton">Delete</button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
 <script>
 $(".hidePopup").click(function () {
 	$("#editModal").modal("hide");

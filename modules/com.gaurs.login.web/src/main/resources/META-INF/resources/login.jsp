@@ -545,7 +545,7 @@
                             <div class="gaurs-divider">or</div>
 
                             <div class="gaurs-link">
-                                <a href="#" id="raiseTicket"><liferay-ui:message key="Unable to login? Raise a ticket" /></a>
+                                <a href="/ticket-generation" id="raiseTicket"><liferay-ui:message key="Unable to login? Raise a ticket" /></a>
                             </div>
                         </form>         
         <aui:script use="liferay-form">
