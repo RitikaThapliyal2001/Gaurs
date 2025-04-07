@@ -2,9 +2,8 @@
 <portlet:resourceURL var ="projectCategoryGettingUrl" id="/project/category/get"></portlet:resourceURL>
 <portlet:resourceURL var ="projectsDataGettingUrl" id="/project/data/get"></portlet:resourceURL>
 <portlet:resourceURL var ="downloadDocStructureUrl" id="/download/Doc/Structure"></portlet:resourceURL>
-<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> -->
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -239,10 +238,12 @@ function projectCategoryGetting() {
 }
 
 function fetchProjectsDataInTable() {
+	debugger;
     $.ajax({
         type: "POST",
         url: "${projectsDataGettingUrl}",
         success: function(response) {
+        	debugger;
             var parsedData = JSON.parse(response);
             var reversedArray = parsedData.jsonArray.reverse();
             var table = $("#project-list-table").DataTable();
@@ -310,13 +311,6 @@ $(document).on("click", ".download-btn", function() {
 
 $(document).ready(function() {
     projectCategoryGetting();
-    fetchProjectsDataInTable();
-    $("#project-list-table").DataTable({
-        pageLength: 10,
-        lengthMenu: [5, 10, 20, 50],
-        order: [],
-        autoWidth: false
-    }); 
 });
 
 </script>

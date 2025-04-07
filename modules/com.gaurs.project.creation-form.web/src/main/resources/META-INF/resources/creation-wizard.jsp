@@ -275,7 +275,6 @@ var nextWizardStep = true;
     jQuery(document).ready(function () {
     	debugger;
     	$(".form-wizard-previous-btn").css({"opacity":"0.4", "pointer-events":"none", "cursor":"default"});
-    	
     	var currentStageForDoc="<%=currentStage%>";
     	var folderId="<%=folderId%>";
     	if (currentStageForDoc != "" || folderId !=0) {
@@ -293,7 +292,6 @@ var nextWizardStep = true;
     	
       // click on next button
       jQuery('.form-wizard-next-btn').click(function () {
-       debugger;
         var parentFieldset = jQuery(this).parents('.wizard-fieldset');
         var currentActiveStep = jQuery(this).parents('.form-wizard').find('.form-wizard-steps .active')
         if (parentFieldset.is('#ProjectCreationFieldset')) {  

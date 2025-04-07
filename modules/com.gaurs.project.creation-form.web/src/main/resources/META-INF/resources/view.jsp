@@ -1,5 +1,6 @@
 <%@ include file="/init.jsp" %>
 <%@ include file="/creation-wizard.jsp" %>
+<%@ include file="/user-details.jsp"%>
 <%
     String friendlyURL = themeDisplay.getLayout().getFriendlyURL();
 %>
@@ -7,15 +8,18 @@
 <script>
    var currentFriendlyURL = "<%=friendlyURL%>";
     if (currentFriendlyURL.indexOf("/projects") !== -1) {
+        $("#project-list-table").DataTable({
+            pageLength: 10,
+            lengthMenu: [5, 10, 20, 50],
+            order: [],
+            autoWidth: false
+        }); 
+    	fetchProjectsDataInTable();
         $("#project-list-table").removeClass("hide");
     	$("#project-creation-additional-detail").addClass("hide");
     	$("#project-creation").addClass("hide");
-    }
-    else if(currentFriendlyURL.indexOf("/project-creation") !== -1){
-    	/* $("#project-creation-additional-detail").removeClass("hide");
-    	$("#project-creation").removeClass("hide");
-        $("#project-list-table").addClass("hide");
- */
+    	$(".wizard-navigation-box").addClass("hide");
+    	$(".form-wizard-header").addClass("hide");
     }
 </script>
 
