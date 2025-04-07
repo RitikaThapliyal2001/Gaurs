@@ -1,10 +1,12 @@
 <portlet:resourceURL var="gettingLatestTicketDataURL" id="/getting/latest/ticket/data"></portlet:resourceURL>
 <portlet:resourceURL var="getProjectCategoryDataURL" id="/get/project/category/data"></portlet:resourceURL>
+<portlet:resourceURL var="projectCountsDataURL" id="/get/project/counts/data"></portlet:resourceURL>
 
 <script>
 $(document).ready(function() {
 	fetchProjectCategoryData();
 	gettingLatestTicketData();
+	projectCountsData();
 });
 
 function gettingLatestTicketData(){
@@ -70,7 +72,6 @@ function gettingLatestTicketData(){
 		        
 	        },
 	        error: function (xhr) {
-	            alert("Error fetching categories: " + xhr.responseText);
 	        }
 	    });
 	}
@@ -211,6 +212,31 @@ function updateLegend(categories, colors) {
     $(".legend-container").html(legendHTML);
 }
 
+function projectCountsData(){
+    $.ajax({
+        type: "POST",
+        url: "${projectCountsDataURL}",
+        data: {},
+        success: function (response) {
+            try {
+                var data = JSON.parse(response); 
+
+                // Get consultant counts
+                var internalCount = data.internalConsultantCount || 0;
+                var externalCount = data.externalConsultantCount || 0;
+                var totalProjects = data.totalProjects || 0;
+                
+                $("#totalProjects strong").text(totalProjects);
+                $("#externalConsultantCount strong").text(externalCount);
+                $("#internalConsultantCount strong").text(internalCount);
+                
+            } catch (error) {
+            }
+        },
+        error: function (xhr) {
+        }
+    });
+}
 
 
 

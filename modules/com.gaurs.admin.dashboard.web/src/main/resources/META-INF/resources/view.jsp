@@ -427,7 +427,7 @@
                             </div>
                             <div class="right">
                                 <div>
-                                    <p class="count-number mb-0"><strong>120</strong></p>
+                                    <p class="count-number mb-0" id="totalProjects"><strong></strong></p>
                                     <span class="sub-text">Total Active Project</span>
                                 </div>
                             </div>
@@ -503,7 +503,7 @@
                             </div>
                             <div class="right">
                                 <div>
-                                    <p class="count-number mb-0"><strong>20</strong></p>
+                                    <p class="count-number mb-0" id="internalConsultantCount"><strong></strong></p>
                                     <span class="sub-text">Total Internal Consultant</span>
                                 </div>
                             </div>
@@ -541,7 +541,7 @@
                             </div>
                             <div class="right">
                                 <div>
-                                    <p class="count-number mb-0"><strong>40</strong></p>
+                                    <p class="count-number mb-0" id="externalConsultantCount"><strong></strong></p>
                                     <span class="sub-text">Total External Consultant</span>
                                 </div>
                             </div>
