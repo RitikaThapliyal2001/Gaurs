@@ -37,7 +37,7 @@ renderResponse.setTitle(LanguageUtil.get(request, "forgot-password"));
     --text-light: #666;
     --border-color: #E0E0E0;
     --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    --transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition: all 0.3s ease;
 }
 
 * {
@@ -60,17 +60,19 @@ body {
     align-items: center;
     justify-content: center;
     padding: 20px;
+    background-color: #f8f9fa;
 }
 
 .gaurs-wrapper {
     display: flex;
     color: var(--text-color);
-    max-width: 1366px;
+    max-width: 1200px;
     margin: auto;
     width: 100%;
     border-radius: 16px;
     box-shadow: var(--shadow);
-    height: 760px;
+    overflow: hidden;
+    background: white;
 }
 
 .gaurs-image-container {
@@ -78,17 +80,15 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    position: relative;
-    overflow: hidden;
+    padding: 40px;
     background-color: #f5f5f5;
 }
 
 .gaurs-image {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 12px;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
 }
 
 .gaurs-content {
@@ -96,13 +96,12 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: 60px 40px;
 }
 
 .gaurs-form-container {
     width: 100%;
-    max-width: 450px;
-    position: relative;
+    max-width: 400px;
 }
 
 .gaurs-form {
@@ -110,31 +109,31 @@ body {
 }
 
 .gaurs-header {
-    margin-bottom: 40px;
+    margin-bottom: 30px;
     text-align: center;
 }
 
 .gaurs-header img {
-    width: 140px;
+    width: 120px;
     height: auto;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .gaurs-header h4 {
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 600;
     color: var(--dark-color);
     margin-bottom: 8px;
 }
 
 .gaurs-header p {
-    font-size: 15px;
+    font-size: 14px;
     color: var(--text-light);
     font-weight: 400;
 }
 
 .gaurs-form-group {
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .gaurs-form-group label {
@@ -146,11 +145,11 @@ body {
 }
 
 .gaurs-input {
-    height: 50px;
+    height: 48px;
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 12px 16px;
-    font-size: 15px;
+    font-size: 14px;
     transition: var(--transition);
     width: 100%;
 }
@@ -167,12 +166,12 @@ body {
     border: none;
     border-radius: 8px;
     padding: 14px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
     width: 100%;
     cursor: pointer;
     transition: var(--transition);
-    margin-bottom: 20px;
+    margin-top: 10px;
 }
 
 .gaurs-button:hover {
@@ -183,14 +182,14 @@ body {
 
 .gaurs-link {
     text-align: center;
-    margin-top: 8px;
+    margin-top: 20px;
 }
 
 .gaurs-link a {
     color: var(--primary-color);
     text-decoration: none;
     font-weight: 500;
-    font-size: 15px;
+    font-size: 14px;
     transition: var(--transition);
 }
 
@@ -199,76 +198,94 @@ body {
     color: var(--dark-color);
 }
 
+/* Alert Styles */
 .alert {
-    padding: 15px;
+    padding: 12px 16px;
     margin-bottom: 20px;
     border-radius: 8px;
     font-size: 14px;
+    line-height: 1.5;
 }
 
 .alert-info {
     background-color: #e7f4ff;
     color: #0062cc;
+    border-left: 4px solid #0062cc;
 }
 
-.alert-success {
-    background-color: #dff0d8;
-    color: #3c763d;
-}
-
-.alert-warning {
-    background-color: #fff3cd;
-    color: #856404;
-}
-
-.alert-danger {
-    background-color: #f2dede;
-    color: #a94442;
-}
-
-/* Captcha Styling */
+/* Captcha Container Styles */
 .gaurs-captcha-container {
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
-.taglib-captcha {
+.gaurs-captcha-container .captcha {
     display: flex;
-    flex-direction: column;
+    justify-content: center;
 }
 
-.taglib-captcha .captcha {
+.gaurs-captcha-container img.captcha {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #f9f9f9;
     margin-bottom: 10px;
 }
 
-.taglib-captcha .refresh {
-    display: flex;
+.gaurs-captcha-container .refresh {
+    display: inline-flex;
     align-items: center;
+    gap: 6px;
     color: var(--primary-color);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
+    margin-top: 5px;
+    transition: var(--transition);
 }
 
-.taglib-captcha .refresh:hover {
+.gaurs-captcha-container .refresh:hover {
     text-decoration: underline;
+    color: var(--dark-color);
 }
 
-.taglib-captcha .refresh .lexicon-icon-reload {
-    height: 16px;
-    width: 16px;
-    margin-right: 5px;
+.gaurs-captcha-container .lexicon-icon {
+    height: 26px;
+    width: 35px;
+    margin-bottom: 30px;
 }
 
-@media (max-width: 1024px) {
+.gaurs-captcha-container .form-group {
+    margin-bottom: 0;
+}
+
+.gaurs-captcha-container .form-control {
+    height: 48px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.gaurs-captcha-container .control-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    display: block;
+}
+
+@media (max-width: 992px) {
     .gaurs-wrapper {
         flex-direction: column;
-        height: auto;
     }
-
+    
     .gaurs-image-container {
-        height: 300px;
-        padding: 0;
+        padding: 30px;
     }
-
+    
     .gaurs-content {
         padding: 40px 30px;
     }
@@ -278,31 +295,25 @@ body {
     .gaurs-header img {
         width: 100px;
     }
-
+    
     .gaurs-header h4 {
         font-size: 22px;
     }
-
-    .gaurs-image-container {
-        height: 250px;
+    
+    .outer-main {
+        padding: 15px;
     }
 }
 </style>
 
-<div class="outer-main">
-    <div class="gaurs-wrapper">
-        <div class="gaurs-image-container">
-            <img src="/documents/d/asset-library-42997/admin-log-in" alt="Login Image" class="gaurs-image">
-        </div>
-        <div class="gaurs-content">
-            <div class="gaurs-form-container">
+
                 <aui:form action="<%= forgotPasswordURL %>" method="post" name="fm" cssClass="gaurs-form">
                     <aui:input name="saveLastPath" type="hidden" value="<%= false %>" />
                     
                     <div class="gaurs-header">
                         <img src="/documents/d/asset-library-42997/logo-1-1" alt="Company Logo">
-                        <h4><liferay-ui:message key="forgot-password" /></h4>
-                        <p><liferay-ui:message key="enter-your-email-to-reset-your-password" /></p>
+                        <h4><liferay-ui:message key="Forgot Password" /></h4>
+                        <p><liferay-ui:message key="Enter your Email to Reset your Password" /></p>
                     </div>
 
                     <liferay-ui:error exception="<%= CaptchaConfigurationException.class %>" message="a-captcha-error-occurred-please-contact-an-administrator" />
@@ -355,7 +366,7 @@ body {
                             </c:if>
                             
                             <button type="submit" class="gaurs-button">
-                                <liferay-ui:message key='<%= PrefsPropsUtil.getBoolean(company.getCompanyId(), PropsKeys.USERS_REMINDER_QUERIES_ENABLED, PropsValues.USERS_REMINDER_QUERIES_ENABLED) ? "next" : "send-new-password" %>' />
+                                <liferay-ui:message key='<%= PrefsPropsUtil.getBoolean(company.getCompanyId(), PropsKeys.USERS_REMINDER_QUERIES_ENABLED, PropsValues.USERS_REMINDER_QUERIES_ENABLED) ? "Submit" : "send-new-password" %>' />
                             </button>
                         </c:when>
                         <c:when test="<%= user2 != null %>">
@@ -409,17 +420,35 @@ body {
 
                     <div class="gaurs-link">
                         <a href="<portlet:renderURL windowState="<%= LiferayWindowState.NORMAL.toString() %>"><portlet:param name="mvcRenderCommandName" value="/login/login" /></portlet:renderURL>">
-                            <liferay-ui:message key="back-to-login" />
+                            <liferay-ui:message key="Back to Login" />
                         </a>
                     </div>
                 </aui:form>
-            </div>
-        </div>
-    </div>
-</div>
-
-<aui:script>
+<aui:script use="aui-base">
     document.addEventListener('DOMContentLoaded', function() {
+        // Handle captcha refresh
+        var refreshCaptcha = function(event) {
+            event.preventDefault();
+            
+            var captchaImg = document.querySelector('.gaurs-captcha-container img.captcha');
+            if (captchaImg) {
+                var src = captchaImg.src;
+                captchaImg.src = src.replace(/\bt=\d+/, 't=' + Date.now());
+                
+                // Clear the input field
+                var captchaInput = document.querySelector('.gaurs-captcha-container input[name$="captchaText"]');
+                if (captchaInput) {
+                    captchaInput.value = '';
+                }
+            }
+        };
+        
+        // Attach to all refresh links
+        var refreshLinks = document.querySelectorAll('.gaurs-captcha-container .refresh a');
+        refreshLinks.forEach(function(link) {
+            link.addEventListener('click', refreshCaptcha);
+        });
+        
         // Handle back to login link
         var backToLoginLink = document.querySelector('.gaurs-link a');
         if (backToLoginLink) {
@@ -428,11 +457,5 @@ body {
                 window.location.href = "<portlet:renderURL windowState="<%= LiferayWindowState.NORMAL.toString() %>"><portlet:param name="mvcRenderCommandName" value="/login/login" /></portlet:renderURL>";
             });
         }
-        
-        // Show success message if password reset was sent
-        <c:if test='<%= SessionMessages.contains(request, "forgotPasswordSent") %>'>
-            alert('<liferay-ui:message key="your-request-completed-successfully" />');
-            window.location.href = "<portlet:renderURL windowState="<%= LiferayWindowState.NORMAL.toString() %>"><portlet:param name="mvcRenderCommandName" value="/login/login" /></portlet:renderURL>";
-        </c:if>
     });
 </aui:script>
