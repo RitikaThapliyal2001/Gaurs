@@ -341,7 +341,7 @@
     <button type="submit" class="gaurs-button"><liferay-ui:message key="Submit Ticket" /></button>
 
     <div class="gaurs-link">
-        <a href="/group/guest/login"><liferay-ui:message key="Back to Login" /></a>
+        <a href="/login"><liferay-ui:message key="Back to Login" /></a>
     </div>
 </form>
 
