@@ -298,8 +298,9 @@
     /*month dropdown*/
             .custom-dropdown {
                     border-radius: 8px;
-            border: 1px solid #EFEFEF;
-            padding: 4px;
+		            border: 1px solid #EFEFEF;
+		            padding: 4px;
+		            background-color: var(--white);
                 }
             .dropdown-icon svg {
                     margin-left: 10px;
@@ -316,7 +317,6 @@
                     border: none;
                     padding: 6px 4px;
                     width: 152px;
-                    background: #f8f9fa;
                 }
 
                 /* recent task svg */
@@ -350,7 +350,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="gaur-dashboard-header">
-                        <p class="mb-0 dashboard-title">Dashboard</p>
+                        <h3 class="dashboard-title">Dashboard</h3>
                         <!--   <button class="month-btn">
                             <span>
                                 <svg width="14" height="15" viewBox="0 0 14 15" fill="none"

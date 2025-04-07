@@ -338,7 +338,7 @@
         </small>
     </div>
     
-    <button type="button" class="gaurs-button" onclick="requestToTicket();"><liferay-ui:message key="Submit Ticket" /></button>
+    <button type="submit" class="gaurs-button"><liferay-ui:message key="Submit Ticket" /></button>
 
     <div class="gaurs-link">
         <a href="/group/guest/login"><liferay-ui:message key="Back to Login" /></a>
@@ -349,11 +349,11 @@
 
                     <%if(friendlyURL.equals("ticket-admin")){ %>
 
-                        <div class="from-content">
+                        <div class="form-content">
                             <div class="container-fluid">
                                 <div class="row">
                                     <div class="col-md-2">
-                                        <div class="form-group">
+                                        <div class="form-group pr-0">
                                             <label for="userNameFilter">User Name</label>
                                             <div class="select-wrapper">
                                                 <select id="userNameFilter" class="form-control"
@@ -363,7 +363,7 @@
                                     </div>
 
                                     <div class="col-md-2">
-                                        <div class="form-group">
+                                        <div class="form-group pr-0">
                                             <label for="departmentFilter">Department</label>
                                             <div class="select-wrapper">
                                                 <select id="departmentFilter" class="form-control"
@@ -373,7 +373,7 @@
                                     </div>
 
                                     <div class="col-md-2">
-                                        <div class="form-group">
+                                        <div class="form-group pr-0">
                                             <label for="priorityFilter">Priority</label>
                                             <div class="select-wrapper">
                                                 <select id="priorityFilter" class="form-control"
@@ -383,7 +383,7 @@
                                     </div>
 
                                     <div class="col-md-2">
-                                        <div class="form-group">
+                                        <div class="form-group pr-0">
                                             <label for="statusFilter">Ticket Status</label>
                                             <div class="select-wrapper">
                                                 <select id="statusFilter" class="form-control"
@@ -393,7 +393,7 @@
                                     </div>
 
                                     <div class="col-md-2">
-                                        <div class="form-group">
+                                        <div class="form-group pr-0">
                                             <label for="assignedToFilter">Assigned To</label>
                                             <div class="select-wrapper">
                                                 <select id="assignedToFilter" class="form-control"
@@ -403,7 +403,7 @@
                                     </div>
 
                                     <div class="col-md-2">
-                                        <div class="form-group">
+                                        <div class="form-group pr-0">
                                             <label for="ticketIdFilter">Ticket ID</label>
                                             <div class="select-wrapper">
                                                 <select id="ticketIdFilter" class="form-control"
@@ -412,19 +412,15 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-
-                        <div class="form-detail">
-                            <div class="container-fluid">
+                            
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="d-flex align-items-center justify-content-between dashboard-header">
                                             <div>
-                                                <h4 class="page-title"><strong>Tickets</strong></h4>
+                                                <h3 class="dashboard-title">Tickets</h3>
                                             </div>
 
-                                            <div class="dropdown">
+                                            <div class="dropdown pr-0">
                                                 <span class="dropdown-icon">
                                                     <div class="custom-dropdown">
                                                         <svg width="14" height="15" viewBox="0 0 14 15" fill="none"
@@ -454,16 +450,25 @@
                                         </div>
                                     </div>
                                 </div>
+                                <!-- div for pagination -->
+		                        <!-- <div id="wrapper">
+		                            <div id="entryCount" class="entry-count"></div>
+		                            <div id="pagination">
+		                            </div>
+		                        </div> -->
+		                        <div class="dt-layout-row d-flex justify-content-between mt-2">
+		                        	<div class="dt-layout-cell dt-layout-start">
+		                        		<div aria-live="polite" id="entryCount" role="status"></div>
+		                        	</div>
+		                        	<div class="dt-layout-cell dt-layout-end">
+		                        		<div class="dt-paging px-0">
+		                        			<nav aria-label="pagination" id="pagination">
+		                        			</nav>
+		                        		</div>
+		                        	</div>
+		                        </div>
                             </div>
                         </div>
-
-                        <!-- div for pagination -->
-                        <div id="wrapper">
-                            <div id="entryCount" class="entry-count"></div>
-                            <div id="pagination">
-                            </div>
-                        </div>
-
                         <!-- Style for cards and pagination -->
                         <style>
                         
@@ -784,8 +789,10 @@
                             }
 
                             .custom-dropdown {
-                                border: 1px solid #EFEFEF;
-                                margin-left: 5px;
+                                border-radius: 8px;
+							    border: 1px solid #EFEFEF;
+							    padding: 4px;
+							    background-color: var(--white);
                             }
 
                             .recent-ticket-list {
@@ -801,28 +808,18 @@
                                 /* Center pagination */
                                 align-items: center;
                                 /* Add some space above the pagination */
-                                margin-right: 15px;
-
                             }
 
                             #pagination button {
                                 border: 1px solid #e0e0e0;
                                 border-radius: 6px;
                                 padding: 5px 12px;
-                                margin: 0 2px;
                                 font-size: 13px;
                                 background-color: #fff;
                                 color: #333;
                                 /* Dark text for better readability */
                                 cursor: pointer;
                                 transition: background-color 0.3s ease, transform 0.3s ease;
-                            }
-
-                            #pagination button:hover {
-                                background-color: #f1f1f1;
-                                /* Light gray background on hover */
-                                transform: translateY(-2px);
-                                /* Slight lift effect on hover */
                             }
 
                             #pagination button:disabled {
@@ -839,12 +836,12 @@
                                 /* Remove lift effect */
                             }
 
-                            #entryCount {
+                            /* #entryCount {
                                 font-size: 14px;
                                 color: #333;
                                 font-weight: bold;
                                 margin-left: 18px;
-                            }
+                            } */
 
                             #wrapper {
                                 display: flex;
