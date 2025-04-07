@@ -262,6 +262,8 @@
 					<%@ include file="/documents.jsp"%>
 					<%@ include file="/add-user.jsp"%>
 					<%@ include file="/project-creation-additional-details.jsp"%>
+					<%@ include file="/user-details.jsp"%>
+					<%@ include file="/gaurs-final-submission.jsp"%>
 				</div>
 			</div>
 		</div>
@@ -271,15 +273,21 @@
 <script>
 var nextWizardStep = true;
     jQuery(document).ready(function () {
+    	debugger;
+    	$(".form-wizard-previous-btn").css({"opacity":"0.4", "pointer-events":"none", "cursor":"default"});
     	var currentStageForDoc="<%=currentStage%>";
     	var folderId="<%=folderId%>";
     	if (currentStageForDoc != "" || folderId !=0) {
         	showLastFormStep();
         	$("#documents-box").removeClass("hide");
-            $(".project-creation-section").addClass('hide');
+            $("#ProjectCreationFieldset").removeClass('show');
             jQuery('#documentsFieldset').addClass('show');
+            $(".form-wizard-previous-btn").css({
+                "opacity": "1",
+                "pointer-events": "auto",
+                "cursor": "pointer"
+            });
         }
-    	$(".form-wizard-previous-btn").css({"opacity":"0.4", "pointer-events":"none", "cursor":"default"});
     	
     	
       // click on next button
@@ -295,9 +303,19 @@ var nextWizardStep = true;
         }if(parentFieldset.is('#userFieldset')){
         	jQuery('#project-creation-additional-detail').addClass('show');
         	saveDataOfProjectCreationAdditionalDetail();
+        }if(parentFieldset.is('#project-creation-additional-detail')){
+        	jQuery('#userDetailsFieldset').addClass('show');
+        	jQuery('.form-wizard-modal-btn').removeClass('hide');
+        	jQuery('.form-wizard-next-btn').addClass('hide');
         }
         var next = jQuery(this);
         if (nextWizardStep) {
+        	debugger;
+        	$(".form-wizard-previous-btn").css({
+        	    "opacity": "1",
+        	    "pointer-events": "auto",
+        	    "cursor": "pointer"
+        	});
           next.parents('.wizard-fieldset').removeClass("show", "400");
           currentActiveStep.removeClass('active').addClass('activated').next().addClass('active', "400");
           next.parents('.wizard-fieldset').next('.wizard-fieldset').addClass("show", "400");
@@ -318,14 +336,28 @@ var nextWizardStep = true;
           });
         }
       });
-/*       //click on previous button
+       //click on previous button
       jQuery('.form-wizard-previous-btn').click(function () {
         var counter = parseInt(jQuery(".wizard-counter").text());;
         var prev = jQuery(this);
         var currentActiveStep = jQuery(this).parents('.form-wizard').find('.form-wizard-steps .active');
         prev.parents('.wizard-fieldset').removeClass("show", "400");
-        prev.parents('.wizard-fieldset').prev('.wizard-fieldset').addClass("show", "400");
-        currentActiveStep.removeClass('').prev().removeClass('activated').addClass('active', "400");
+        prev.parents('.wizard-fieldset').prevAll('.wizard-fieldset').first().addClass("show", "400");
+        currentActiveStep.removeClass('active').prev().removeClass('activated').addClass('active', "400");
+        
+        /* Handle last step */
+        var isNextBtnHidden = jQuery('.form-wizard-next-btn').is('.hide')
+        if(isNextBtnHidden){
+        	jQuery('.form-wizard-next-btn').removeClass("hide");
+        	jQuery('.form-wizard-modal-btn').addClass("hide");
+        }
+        
+        var isFirstStep = prev.parents('.wizard-fieldset').prevAll('.wizard-fieldset').first().is('#ProjectCreationFieldset');
+        if(isFirstStep){
+        	$(".form-wizard-previous-btn").css({"opacity":"0.4", "pointer-events":"none", "cursor":"default"});
+        }
+        /* END: Handle last step */
+        
         jQuery(document).find('.wizard-fieldset').each(function () {
           if (jQuery(this).hasClass('show')) {
             var formAtrr = jQuery(this).attr('data-tab-content');
@@ -341,7 +373,7 @@ var nextWizardStep = true;
             });
           }
         });
-      }); */
+      }); 
     });
     function showLastFormStep(){
     	var currentStage = "<%=currentStage %>";
