@@ -407,13 +407,7 @@
             }
         </style>
 
-        <div class="outer-main">
-            <div class="gaurs-wrapper">
-                <div class="gaurs-image-container">
-                    <img src="/documents/d/asset-library-42997/admin-log-in" alt="GAURS Admin Login" class="gaurs-image">
-                </div>
-                <div class="gaurs-content">
-                    <div class="gaurs-form-container">
+
                         <!-- Login Form -->
                         <portlet:actionURL name="/login/login" secure="<%= request.isSecure() %>" var="loginURL">
                             <portlet:param name="mvcRenderCommandName" value="/login/login" />
@@ -553,71 +547,8 @@
                             <div class="gaurs-link">
                                 <a href="#" id="raiseTicket"><liferay-ui:message key="Unable to login? Raise a ticket" /></a>
                             </div>
-                        </form>
-
-                        <!-- Ticket Form -->
-                        <form class="gaurs-form ticket-details" id="ticketForm">
-                            <button type="button" class="gaurs-close-button" id="closeTicketForm">
-                                <i class="fas fa-times"></i>
-                            </button>
-
-                            <div class="gaurs-header">
-                                 <img src="/documents/d/asset-library-42997/logo-1-1" alt="GAURS Logo">
-                                <h4><liferay-ui:message key="Submit a Ticket" /></h4>
-                                <p><liferay-ui:message key="We'll get back to you shortly" /></p>
-                            </div>
-
-                            <div class="gaurs-form-group">
-                                <label for="name"><liferay-ui:message key="Full Name" /></label>
-                                <input type="text" class="gaurs-input" id="name" placeholder="<liferay-ui:message key='Enter Your Full Name' />" required>
-                            </div>
-
-                            <div class="gaurs-form-group">
-                                <label for="emailTicket"><liferay-ui:message key="Email Address" /></label>
-                                <input type="email" class="gaurs-input" id="emailTicket" placeholder="<liferay-ui:message key='Email Address' />" required>
-                            </div>
-
-                            <div class="gaurs-form-group">
-                                <label for="department"><liferay-ui:message key="Department" /></label>
-                                <select id="department" class="gaurs-input" required>
-                                    <option value="" disabled selected><liferay-ui:message key="Please Select Department" /></option>
-                                    <option value="HR">HR</option>
-                                    <option value="IT">IT</option>
-                                    <option value="Finance"><liferay-ui:message key="finance" /></option>
-                                    <option value="Marketing"><liferay-ui:message key="marketing" /></option>
-                                    <option value="Sales"><liferay-ui:message key="sales" /></option>
-                                </select>
-                            </div>
-
-                            <div class="gaurs-form-group">
-                                <label for="ticketTitle"><liferay-ui:message key="Ticket Title" /></label>
-                                <input type="text" class="gaurs-input" id="ticketTitle" placeholder="<liferay-ui:message key='Briefly Describe Your Issue' />" required>
-                            </div>
-                            <button type="submit" class="gaurs-button"><liferay-ui:message key="Submit Ticket" /></button>
-
-                            <div class="gaurs-link">
-                                <a href="#" id="backToLoginFromTicket"><liferay-ui:message key="Back to Login" /></a>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Success Popup for Ticket -->
-        <div class="gaurs-popup" id="successPopup">
-            <div class="gaurs-popup-content">
-                <div class="gaurs-popup-icon">
-                    <i class="fas fa-check-circle"></i>
-                </div>
-                <h3 class="gaurs-popup-title"><liferay-ui:message key="Ticket Submitted!" /></h3>
-                <p class="gaurs-popup-message"><liferay-ui:message key="Your ticket has been submitted successfully. Our team will review it and get back to you within 24 hours." /></p>
-                <button class="gaurs-popup-button" id="closePopup">OK</button>
-            </div>
-        </div>
-
+                        </form>         
         <aui:script use="liferay-form">
-            // Toggle password visibility
             document.getElementById('togglePassword').addEventListener('click', function () {
                 const passwordField = document.getElementById('<portlet:namespace />password');
                 const icon = this.querySelector('i');
@@ -658,12 +589,6 @@
                 switchForms('#ticketForm', '#loginForm');
             });
 
-            // Form submission handlers
-            document.getElementById('ticketForm').addEventListener('submit', function (e) {
-                e.preventDefault();
-                document.getElementById('successPopup').classList.add('show');
-                this.reset();
-            });
 
             // Popup close handlers
             document.getElementById('closePopup').addEventListener('click', function () {

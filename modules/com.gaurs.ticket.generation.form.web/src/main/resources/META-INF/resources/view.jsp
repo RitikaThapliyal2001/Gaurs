@@ -1,76 +1,403 @@
 <%@ include file="/init.jsp" %>
-    <%@ include file="/js/common-js.jsp" %>
-        <%@ include file="/ticket-generation-popup.jsp" %>
+<%@ include file="/js/common-js.jsp" %>
+<%@ include file="/ticket-generation-popup.jsp" %>
 
-            <% if(friendlyURL.equals("ticket-generation")){ %>
+<% if(friendlyURL.equals("ticket-generation")) { %>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
-                <h2 align="center">Ticket Generation Form</h2>
+<style>
+    :root {
+        --primary-color: #2E7D32;
+        --secondary-color: #4CAF50;
+        --accent-color: #8BC34A;
+        --dark-color: #1B5E20;
+        --light-color: #F1F8E9;
+        --text-color: #333;
+        --text-light: #666;
+        --border-color: #E0E0E0;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
 
-                <div class="form-container">
-                    <form id="ticketForm">
-                        <label for="appName">Name of the Applicant:</label>
-                        <input type="text" id="appName" name="appName" placeholder="Enter Name" required>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
-                        <label for="departmentName">Department Name:</label>
-                        <input type="text" id="departmentName" name="departmentName" placeholder="Enter Department Name"
-                            required>
+    body {
+        font-family: 'Poppins', sans-serif;
+    }
 
-                        <label for="description">Title / Description:</label>
-                        <textarea id="description" name="description" placeholder="Enter Title or Description"
-                            required></textarea>
+    .outer-main {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
 
-                        <button id="ticket-btn" onclick="requestToTicket();" type="button">Submit</button>
-                    </form>
-                </div>
+    .gaurs-wrapper {
+        display: flex;
+        color: var(--text-color);
+        max-width: 1366px;
+        width: 100%;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        height: 760px;
+        margin: auto;
+    }
 
-                <!-- Style for Form which generate Ticket -->
-                <style>
-                    .form-container {
-                        background-color: #fff;
-                        padding: 25px 30px;
-                        border-radius: 10px;
-                        width: 400px;
-                        margin: 50px auto;
-                        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-                    }
+    .gaurs-image-container {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+    }
 
-                    label {
-                        font-weight: bold;
-                        color: #333;
-                    }
+    .gaurs-image {
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        object-position: center;
+        border-radius: 20px;
+    }
 
-                    input[type="text"],
-                    textarea {
-                        width: 100%;
-                        padding: 10px;
-                        margin-top: 6px;
-                        margin-bottom: 16px;
-                        border: 1px solid #ccc;
-                        border-radius: 6px;
-                        box-sizing: border-box;
-                    }
+    .gaurs-content {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+    }
 
-                    textarea {
-                        resize: vertical;
-                    }
+    .gaurs-form-container {
+        width: 100%;
+        max-width: 495px;
+        position: relative;
+    }
 
-                    #ticket-btn {
-                        background-color: #4CAF50;
-                        color: white;
-                        padding: 12px 20px;
-                        border: none;
-                        border-radius: 6px;
-                        cursor: pointer;
-                        width: 100%;
-                        font-size: 16px;
-                    }
+    .gaurs-form {
+        width: 100%;
+        display: block;
+        border-radius: 16px;
+        padding: 30px;
+        position: relative;
+        transform: translateY(0);
+        opacity: 1;
+        transition: var(--transition);
+    }
 
-                    #ticket-btn:hover {
-                        background-color: #45a049;
-                    }
-                </style>
+    .gaurs-header {
+        margin-bottom: 40px;
+        text-align: center;
+    }
 
-                <%}%>
+    .gaurs-header img {
+        width: 140px;
+        height: auto;
+        margin-bottom: 25px;
+    }
+
+    .gaurs-header h4 {
+        font-size: 26px;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 8px;
+    }
+
+    .gaurs-header p {
+        font-size: 15px;
+        color: var(--text-light);
+        font-weight: 400;
+    }
+
+    .gaurs-form-group {
+        margin-bottom: 25px;
+    }
+
+    .gaurs-form-group label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 8px;
+        color: var(--text-color);
+    }
+
+    .gaurs-input {
+        height: 50px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-size: 15px;
+        transition: var(--transition);
+        width: 100%;
+    }
+
+    .gaurs-input:focus {
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.2);
+        outline: none;
+    }
+
+    .gaurs-button {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: 600;
+        width: 100%;
+        cursor: pointer;
+        transition: var(--transition);
+        margin-bottom: 20px;
+    }
+
+    .gaurs-button:hover {
+        background-color: var(--dark-color);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+    }
+
+    .gaurs-divider {
+        display: flex;
+        align-items: center;
+        margin: 25px 0;
+        color: var(--text-light);
+        font-size: 14px;
+    }
+
+    .gaurs-divider::before,
+    .gaurs-divider::after {
+        content: "";
+        flex: 1;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .gaurs-divider::before {
+        margin-right: 10px;
+    }
+
+    .gaurs-divider::after {
+        margin-left: 10px;
+    }
+
+    .gaurs-link {
+        text-align: center;
+        margin-top: 8px;
+    }
+
+    .gaurs-link a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 15px;
+        transition: var(--transition);
+    }
+
+    .gaurs-link a:hover {
+        text-decoration: underline;
+        color: var(--dark-color);
+    }
+
+    .gaurs-popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+
+    .gaurs-popup.show {
+        display: flex;
+    }
+
+    .gaurs-popup-content {
+        background-color: white;
+        padding: 40px;
+        border-radius: 16px;
+        text-align: center;
+        max-width: 450px;
+        width: 90%;
+        box-shadow: var(--shadow);
+    }
+
+    .gaurs-popup-icon {
+        font-size: 60px;
+        color: var(--primary-color);
+        margin-bottom: 25px;
+    }
+
+    .gaurs-popup-title {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: var(--dark-color);
+    }
+
+    .gaurs-popup-message {
+        font-size: 16px;
+        color: var(--text-light);
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    .popup-details {
+        text-align: left;
+        margin-bottom: 30px;
+        border-top: 1px solid var(--border-color);
+        padding-top: 20px;
+    }
+
+    .popup-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .popup-item span:first-child {
+        font-weight: 500;
+        color: var(--text-color);
+    }
+
+    .popup-item span:last-child {
+        color: var(--text-light);
+    }
+
+    .gaurs-popup-button {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 30px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        min-width: 120px;
+    }
+
+    .gaurs-popup-button:hover {
+        background-color: var(--dark-color);
+        transform: translateY(-2px);
+    }
+</style>
+
+<!-- Ticket Form -->
+<form class="gaurs-form" id="ticketForm">
+    <div class="gaurs-header">
+        <img src="/documents/d/asset-library-42997/logo-1-1" alt="GAURS Logo">
+        <h4><liferay-ui:message key="Submit a Ticket" /></h4>
+        <p><liferay-ui:message key="We'll get back to you shortly" /></p>
+    </div>
+
+    <div class="gaurs-form-group">
+        <label for="name"><liferay-ui:message key="Full Name" /></label>
+        <input type="text" class="gaurs-input" id="name" placeholder="<liferay-ui:message key='Enter Your Full Name' />" required>
+    </div>
+
+    <div class="gaurs-form-group">
+        <label for="emailTicket"><liferay-ui:message key="Email Address" /></label>
+        <input type="email" class="gaurs-input" id="emailTicket" placeholder="<liferay-ui:message key='Email Address' />" required>
+    </div>
+
+    <div class="gaurs-form-group">
+        <label for="department"><liferay-ui:message key="Department" /></label>
+        <select id="department" class="gaurs-input" required>
+            <option value="" disabled selected><liferay-ui:message key="Please Select Department" /></option>
+            <option value="HR">HR</option>
+            <option value="IT">IT</option>
+            <option value="Finance"><liferay-ui:message key="finance" /></option>
+            <option value="Marketing"><liferay-ui:message key="marketing" /></option>
+            <option value="Sales"><liferay-ui:message key="sales" /></option>
+        </select>
+    </div>
+
+    <div class="gaurs-form-group">
+        <label for="ticketTitle"><liferay-ui:message key="Ticket Title" /></label>
+        <input type="text" class="gaurs-input" id="ticketTitle" 
+               placeholder="<liferay-ui:message key='Describe your issue briefly (max 255 characters)' />" 
+               maxlength="255" required>
+        <small class="character-count" style="display: block; text-align: right; color: var(--text-light); margin-top: 5px;">
+            <span id="charCount">255</span> characters remaining
+        </small>
+    </div>
+    
+    <button type="submit" class="gaurs-button"><liferay-ui:message key="Submit Ticket" /></button>
+
+    <div class="gaurs-link">
+        <a href="/group/guest/login"><liferay-ui:message key="Back to Login" /></a>
+    </div>
+</form>
+
+
+<div class="gaurs-popup" id="successPopup">
+    <div class="gaurs-popup-content">
+        <div class="gaurs-popup-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h3 class="gaurs-popup-title"><liferay-ui:message key="Ticket Submitted Successfully!" /></h3>
+        <p class="gaurs-popup-message"><liferay-ui:message key="Your ticket has been submitted successfully. We'll get back to you soon." /></p>
+        
+        <div class="popup-details">
+            <div class="popup-item">
+                <span>Name of Applicant:</span> <span id="applicant_name"></span>
+            </div>
+            <div class="popup-item">
+                <span>Name of Department:</span> <span id="department_name"></span>
+            </div>
+            <div class="popup-item">
+                <span>Reference Number:</span> <span id="reference_number"></span>
+            </div>
+        </div>
+        
+        <button type="button" class="gaurs-popup-button" id="closePopup"><liferay-ui:message key="Close" /></button>
+    </div>
+</div>
+
+<script>
+$(document).ready(function() {
+    $('#ticketTitle').on('input', function() {
+        var maxLength = 255;
+        var currentLength = $(this).val().length;
+        var remaining = maxLength - currentLength;
+        $('#charCount').text(remaining);
+        
+        if (remaining < 0) {
+            $(this).val($(this).val().substring(0, maxLength));
+            $('#charCount').text(0);
+        }
+    });
+
+    $('#ticketForm').on('submit', function(e) {
+        if ($('#ticketTitle').val().length > 255) {
+            alert('Ticket title must be 255 characters or less');
+            return false;
+        }
+        
+        e.preventDefault();
+        $('#successPopup').addClass('show');
+    });
+    
+    $('#closePopup').on('click', function() {
+        $('#successPopup').removeClass('show');
+    });
+});
+</script>
+
+
+<% } %>
 
                     <%if(friendlyURL.equals("ticket-admin")){ %>
 
@@ -191,6 +518,7 @@
 
                         <!-- Style for cards and pagination -->
                         <style>
+                        
                             .filter-container {
                                 display: flex;
                                 gap: 34px;
@@ -586,4 +914,5 @@
                             }
                         </style>
 
-                        <%} %>
+                        <%} %> 
+                      
