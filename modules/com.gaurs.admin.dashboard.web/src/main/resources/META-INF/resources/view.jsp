@@ -275,7 +275,6 @@
         line-height: 1.5;
     }
     
-    //calender 
     .gaur-dashboard-header{
     font-weight:600;
     }
