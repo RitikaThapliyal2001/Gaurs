@@ -515,17 +515,17 @@
 									</div>
 									<div class="legend-container">
 										<ul>
-											<li><span style="background-color: #F6F6F6;"></span>Residential
+											<li><span style="background-color: #F6F6F6;"></span>Total Task
 											</li>
-											<li><span style="background-color: #FFAE4C;"></span>Premium</li>
-											<li><span style="background-color: #262262;"></span>Commercial
+											<li><span style="background-color: #FFAE4C;"></span>Overdue Task</li>
+											<li><span style="background-color: #262262;"></span>Completed Task
 											</li>
 										</ul>
 										<ul>
-											<li><span style="background-color: #BD1BBA;"></span>Retail</li>
-											<li><span style="background-color: #4C76FF;"></span>Town Ship
+											<!-- <li><span style="background-color: #BD1BBA;"></span>Retail</li> -->
+											<li><span style="background-color: #4C76FF;"></span>In progress Task
 											</li>
-											<li><span style="background-color: #73BD1B;"></span>Luxury</li>
+											<li><span style="background-color: #73BD1B;"></span>Pending Task</li>
 										</ul>
 									</div>
 								</div>
