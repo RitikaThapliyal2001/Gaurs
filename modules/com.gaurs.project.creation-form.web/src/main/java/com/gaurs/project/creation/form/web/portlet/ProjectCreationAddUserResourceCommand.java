@@ -1,5 +1,4 @@
 package com.gaurs.project.creation.form.web.portlet;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
@@ -52,7 +51,7 @@ public class ProjectCreationAddUserResourceCommand implements MVCResourceCommand
 
         boolean isDuplicate = false;
 
-        // ✅ Check for duplicate in projectCreationAddUser API response
+        //Check for duplicate in projectCreationAddUser API response
         for (int i = 0; i < jsonResponse.length(); i++) {
             JSONObject projectJson = jsonResponse.getJSONObject(i);
             try {
@@ -68,7 +67,7 @@ public class ProjectCreationAddUserResourceCommand implements MVCResourceCommand
             }
         }
 
-        // ✅ Check for duplicate in Liferay Users with User Type "Gaurs user"
+        // Check for duplicate in Liferay Users with User Type "Gaurs user"
         if (!isDuplicate) {
             try {
                 List<User> users = UserLocalServiceUtil.getUsers(-1, -1);
@@ -81,7 +80,7 @@ public class ProjectCreationAddUserResourceCommand implements MVCResourceCommand
                     }
 
                     if ("Gaurs user".equalsIgnoreCase(userTypeCF)) {
-                        String fullName = (user.getFirstName() + user.getLastName()).trim();
+                        String fullName =(user.getFirstName() +" "+ user.getLastName()).trim();
                         String email = user.getEmailAddress().trim();
 
                         if (fullName.equalsIgnoreCase(userName) && email.equalsIgnoreCase(userEmail)) {
@@ -95,7 +94,7 @@ public class ProjectCreationAddUserResourceCommand implements MVCResourceCommand
             }
         }
 
-        // ✅ Final Decision: Post API or Reject
+        //Final Decision: Post API or Reject
         if (isDuplicate) {
             apiRequestJSON.put("success", false);
             System.out.println("Duplicate user found. Skipping API post.");

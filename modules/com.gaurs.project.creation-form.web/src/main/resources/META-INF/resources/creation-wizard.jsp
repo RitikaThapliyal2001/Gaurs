@@ -232,48 +232,52 @@
 	border-radius: 8px;
 }
 </style>
-<div class="container">
-	<div class="row">
-		<div class="col-lg-12 col-md-12">
-			<div class="form-wizard">
-				<div class="form">
-					<div class="form-wizard-header">
-						<ul class="list-unstyled form-wizard-steps clearfix">
-							<li class="active">
-								<p class="application-form-lower-heading">Details</p> <span></span>
-							</li>
-							<li>
-								<p class="application-form-lower-heading">Documents</p> <span></span>
-							</li>
-							<li class="form-section">
-								<p class="application-form-lower-heading">Users</p> <span></span>
-							</li>
-							<li class="rm supporting-documents">
-								<p class="application-form-lower-heading">Additional Details</p>
-								<span></span>
-							</li>
-							<li class="rm fee-payment">
-								<p class="application-form-lower-heading">Reference Document</p>
-								<span></span>
-							</li>
-						</ul>
+<section class="project-creation">
+	<div class="form-content">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-lg-12 col-md-12">
+					<div class="form-wizard">
+						<div class="form">
+							<div class="form-wizard-header">
+								<ul class="list-unstyled form-wizard-steps clearfix">
+									<li class="active">
+										<p class="application-form-lower-heading">Details</p> <span></span>
+									</li>
+									<li>
+										<p class="application-form-lower-heading">Documents</p> <span></span>
+									</li>
+									<li class="form-section">
+										<p class="application-form-lower-heading">Users</p> <span></span>
+									</li>
+									<li class="rm supporting-documents">
+										<p class="application-form-lower-heading">Additional Details</p>
+										<span></span>
+									</li>
+									<li class="rm fee-payment">
+										<p class="application-form-lower-heading">Reference Document</p>
+										<span></span>
+									</li>
+								</ul>
+							</div>
+							<%@ include file="/project-creation.jsp"%>
+							<%@ include file="/documents.jsp"%>
+							<%@ include file="/add-user.jsp"%>
+							<%@ include file="/project-creation-additional-details.jsp"%>
+							<%@ include file="/gaurs-final-submission.jsp"%>
+						</div>
 					</div>
-					<%@ include file="/project-creation.jsp"%>
-					<%@ include file="/documents.jsp"%>
-					<%@ include file="/add-user.jsp"%>
-					<%@ include file="/project-creation-additional-details.jsp"%>
-					<%@ include file="/user-details.jsp"%>
-					<%@ include file="/gaurs-final-submission.jsp"%>
 				</div>
 			</div>
 		</div>
 	</div>
-</div>
+</section>
+
 
 <script>
 var nextWizardStep = true;
     jQuery(document).ready(function () {
-    	debugger;
+    	fetchUserDataInTable();
     	$(".form-wizard-previous-btn").css({"opacity":"0.4", "pointer-events":"none", "cursor":"default"});
     	var currentStageForDoc="<%=currentStage%>";
     	var folderId="<%=folderId%>";
@@ -289,7 +293,6 @@ var nextWizardStep = true;
             });
         }
     	
-    	
       // click on next button
       jQuery('.form-wizard-next-btn').click(function () {
         var parentFieldset = jQuery(this).parents('.wizard-fieldset');
@@ -298,8 +301,24 @@ var nextWizardStep = true;
         saveProjectCreationFormDetail();
         parentFieldset.find('#documents-box').removeClass("hide");
         }if(parentFieldset.is('#doumentsFieldset')){
+        	fetchUserDataInTable();
         	jQuery('#userFieldset').addClass('show');
-        	saveTheDataOfAddUser();
+        	new DataTable('#user-list-table', {
+    	        columnDefs: [
+    	            {
+    	                targets: [0],
+    	                orderData: [0, 1]
+    	            },
+    	            {
+    	                targets: [1],
+    	                orderData: [1, 0]
+    	            },
+    	            {
+    	                targets: [4],
+    	                orderData: [4, 0]
+    	            }
+    	        ]
+    	    });
         }if(parentFieldset.is('#userFieldset')){
         	jQuery('#project-creation-additional-detail').addClass('show');
         	saveDataOfProjectCreationAdditionalDetail();
