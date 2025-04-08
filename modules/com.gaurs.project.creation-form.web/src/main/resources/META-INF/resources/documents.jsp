@@ -1,4 +1,5 @@
 <fieldset class="wizard-fieldset" id="documentsFieldset">
+<!--get the embed document and media foler dynamically in the basis of folderId  -->
 <%  if(folderId>0) {%>
 <div id="documents-box" class="hide">
 <liferay-portlet:runtime 

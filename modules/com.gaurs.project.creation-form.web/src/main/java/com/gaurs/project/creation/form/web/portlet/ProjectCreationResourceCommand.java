@@ -89,7 +89,10 @@ public class ProjectCreationResourceCommand implements MVCResourceCommand {
 			apiRequestJSON.put("projectExpectedDeliveryDate", expectedDeliveryDate);
 			commonUtilService.postApi(apiRequestJSON, resourceRequest, commonUtilService.constantsUtil("Project"));
 			jsonOBJ.put("projectTitle", projectTitle);
+			jsonOBJ.put("projectDate", projectDate);
+			jsonOBJ.put("description", description);
 			jsonOBJ.put("projectCategory", projectCategory);
+			jsonOBJ.put("expectedDeliveryDate", expectedDeliveryDate);
 			jsonFeed.put("APP_DATA", jsonOBJ);
 			ServiceContext serviceContext = new ServiceContext();
 			serviceContext.setScopeGroupId(groupId);
