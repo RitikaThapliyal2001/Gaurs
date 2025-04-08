@@ -30,7 +30,7 @@ public class GaursPostLoginAction implements LifecycleAction {
 	public void processLifecycleEvent(LifecycleEvent lifecycleEvent)
 		throws ActionException {
 
-        String url = "/web/guest/dashboard"; 
+        String url = "/group/guest/dashboard"; 
     	long userId = 0;
     	HttpServletRequest request = lifecycleEvent.getRequest();
     	try {

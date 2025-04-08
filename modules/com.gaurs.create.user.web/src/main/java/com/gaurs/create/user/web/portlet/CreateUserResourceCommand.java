@@ -12,6 +12,7 @@ import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.UserConstants;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
+import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
@@ -122,6 +123,9 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 					expandoConsultant.setAttribute(consultantType, consultantValue);
 
 					UserLocalServiceUtil.updateUser(user);
+					long userSiteGroupId = 41193L;
+					assignSiteMembership(user, themeDisplay, roleId, userSiteGroupId);
+
 				}
 				responseObject.put("response", "0");
 			} catch (PortalException e) {
@@ -151,6 +155,48 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 
 		return false;
 	}
+
+	
+	private void assignSiteMembership(User user, ThemeDisplay themeDisplay, long roleId, long userSiteGroupId) {
+	    try {
+	        Role gaurAdminRole = RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), "Gaur Admin");
+	        long gaurAdminRoleId = gaurAdminRole.getRoleId();
+
+	        // Remove all existing site memberships
+	        long[] userGroups = user.getGroupIds();
+	        for (long groupId : userGroups) {
+	            UserLocalServiceUtil.deleteGroupUser(groupId, user.getUserId());
+	        }
+
+	        // Assign correct site membership
+	        if (roleId == gaurAdminRoleId) {
+	            long adminSiteGroupId = getSiteGroupIdByName(themeDisplay, "Admin Portal");
+	            if (adminSiteGroupId > 0) {
+	                UserLocalServiceUtil.addGroupUser(adminSiteGroupId, user.getUserId());
+	            }
+	        } else {
+	            if (userSiteGroupId > 0) {
+	                UserLocalServiceUtil.addGroupUser(userSiteGroupId, user.getUserId());
+	            }
+	        }
+	    } catch (Exception e) {
+	        _log.error("Error assigning site membership", e);
+	    }
+	}
+
+
+
+
+	private long getSiteGroupIdByName(ThemeDisplay themeDisplay, String siteName) {
+	    try {
+	    	System.out.println("---------siteName---------"+siteName);
+	        return GroupLocalServiceUtil.getGroup(themeDisplay.getCompanyId(), siteName).getGroupId();
+	    } catch (PortalException e) {
+	        _log.error("Site not found: " + siteName, e);
+	        return 0;
+	    }
+	}
+
 
 	@Reference
 	ComGaursCommonUtil comGaursCommonUtil;
