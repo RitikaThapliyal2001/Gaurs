@@ -85,7 +85,7 @@
                 	        "<div class='controls'>" +
                 	        "<div class='boxes'>" +
                 	        "<span><strong>Priority :</strong> " + entry.priority + "</span>" +  // Removed dropdown
-                	        "<label for='status1' class='mr-2'><strong>Ticket Status :</strong></label>" +
+                	        "<label for='status1' class='mr-2'><strong class='ticket-status'>Ticket Status :</strong></label>" +
                 	        "<select id='status1' onchange=\"ticketUpdateData('" + entry.id + "', 'ticketStatus', this.value)\" class='dropdown status-dropdown'>" +
                 	        "<option " + (entry.ticketStatus == 'Open' ? 'selected' : '') + ">Open</option>" +
                 	        "<option " + (entry.ticketStatus == 'In Progress' ? 'selected' : '') + ">In Progress</option>" +

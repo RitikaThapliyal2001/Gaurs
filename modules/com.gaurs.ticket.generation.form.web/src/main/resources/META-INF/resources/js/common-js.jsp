@@ -723,38 +723,39 @@
 
          // Apply styles based on selected value
          if (selectedValue === "High") {
-             selectBox.style.backgroundColor = "#FF8585";
-             statusBox.style.backgroundColor = "#FF8585";
-             assignedBox.style.backgroundColor = "#FF8585";
-             selectBox.style.color = "#fff";
-             statusBox.style.color = "#fff";
-             assignedBox.style.color = "#fff";
+             selectBox.style.backgroundColor = "var(--warning)";
+             statusBox.style.backgroundColor = "var(--warning)";
+             assignedBox.style.backgroundColor = "var(--warning)";
+             selectBox.style.color = "var(--white)";
+             statusBox.style.color = "var(--white)";
+             assignedBox.style.color = "var(--white)";
              taskCard.classList.add("high");
          } else if (selectedValue === "Low") {
-             selectBox.style.backgroundColor = "#73BD1B";
-             statusBox.style.backgroundColor = "#73BD1B";
-             assignedBox.style.backgroundColor = "#73BD1B";
-             selectBox.style.color = "#fff";
-             statusBox.style.color = "#fff";
-             assignedBox.style.color = "#fff";
+             selectBox.style.backgroundColor = "var(--primary)";
+             statusBox.style.backgroundColor = "var(--primary)";
+             assignedBox.style.backgroundColor = "var(--primary)";
+             selectBox.style.color = "var(--white)";
+             statusBox.style.color = "var(--white)";
+             assignedBox.style.color = "var(--white)";
              taskCard.classList.add("low");
          } else if (selectedValue === "Normal") {
-             selectBox.style.backgroundColor = "#E1EAF9";
-             statusBox.style.backgroundColor = "#E1EAF9";
-             assignedBox.style.backgroundColor = "#E1EAF9";
-             selectBox.style.color = "#000000";
-             statusBox.style.color = "#000000";
-             assignedBox.style.color = "#000000";
+             selectBox.style.backgroundColor = "var(--gray-100)";
+             statusBox.style.backgroundColor = "var(--gray-100)";
+             assignedBox.style.backgroundColor = "var(--gray-100)";
+             selectBox.style.color = "var(--black)";
+             statusBox.style.color = "var(--black)";
+             assignedBox.style.color = "var(--black)";
              taskCard.classList.add("normal");
-         } else if (selectedValue === "Open") {
-             selectBox.style.backgroundColor = "#00BAFF";
-             statusBox.style.backgroundColor = "#00BAFF";
-             assignedBox.style.backgroundColor = "#00BAFF";
-             selectBox.style.color = "#fff";
-             statusBox.style.color = "#fff";
-             assignedBox.style.color = "#fff";
-             taskCard.classList.add("open");
-         }
+            }
+        //   else if (selectedValue === "Open") {
+        //      selectBox.style.backgroundColor = "#00BAFF";
+        //      statusBox.style.backgroundColor = "#00BAFF";
+        //      assignedBox.style.backgroundColor = "#00BAFF";
+        //      selectBox.style.color = "var(--white)";
+        //      statusBox.style.color = "var(--white)";
+        //      assignedBox.style.color = "var(--white)";
+        //      taskCard.classList.add("open");
+        //  }
      }
 
 

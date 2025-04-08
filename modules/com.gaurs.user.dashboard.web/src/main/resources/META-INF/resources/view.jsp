@@ -1,10 +1,4 @@
 <%@ include file="/init.jsp" %>
-
-<p>
-	<b><liferay-ui:message key="comgaursuserdashboardweb.caption"/></b>
-</p>
-
-
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js'></script>
 
@@ -322,7 +316,7 @@
 									stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
 
-							<span class="percentage ml-2">44.42%</span></small>
+							<span class="percentage ml-2">4.42%</span></small>
 					</div>
 				</div>
 			</div>
@@ -503,23 +497,23 @@
 				</div>
 			</div>
 
-			<div class="col-md-12 mt-4">
-				<div class="card shadow-sm chart custom-card">
-					<div class="card-body">
-						<div class="container">
+			<div class="col-md-12">
+				<div class="card shadow-sm">
+					<div class="card-body mt-2">
+						<div class="container" id="dataChart">
 							<div class="row">
 								<div class="col-md-6">
 									<div id="chart-container">
 										<canvas id="projectCategoryChart" width="431" height="413"
 											style="display: block; box-sizing: border-box; height: 230px; width: 240px;"></canvas>
-										<div class="center-text">Category<br>Percentage</div>
+										<div class="center-text">Task<br>Percentage</div>
 									</div>
 								</div>
 								<div class="col-md-6 mt-5">
 									<div class="chart-heading">
-										<h3>Project Category</h3>
+										<h3>Task Summary</h3>
 									</div>
-									<!-- <div class="legend-container">
+									<div class="legend-container">
 										<ul>
 											<li><span style="background-color: #F6F6F6;"></span>Residential
 											</li>
@@ -533,10 +527,7 @@
 											</li>
 											<li><span style="background-color: #73BD1B;"></span>Luxury</li>
 										</ul>
-									</div> -->
-
-									<div class="legend-container"></div>
-
+									</div>
 								</div>
 							</div>
 
@@ -698,52 +689,52 @@
 
 
 <script>
-    // Chart Configuration
-
-    var data = {
-        labels: [
-            'Residential',
-            'Premium',
-            'Commercial',
-            'Retail',
-            'Town Ship',
-            'Luxury'
-        ],
-        datasets: [{
-            data: [20, 15, 20, 20, 15, 15],
-
-            backgroundColor: [
-                '#F6F6F6', // Residential - Light Grey
-                '#FFAE4C', // Premium - Orange
-                '#262262', // Commercial - Navy Blue
-                '#BD1BBA', // Retail - Red
-                '#4C76FF', // Town Ship - Purple
-                '#73BD1B'  // Luxury - Green
+   // Pie Chart Data
+   var ctx = document.getElementById('projectCategoryChart').getContext('2d');
+        var data = {
+            labels: [
+                'Residential',
+                'Premium',
+                'Commercial',
+                'Retail',
+                'Town Ship',
+                'Luxury'
             ],
-            borderWidth: 1,
-            hoverOffset: 22
-        }]
-    };
+            datasets: [{
+                data: [20, 15, 20, 20, 15, 15],
+                backgroundColor: [
+                    '#F6F6F6', // Residential - Light Grey
+                    '#FFAE4C', // Premium - Orange
+                    '#262262', // Commercial - Navy Blue
+                    '#BD1BBA', // Retail - Red
+                    '#4C76FF', // Town Ship - Purple
+                    '#73BD1B'  // Luxury - Green
+                ],
+                borderWidth: 1,
+                hoverOffset: 18
+            }]
+        };
 
-    var config = {
-        type: 'doughnut',
-        data: data,
-        options: {
-            cutout: '60%', // Cutout to create inner circle
-            plugins: {
-                legend: {
-                    display: false
+        // Chart Configuration
+        var config = {
+            type: 'doughnut',
+            data: data,
+            options: {
+                cutout: '60%', // Cutout to create inner circle
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        enabled: true
+                    }
                 },
-                tooltip: {
-                    enabled: true
-                }
-            },
-            responsive: true,
-            maintainAspectRatio: false
-        }
-    };
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        };
 
-    var projectCategoryChart = new Chart(ctx, config);
+        var projectCategoryChart = new Chart(ctx, config);
 
 
     // sales chart bar
@@ -785,6 +776,7 @@
             }
         }
     });
+
 
     document.addEventListener('DOMContentLoaded', function() {
         var calendarEl = document.getElementById('calendar');
