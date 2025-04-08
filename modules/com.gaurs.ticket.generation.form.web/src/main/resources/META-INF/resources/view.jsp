@@ -516,9 +516,9 @@
                                 align-items: center;
                                 gap: 8px;
                                 padding: 10px 16px;
-                                border: 1px solid #d1d1d1;
+                                border: 1px solid var(--gray-400);
                                 border-radius: 8px;
-                                background: white;
+                                background: var(--white);
                                 cursor: pointer;
                                 font-size: 14px;
                                 font-weight: 500;
@@ -531,11 +531,11 @@
                                 position: absolute;
                                 top: 110%;
                                 left: 0;
-                                background: white;
-                                border: 1px solid #d1d1d1;
+                                background: var(--white);
+                                border: 1px solid var(--gray-400);
                                 border-radius: 8px;
                                 width: 150px;
-                                box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+                                box-shadow: 0px 4px 8px var(--black);
                                 z-index: 10;
                             }
 
@@ -555,10 +555,10 @@
                                 display: flex;
                                 justify-content: space-between;
                                 align-items: flex-start;
-                                background: white;
+                                background: var(--white);
                                 padding: 16px;
                                 box-shadow: 0px 0px 23px 4px rgba(0, 0, 0, 0.1);
-                                border-left: 8px solid #FF8585;
+                                border-left: 8px solid var(--warning);
                                 margin-top: 15px;
                             }
 
@@ -598,17 +598,17 @@
                             }
 
                             .priority.low {
-                                color: #73BD1B;
+                                color: var(--primary);
                                 border: none;
                             }
 
                             .priority.normal {
-                                color: #E1EAF9;
+                                color: var(--white);
                                 border: none;
                             }
 
                             .priority.high {
-                                color: #FF8585;
+                                color: var(--warning);
                                 border: none;
                             }
 
@@ -651,15 +651,15 @@
                             }
 
                             .priority-dropdown {
-                                background-color: #6ebf4b;
-                                color: white;
+                                background-color: var(--primary);
+                                color: var(--white);
                                 padding: 4px 6px 6px 2px;
                                 margin: 10px 9px
                             }
 
                             .status-dropdown {
-                                background-color: #FF8585;
-                                color: white;
+                                background-color: var(--warning);
+                                color: var(--white);
                                 padding: 7px 0px 7px 2px;
                                 margin: 10px 0px;
                                 width: 137px;
@@ -670,8 +670,8 @@
                             }
 
                             .assigned-dropdown {
-                                background-color: #FF8585;
-                                color: white;
+                                background-color: var(--warning);
+                                color: var(--white);
                                 width: 364px;
                             }
 
@@ -689,8 +689,8 @@
                                 display: flex;
                                 align-items: center;
                                 padding: 0px 4px 0px 10px;
-                                background-color: #fff;
-                                border: 1px solid #ccc;
+                                background-color: var(--white);
+                                border: 1px solid var(--gray-500);
                                 border-radius: 4px;
                                 cursor: pointer;
                             }
@@ -736,8 +736,8 @@
                             }
 
                             .select-box {
-                                background-color: #FF8585;
-                                color: white;
+                                background-color: var(--warning);
+                                color:var(--white);
                                 font-size: 16px;
                                 padding: 8px;
                                 border: none;
@@ -752,31 +752,31 @@
                             }
 
                             option {
-                                background-color: #fff;
-                                color: #000000;
+                                background-color: var(--white);
+                                color: var(--black);
                             }
 
                             .normal-option {
-                                color: #000000;
+                                color: var(--black);
                             }
 
                             .task-card.low {
-                                border-left: 8px solid #6ebf4b;
+                                border-left: 8px solid var(--primary);
                             }
 
                             .task-card.normal {
-                                border-left: 8px solid #E1EAF9;
+                                border-left: 8px solid var(--gray-100);
                             }
 
-                            .task-card.open {
+                            /* .task-card.open {
                                 border-left: 8px solid #00BAFF;
-                            }
+                            } */
 
                             input[type="date"] {
                                 appearance: none !important;
                                 padding-right: 9px;
                                 text-align: right;
-                                width: 112px;
+                                width: 125px;
                                 position: relative;
                                 top: 1px;
                                 height:23px;
@@ -790,9 +790,9 @@
 
                             .custom-dropdown {
                                 border-radius: 8px;
-							    border: 1px solid #EFEFEF;
+							    border: 1px solid var(--white);
 							    padding: 4px;
-							    background-color: var(--white);
+							    background-color:var(--white);
                             }
 
                             .recent-ticket-list {
@@ -811,26 +811,26 @@
                             }
 
                             #pagination button {
-                                border: 1px solid #e0e0e0;
+                                border: 1px solid var(--gray-500);
                                 border-radius: 6px;
                                 padding: 5px 12px;
                                 font-size: 13px;
-                                background-color: #fff;
-                                color: #333;
+                                background-color:var(--white);
+                                color: var(--gray-200);
                                 /* Dark text for better readability */
                                 cursor: pointer;
                                 transition: background-color 0.3s ease, transform 0.3s ease;
                             }
 
                             #pagination button:disabled {
-                                background-color: #f9f9f9;
-                                color: #ccc;
+                                background-color: var(--gray-400);
+                                color: var(--gray-500);
                                 cursor: not-allowed;
-                                border-color: #d3d3d3;
+                                border-color: var(--gray-300);
                             }
 
                             #pagination button:active {
-                                background-color: #e0e0e0;
+                                background-color: var(--gray-500);
                                 /* Darker background on click */
                                 transform: translateY(0);
                                 /* Remove lift effect */
