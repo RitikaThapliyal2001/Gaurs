@@ -454,3 +454,6 @@ table.dataTable.display > tbody > tr:nth-child(odd) > .sorting_2, table.dataTabl
 table.dataTable.hover > tbody > tr:hover > *, table.dataTable.display > tbody > tr:hover > * {
     box-shadow: none !important;
 }
+table.dataTable th.dt-type-date, table.dataTable td.dt-type-date{
+    text-align: left!important;
+}
