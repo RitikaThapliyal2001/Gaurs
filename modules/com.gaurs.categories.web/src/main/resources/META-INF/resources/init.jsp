@@ -28,6 +28,7 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 						<div class="form-group">
 							<label for="edit-first-name">Category</label>
 							<input type="text" class="form-control" placeholder="Category" id="editTitle" name="editTitle">
+							<span class="error-text" id="editTitleError"></span>
 						</div>
 					</div>
 					<div class="col-md-6">

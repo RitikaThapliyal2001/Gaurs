@@ -419,10 +419,10 @@ async function editRow(button, userId) {
     var lastName = fullName.split(" ").slice(1).join(" ");
     $('#edit-first-name').val(firstName);
     $('#edit-last-name').val(lastName);
-    var department = row.find("td:eq(2)").text().trim();
-    var email = row.find("td:eq(3)").text().trim();
-    var role = row.find("td:eq(4)").text().trim();
-    var consultant = $("#con-val-"+userId).val();
+    var email = row.find("td:eq(2)").text().trim();
+    var role = row.find("td:eq(3)").text().trim();
+    var department = row.find("td:eq(4)").text().trim();
+    var consultant =row.find("td:eq(5)").text().trim();
     $("#original-role-val").val(role);
     $("#original-email-val").val(email);
     $('#edit-user-id').val(userId);
