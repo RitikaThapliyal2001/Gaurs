@@ -150,7 +150,7 @@ function categoryAdd() {
         },
         success: function(response) {
             categoryGetting();
-        	Liferay.Util.openToast({message: "Category Added Successfully", type: 'success'});
+        	Liferay.Util.openToast({message: "Category added successfully", type: 'success'});
             $("#title").val("");
             $("#description").val("");
             $(".dt-error-message").hide();
@@ -245,10 +245,10 @@ function saveEditButton() {
                 row.find("td:eq(1)").text(updatedCategory);
                 row.find("td:eq(2)").text(updatedDescription);
                 row.find("td:eq(5)").text(editStatus);
-                closeModal();
-                Liferay.Util.openToast({message: "Category Updated Successfully", type: 'success'});
+                $("#editModal").modal("hide");
+                Liferay.Util.openToast({message: "Category updated successfully", type: 'success'});
             } else {
-                $("#editTitleError").text("Category already exists!").show();
+                $("#editTitleError").text("Category already exists").show();
                 $("#editTitle").closest('.dt-modal-form-group').addClass('has-error');
             }
           
@@ -287,7 +287,7 @@ $("#confirmDeleteButton").click(function() {
             closeModal();
             deleteId = null;
             deleteRowReference = null;
-            Liferay.Util.openToast({message: "Category Deleted Successfully", type: 'success'});
+            Liferay.Util.openToast({message: "Category deleted successfully", type: 'success'});
         },
         error: function(xhr) {
             alert("Error deleting category: " + xhr.responseText);

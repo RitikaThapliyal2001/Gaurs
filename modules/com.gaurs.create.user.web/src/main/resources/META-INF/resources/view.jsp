@@ -19,14 +19,14 @@
 					<div class="form-group">
 						<label for="first-name">First Name</label> 
 						<input type="text" class="form-control" placeholder="Name" id="first-name" name="first-name" placebolder="Name" required>
-						<span id="first-name-validation" class="hide error-text">Please enter First Name</span>
+						<span id="first-name-validation" class="hide error-text">Please enter your first name</span>
 					</div>
 				</div>
 				<div class="col-md-4">
 					<div class="form-group">
 						<label for="last-name">Last Name</label> 
 						<input type="text" class="form-control" placeholder="Name" id="last-name" name="last-name" required>
-						<span id="last-name-validation" class="hide error-text">Please enter Last Name</span>
+						<span id="last-name-validation" class="hide error-text">Please enter your last name</span>
 					</div>
 				</div>
 				<div class="col-md-4">
@@ -49,7 +49,7 @@
 								<option value="Guest">Guest</option>
 							</select> 
 						</div>
-						<span id="role-validation" class="hide error-text">Please select a Role</span>
+						<span id="role-validation" class="hide error-text">Please select a role</span>
 					</div>
 				</div>
 				<div class="col-md-4">
@@ -57,6 +57,7 @@
 						<label for="product-name">Department</label>
 						<input type="text" class="form-control" placeholder="Department" id="department" name="department"
 							required>
+						<span id="department-validation" class="hide error-text">Please enter your department</span>
 					</div>
 				</div>
 				<div class="col-md-4">
@@ -67,6 +68,7 @@
 								<option value="Internal Consultant">Internal Consultant</option>
 								<option value="External Consultant">External Consultant</option>
 							</select>  
+							<span id="consultant-validation" class="hide error-text">Please enter the type of consultant</span>
 			              </div> 
 	             	</div>
 	            </div>
@@ -79,7 +81,7 @@
         						<i id="eye-icon" class="fa fa-eye"></i>
      					 	</span> -->
 						</div>
-						<span id="password-validation" class="hide error-text">Please enter Password</span>
+						<span id="password-validation" class="hide error-text">Please enter your password</span>
 					</div>
 				</div>
 				<div class="col-md-4">
@@ -259,7 +261,7 @@ function addingUser() {
 				console.log("Response of User :"+response);
 				if(response=="0"){
 					$("#email-validation").addClass("hide");
-					Liferay.Util.openToast({message: "User Created Successfully", type: 'success'});
+					Liferay.Util.openToast({message: "User created successfully", type: 'success'});
 					gettingUserList();
 					$("#email-validation").text("");
 					$("#first-name").val("");
@@ -273,7 +275,7 @@ function addingUser() {
 					$("#consultant").val("");
 				}else if(response=="1"){
 					$("#email-validation").removeClass("hide");
-					$("#email-validation").text("Email Id Already Exist");
+					$("#email-validation").text("Email ID already exists");
 				}
 			}
 		},
@@ -332,10 +334,35 @@ function fieldValidation() {
 	} else {
 		$("#last-name-validation").addClass("hide");
 	}
+	
+	role = $("#role").val();
+	if (!role) {
+		$("#role-validation").removeClass("hide")
+		submit = false;
+	} else {
+		$("#role-validation").addClass("hide");
+	}
+	
+	department = $("#department").val();
+	if (!department) {
+		$("#department-validation").removeClass("hide")
+		submit = false;
+	} else {
+		$("#department-validation").addClass("hide");
+	}
+	
+	consultant = $("#consultant").val();
+	if (!consultant) {
+		$("#consultant-validation").removeClass("hide")
+		submit = false;
+	} else {
+		$("#consultant-validation").addClass("hide");
+	}
+	
 	email = $("#email").val();
 	if (!email) {
 		$("#email-validation").removeClass("hide");
-		$("#email-validation").text("Please enter your Email");
+		$("#email-validation").text("Please enter your email");
 		submit = false;
 	} else {
 		$("#email-validation").addClass("hide");
@@ -453,7 +480,7 @@ function editUser(){
 	     editEmail= $('#edit-email').val();
 	     confirmedEmail="";
 	        if (editEmail && !emailPattern.test(editEmail)) {
-	                $("#edit-email-validation").removeClass("hide").text("Invalid email format.");
+	                $("#edit-email-validation").removeClass("hide").text("Invalid email format");
 	                submitEdit = false;
 	        } else {
 	            $("#edit-email-validation").addClass("hide");
@@ -470,6 +497,51 @@ function editUser(){
                   $("#edit-confirm-password-validation").addClass("hide");
                  }
              }
+            
+            if(!editFirstName){
+            	 $("#edit-first-name-validation").removeClass("hide");
+            	 submitEdit = false;
+            }else{
+            	$("#edit-first-name-validation").addClass("hide");
+            }
+            
+            if(!editLastName){
+            	 $("#edit-last-name-validation").removeClass("hide");
+            	 submitEdit = false;
+            }else{
+            	$("#edit-last-name-validation").addClass("hide");
+            }
+            
+            if(!editDepartment){
+            	 $("#edit-department-validation").removeClass("hide");
+            	 submitEdit = false;
+            }else{
+            	$("#edit-department-validation").addClass("hide");
+            }
+            
+            if(!editRole){
+            	 $("#edit-role-validation").removeClass("hide");
+            	 submitEdit = false;
+            }else{
+            	$("#edit-role-validation").addClass("hide");
+            }
+            
+            if(!editConsultant){
+            	 $("#edit-consultant-validation").removeClass("hide");
+            	 submitEdit = false;
+            }else{
+            	$("#edit-consultant-validation").addClass("hide");
+            }
+            
+            if(!editEmail){
+            	 $("#edit-email-validation-blank").removeClass("hide");
+            	 submitEdit = false;
+            }else{
+            	$("#edit-email-validation-blank").addClass("hide");
+            }
+            
+            
+            
             if(submitEdit){
 			$.ajax({
 				type : "POST",
@@ -491,11 +563,11 @@ function editUser(){
 				success : function(data) {
 					var response = data.status;
 					if(response=="1"){
-						Liferay.Util.openToast({message: "User Data Updated Successfully", type: 'success'});	
+						Liferay.Util.openToast({message: "User data updated successfully", type: 'success'});	
 						gettingUserList();
 						$('#editUserModal').modal('hide');
 					}else{
-						Liferay.Util.openToast({message: "Email id Already Exist", type: 'danger'});
+						Liferay.Util.openToast({message: "Email ID already exists", type: 'danger'});
 					}
 					
 				},
@@ -543,9 +615,10 @@ function deleteUser(){
                          var response = data.status;
                          if(response=="0"){
                                  gettingUserList();
-                                 Liferay.Util.openToast({message: "User Deleted Successfully", type: 'success'});
+                                 Liferay.Util.openToast({message: "User deleted successfully", type: 'success'});
                          }else{
-                                 Liferay.Util.openToast({message: "Error Occured While Deleting User", type: 'danger'});
+
+                                 Liferay.Util.openToast({message: "Error occurred while deleting the user", type: 'danger'});
                          }
                          $('#deleteUserModal').modal('hide');
                 },

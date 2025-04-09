@@ -52,7 +52,7 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 			</div>
 			<div class="modal-footer">
 				<button type="button" class="btn close-btn hidePopup" data-bs-dismiss="modal">Cancel</button>
-				<button type="button" class="btn update-btn hidePopup" onclick="saveEditButton()">Update</button>
+				<button type="button" class="btn update-btn" onclick="saveEditButton()">Update</button>
 			</div>
 		</div>
 	</div>
@@ -75,7 +75,7 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 							 <h3>Confirm Deletion</h3>
 						</div>
 						<div class="col-md-12">
-							 <p>Are you sure you want to delete this Category? All projects within it will also be deleted. This action cannot be undone.</p>
+							 <p>Are you sure you want to delete this category? All projects within it will also be deleted. This action cannot be undone.</p>
 						</div>
 					</div>
 				</div>
