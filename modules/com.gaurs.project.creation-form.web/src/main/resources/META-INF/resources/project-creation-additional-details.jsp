@@ -33,14 +33,14 @@
                     <input type="text" id="total-number-of-floor" class="form-control" placeholder="10">
                 </div>
             </div>
-            <div class="col-md-4">
+<!--             <div class="col-md-4">
                 <div class="form-group">
                     <label for="expected-delivery-date">Expected Delivery Date</label>
                     <input type="date" id="expected-delivery-date" class="form-control"
                         placeholder="Day  /  Month  /   Year">
                 </div>
             </div>
-        </div>
+ -->        </div>
     </div>
  </section>
  <%@ include file="/creation-wizard-button.jsp"%>
@@ -53,7 +53,7 @@ function saveDataOfProjectCreationAdditionalDetail(){
     var totalNumberOfUnits = $("#total-number-of-units").val();
     var cost = $("#cost").val();
     var totalNumberOfFloor = $("#total-number-of-floor").val();
-    var expectedDeliveryDate = $("#expected-delivery-date").val();
+    /* var expectedDeliveryDate = $("#expected-delivery-date").val(); */
     $.ajax({
         type: "POST",
         url: "${saveDataOfAdditionalDetailUrl}",
@@ -63,7 +63,7 @@ function saveDataOfProjectCreationAdditionalDetail(){
             "<portlet:namespace/>totalNumberOfUnits": totalNumberOfUnits,
             "<portlet:namespace/>cost": cost,
             "<portlet:namespace/>totalNumberOfFloor": totalNumberOfFloor,
-            "<portlet:namespace/>expectedDeliveryDate": expectedDeliveryDate
+            /* "<portlet:namespace/>expectedDeliveryDate": expectedDeliveryDate */
         },
         async: false, 
         success: function (data) {
@@ -73,7 +73,7 @@ function saveDataOfProjectCreationAdditionalDetail(){
             $("#total-number-of-units").val("");
             $("#cost").val("");
             $("#total-number-of-floor").val("");
-            $("#expected-delivery-date").val("");
+            /* $("#expected-delivery-date").val(""); */
             
         },
         error: function (data) {

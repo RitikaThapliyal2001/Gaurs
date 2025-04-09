@@ -13,8 +13,8 @@
     }
 
     .gaur-dashboard-header .dashboard-title{
-        font-weight: 600;
-        font-size: 16px;
+        font-weight: var(--font-weight-normal);
+        font-size: var(--font-size-base);
     }
     .main-box {
         display: flex;
@@ -27,17 +27,17 @@
 
     .main-box .right .sub-text {
         color: #8E8E8E;
-        font-size: 0.9rem;
+        font-size: var(--font-size-sm);
     }
 
     .main-box .right .count-number {
         font-weight: 500;
         line-height: 30px;
-        font-size: 1.2rem;
+        font-size: var(--font-size-lg);
     }
 
     .card-icon {
-        font-size: 24px;
+        font-size: var(--h1-font-size);
         margin-right: 10px;
     }
 
@@ -55,11 +55,11 @@
         border: 1px solid #eaeaea;
         padding: 15px;
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        background-color: #fff;
+        background-color:var(--white);
     }
 
     .custom-card .custom-progress {
-        background-color: #DEF3E6;
+        background-color:var(--success);
         border-radius: 5px;
         text-align: center;
         margin-top: 30px;
@@ -73,14 +73,14 @@
     }
 
     .custom-card .custom-progress .percentage {
-        font-size: 14px;
-        font-weight: 600;
-        color: #7BC999;
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-normal);
+        color:var(--secondary);
     }
 
     /* expired box red */
     .custom-card .custom-progress-low {
-        background-color: #FBE1E1;
+        background-color: var(--info);
         border-radius: 5px;
         text-align: center;
         margin-top: 30px;
@@ -94,9 +94,9 @@
     }
 
     .custom-card .custom-progress-low .low-percentage {
-        font-size: 14px;
-        font-weight: 600;
-        color: #EB7383;
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-normal);
+        color: var(--warning);
     }
 
     /* pi chart */
@@ -122,7 +122,7 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        font-size: 14px;
+        font-size: var(--font-size-sm);
         font-weight: bold;
         color: #666;
         text-align: center;
@@ -131,14 +131,14 @@
     .legend-container {
         display: flex;
         justify-content: space-between;
-        font-size: 14px;
+        font-size: var(--font-size-sm);
     }
 
     .chart-heading h3 {
         margin-top: 0;
         margin-bottom: 20px;
-        font-size: 1rem;
-        font-weight: 600;
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-normal);
     }
 
     .legend-container ul {
@@ -163,30 +163,30 @@
     .analytics-container {
         width: 100%;
         padding: 10px 10px;
-        background-color: #fff;
+        background-color:var(--white);
     }
 
     .analytics-container .main-heading {
-        font-size: 1rem;
+        font-size: var(--font-size-base);
         font-weight: 500;
-        line-height: 1.2rem;
+        line-height:var(--font-size-lg);
     }
 
     .analytics-container .income-percentage-box {
         display: inline-block;
-        background-color: #DEF3E6;
-        color: #7BC999;
+        background-color:var(--success);
+        color:var(--secondary);
         padding: 0px 8px;
         border-radius: 4px;
     }
     .analytics-container .percentage{
-        font-size: 12px;
+        font-size: var(--display1-size);
     }
 
     .analytics-container .expenses-percentage-box {
         display: inline-block;
-        background-color: #FBE1E1;
-        color: #EB7383;
+        background-color: var(--info);
+        color: var(--warning);
         padding: 0px 8px;
         border-radius: 4px;
     }
@@ -198,13 +198,13 @@
         text-align: center;
     }
     .analytics-container .summary-box .bottom-box-heading{
-        font-size: 12px;
+        font-size: var(--display1-size);
         color: #000000B2;
     } 
 
     .analytics-container .summary-box .total-value {
-        font-size: 14px;
-        font-weight: 600;
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-normal);
     }
 
     /* Recent ticket css  */
@@ -212,13 +212,13 @@
     .ticket-container {
         border: 1px solid #00000040;
         border-radius: 5px;
-        background-color: #fff;
+        background-color: var(--white);
     }
 
     .ticket-container .header {
         border-bottom: 1px solid #ddd;
         padding: 12px;
-        font-size: 1.2rem;
+        font-size: var(--font-size-lg);
         text-align: center;
     }
 
@@ -237,16 +237,17 @@
     .task-header .task-left,
     .task-middle,
     .task-right {
-        font-size: 14px;
+        font-size: var(--font-size-sm);
+        flex:1;
     }
 
     .task-header .task-id {
-        font-size: 14px;
-        color: #4D4D4D;
+        font-size: var(--font-size-sm);
+        color: var(--gray-800);
     }
 
     .task-header .task-right .task-date {
-        color: #4D4D4D;
+        color: var(--gray-800);
     }
 
     .task-body .task-title {
@@ -257,26 +258,26 @@
     }
 
     .task-body .task-title .low-priority {
-        color: #73BD1B;
-        font-weight: 700;
+        color: var(--primary);
+        font-weight: var(--font-weight-semi-bold);
     }
     .task-body .task-title .normal-priority {
         color: #7D9AF0;
-        font-weight: 700;
+        font-weight: var(--font-weight-semi-bold);
     }
     .task-body .task-title .high-priority {
         color: #FF8585;
-        font-weight: 700;
+        font-weight: var(--font-weight-semi-bold);
     }
 
     .task-container .task-body .task-description {
-        color: #4D4D4D;
-        font-size: 14px;
+        color: var(--gray-800);
+        font-size: var(--font-size-sm);
         line-height: 1.5;
     }
     
     .gaur-dashboard-header{
-    font-weight:600;
+    font-weight:var(--font-weight-normal);
     }
     .gaur-dashboard-header .month-btn{
         display: flex;
@@ -285,7 +286,7 @@
         padding: 10px 20px;
         border-radius: 8px;
         gap: 10px;
-        font-size: 16px;
+        font-size: var(--font-size-base);
         font-weight: 500;
         border: 1px solid #0000001F;
         background: transparent;
@@ -297,13 +298,13 @@
     /*month dropdown*/
             .custom-dropdown {
                     border-radius: 8px;
-		            border: 1px solid #EFEFEF;
+		            border: 1px solid var(--gray-500);
 		            padding: 4px;
 		            background-color: var(--white);
                 }
             .dropdown-icon svg {
                     margin-left: 10px;
-                    width: 14px;
+                    width: var(--font-size-sm);
                     height: 16px;
                 }
 
@@ -325,10 +326,10 @@
                 .ticket-container .ticket-body .recent-ticket-list .empty-task-heading{
                     color: #0000005e;
                     font-size: 32px;
-                    font-weight: 600;
+                    font-weight: var(--font-weight-normal);
                 }
                 .ticket-container .ticket-body .recent-ticket-list span{
-                    font-size: 24px;
+                    font-size: var(--h1-font-size);
                     color: #00000061;
                 }
                 
@@ -336,10 +337,10 @@
                 .card-body .outer-line .category-main-heading{
                     color: #0000005e;
                     font-size: 26px;
-                    font-weight: 600;
+                    font-weight: var(--font-weight-normal);
                 }
                 .card-body .outer-line span{
-                    font-size: 18px;
+                    font-size: var(--font-size-lg);
                     color: #00000061;
                 }
 </style>
