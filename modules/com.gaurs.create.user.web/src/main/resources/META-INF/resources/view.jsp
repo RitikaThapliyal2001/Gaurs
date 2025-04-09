@@ -19,14 +19,14 @@
 					<div class="form-group">
 						<label for="first-name">First Name</label> 
 						<input type="text" class="form-control" placeholder="Name" id="first-name" name="first-name" placebolder="Name" required>
-						<span id="first-name-validation" class="hide error-text">Please enter First Name</span>
+						<span id="first-name-validation" class="hide error-text">Please enter first name</span>
 					</div>
 				</div>
 				<div class="col-md-4">
 					<div class="form-group">
 						<label for="last-name">Last Name</label> 
 						<input type="text" class="form-control" placeholder="Name" id="last-name" name="last-name" required>
-						<span id="last-name-validation" class="hide error-text">Please enter Last Name</span>
+						<span id="last-name-validation" class="hide error-text">Please enter last name</span>
 					</div>
 				</div>
 				<div class="col-md-4">
@@ -259,7 +259,7 @@ function addingUser() {
 				console.log("Response of User :"+response);
 				if(response=="0"){
 					$("#email-validation").addClass("hide");
-					Liferay.Util.openToast({message: "User Created Successfully", type: 'success'});
+					Liferay.Util.openToast({message: "User created successfully", type: 'success'});
 					gettingUserList();
 					$("#email-validation").text("");
 					$("#first-name").val("");
@@ -273,7 +273,7 @@ function addingUser() {
 					$("#consultant").val("");
 				}else if(response=="1"){
 					$("#email-validation").removeClass("hide");
-					$("#email-validation").text("Email Id Already Exist");
+					$("#email-validation").text("Email id already exist");
 				}
 			}
 		},
@@ -335,7 +335,7 @@ function fieldValidation() {
 	email = $("#email").val();
 	if (!email) {
 		$("#email-validation").removeClass("hide");
-		$("#email-validation").text("Please enter your Email");
+		$("#email-validation").text("Please enter your email");
 		submit = false;
 	} else {
 		$("#email-validation").addClass("hide");
@@ -453,7 +453,7 @@ function editUser(){
 	     editEmail= $('#edit-email').val();
 	     confirmedEmail="";
 	        if (editEmail && !emailPattern.test(editEmail)) {
-	                $("#edit-email-validation").removeClass("hide").text("Invalid email format.");
+	                $("#edit-email-validation").removeClass("hide").text("Invalid email format");
 	                submitEdit = false;
 	        } else {
 	            $("#edit-email-validation").addClass("hide");
@@ -491,11 +491,11 @@ function editUser(){
 				success : function(data) {
 					var response = data.status;
 					if(response=="1"){
-						Liferay.Util.openToast({message: "User Data Updated Successfully", type: 'success'});	
+						Liferay.Util.openToast({message: "User data updated successfully", type: 'success'});	
 						gettingUserList();
 						$('#editUserModal').modal('hide');
 					}else{
-						Liferay.Util.openToast({message: "Email id Already Exist", type: 'danger'});
+						Liferay.Util.openToast({message: "Email id already exist", type: 'danger'});
 					}
 					
 				},
@@ -543,9 +543,9 @@ function deleteUser(){
                          var response = data.status;
                          if(response=="0"){
                                  gettingUserList();
-                                 Liferay.Util.openToast({message: "User Deleted Successfully", type: 'success'});
+                                 Liferay.Util.openToast({message: "User deleted successfully", type: 'success'});
                          }else{
-                                 Liferay.Util.openToast({message: "Error Occured While Deleting User", type: 'danger'});
+                                 Liferay.Util.openToast({message: "Error occured while deleting user", type: 'danger'});
                          }
                          $('#deleteUserModal').modal('hide');
                 },
