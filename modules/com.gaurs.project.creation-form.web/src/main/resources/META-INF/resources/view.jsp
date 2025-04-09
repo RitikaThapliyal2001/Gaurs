@@ -28,6 +28,7 @@ if (currentFriendlyURL.indexOf("/projects") !== -1) {
 
     // Fetch and populate data
     fetchProjectsDataInTable();
+    $(".data-table-box").find(".dt-layout-row").first().addClass("hide");
 
     // Show project list and hide project creation details
     $(".project-details").removeClass("hide");
@@ -38,6 +39,7 @@ if (currentFriendlyURL.indexOf("/projects") !== -1) {
     $(".form-wizard-header").addClass("hide");
 } else {
     $(".project-details").addClass("hide");
+    $(".project-creation").addClass("hide");
     $(".project-creation-section").removeClass("hide");
 }
 

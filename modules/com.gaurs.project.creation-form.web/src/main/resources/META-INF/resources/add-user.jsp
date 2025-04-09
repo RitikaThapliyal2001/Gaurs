@@ -2,44 +2,55 @@
 <portlet:resourceURL var ="userDataGettingUrl" id="/user/data/getting"></portlet:resourceURL>
 <portlet:resourceURL var ="deleteUser" id="/delete/user"></portlet:resourceURL>
 <fieldset class="wizard-fieldset" id="userFieldset">
-<div id="project-creation-add-user">
-    <div>
-        <div class="row">
-            <div class="col-md-5">
-                <div class="form-group">
-                    <p class="form-main-heading">User Name </p>
-                    <input type="text" id="user-name" class="form-control" placeholder="Name">
-                </div>
-            </div>
-            <div class="col-md-5">
-                <div class="form-group">
-                    <p class="form-main-heading">email</p>
-                    <input type="text" id="user-email" class="form-control" mailto:placeholder="ritikathapliyal2001@gmail.com">
-                </div>
-            </div>
-            <div class="col-md-2">
-            <div class="form-group">
-                <button type="button" onclick="saveTheDataOfAddUser();fetchUserDataInTable();" class="btn btn-primary">Add User</button>
-             </div>
-            </div>
-        </div>
-    </div>
-<table id="user-list-table" class="display">
-    <thead>
-        <tr>
-            <th>#</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Roles</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody></tbody>
-</table>
-
-
-</div>
- <%@ include file="/creation-wizard-button.jsp"%>
+	<section class="project-category">
+		<div class="form-content">
+			<div class="container-fluid">
+				<div class="row">
+					<div class="col-md-4">
+						<div class="form-group">
+							<label for="first-name">User Name</label> <input type="text"
+								class="form-control" id="user-name" name="user-name"
+								placeholder="User Name"> <span class="error-text"
+								id="userNameError"></span> <span class="error-text"
+								id="errorCategory"></span>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label for="first-name">Email Address</label> <input type="text"
+								class="form-control" id="user-email" name="user-email"
+								placeholder="Email Address"> <span class="error-text"
+								id="emailError"></span>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group mt-2 pt-2 pr-0">
+							<button type="button"
+								onclick="saveTheDataOfAddUser();fetchUserDataInTable();"
+								class="submit-btn">Add User</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="container-fluid">
+				<div class="user-table data-table-box">
+					<table id="user-list-table" class="dt-table display">
+						<thead>
+							<tr>
+								<th>Sr. No.</th>
+								<th>Name</th>
+								<th>Email</th>
+								<th>Roles</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</section>
+	<%@ include file="/creation-wizard-button.jsp"%>
 </fieldset>
 <script>
 /*save the data of user detail in the click of Add User button*/
@@ -47,6 +58,26 @@
 	function saveTheDataOfAddUser() {
 		userName = $("#user-name").val();
 		userEmail = $("#user-email").val();
+		var isValid = true;
+	    $(".error-text").hide();
+
+	    if (userName === "") {
+	        $("#userNameError").text("Please enter a username").show();
+	        $("#user-name").closest('.dt-form-group').addClass('has-error');
+	        isValid = false;
+	    } else {
+	        $("#user-name").closest('.dt-form-group').removeClass('has-error');
+	    }
+	    if (userEmail === "") {
+	        $("#emailError").text("Please enter email address").show();
+	        $("#user-email").closest('.dt-form-group').addClass('has-error');
+	        isValid = false;
+	    } else {
+	        $("#user-email").closest('.dt-form-group').removeClass('has-error');
+	    }
+	    if (!isValid) {
+	        return; 
+	    }
 		$.ajax({
 		type : "POST",
 		url : "${saveTheDataOfAddUserUrl}",
@@ -59,6 +90,8 @@
 			console.log("Project creation add user data saved successfully");
 			$("#user-name").val("");
 			$("#user-email").val("");
+			$(".dt-error-message").hide();
+            $(".dt-form-group").removeClass('has-error'); 
 		},
 		error : function(data) {
 			console.log("Error saving project details:"+ data.responseText);
@@ -67,6 +100,9 @@
    }
    
 	function fetchUserDataInTable(){
+		$("#documentsFieldset .navigation-bar-secondary").addClass("hide");
+        $("#documentsFieldset .container-view").addClass("mx-0");
+        $("#documentsFieldset .container-fluid-max-xl").css({"max-width":"100%"});
 		$.ajax({
 			type: "POST",
 			url: "${userDataGettingUrl}",
