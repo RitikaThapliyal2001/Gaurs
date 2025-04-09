@@ -513,7 +513,7 @@
                                     %>
                                     <liferay-ui:message key="<%= loginLabel %>" />
                                 </label>
-                                <input type="text" class="gaurs-input" id="<portlet:namespace />login" name="<portlet:namespace />login" placeholder="<liferay-ui:message key='Enter Your ${loginLabel}' />" value="<%= HtmlUtil.escapeAttribute(login) %>" required>
+                                <input type="text" class="gaurs-input" id="<portlet:namespace />login" name="<portlet:namespace />login" placeholder="<liferay-ui:message key='Enter Your Email ${loginLabel}' />" value="<%= HtmlUtil.escapeAttribute(login) %>" required>
                             </div>
 
                             <div class="gaurs-form-group">
