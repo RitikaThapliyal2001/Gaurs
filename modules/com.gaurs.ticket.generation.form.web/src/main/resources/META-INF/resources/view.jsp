@@ -563,8 +563,8 @@
                             }
 
                             .task-left {
-                                flex: 1;
                                 padding-right: 20px;
+                                max-width: 700px;
                             }
 
                             .user-info {
