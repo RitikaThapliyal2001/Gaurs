@@ -78,6 +78,7 @@ public class ProjectUserDataGetResourceCommand implements MVCResourceCommand {
             }
 
             responseJSON.put("users", matchedUsersArray);
+            responseJSON.put("allUserData", apiUsersArray);
             resourceResponse.setContentType("application/json");
             resourceResponse.getWriter().write(responseJSON.toString());
 

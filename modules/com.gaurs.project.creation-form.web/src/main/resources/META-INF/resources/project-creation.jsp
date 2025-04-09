@@ -24,7 +24,7 @@
                             <label for="project-title">Project Title</label>
                             <input type="text" id="project-title" class="form-control"
                                 placeholder="Project Title" value="<%=Validator.isNotNull(projectTitle)?projectTitle:""%>">
-                                <span id="projectTitleValidation" class="hide error-text">Please enter Project Title</span>
+                                <span id="projectTitleValidation" class="hide error-text">Please enter the project title</span>
                         </div>
                     </div>
                     <div class="col-md-4">
@@ -47,8 +47,8 @@
                             <div class="select-wrapper">
 							<select id="project-category" class="form-control select2"  name="project-category" placeholder="Project Category" required>
 								<option value="" disabled selected>Select a Category</option>
-							<span id="projectTitleValidation" class="hide error-text">Please enter Project Title</span>	
 							</select>
+							<span id="projectCategoryValidation" class="hide error-text">Please select a project category</span>	
 						</div>
                         </div>
                     </div>
@@ -68,14 +68,13 @@
 			<div class="wizard-navigation-box-right">
 				<a id="save-continue" href="#"
 					class="btn btn-secondary form-wizard-previous-btn" disabled>Previous </a> 
-					<a href="#" class="btn btn-success" onclick="saveProjectCreationFormDetail();">Next </a>
+					<a href="#" class="btn btn-success next-button" onclick="saveProjectCreationFormDetail();">Next </a>
 			</div>
 		</div>
         <%-- <%@ include file="/creation-wizard-button.jsp"%> --%>
     </section>
 </fieldset>    
 <script>
-
 function saveProjectCreationFormDetail(){
     var projectTitle = $("#project-title").val();
     var projectDate = $("#project-date").val();
@@ -122,7 +121,7 @@ function saveProjectCreationFormDetail(){
             $("#project-date").val("");
             $("#project-desc").val("");
             $("#project-expected-delivery-date").val("");
-            window.location.replace("/project-creation?folderId="+folderId+"&_current_stage=Documents"+"&_com_gaurs_project_creation_form_web_ComGaursProjectCreationFormWebPortlet_data="+projectTitle+"*"+projectDate+"*"+description+"*"+projectCategory+"*"+projectExpectedDeliveryDate);
+            window.location.replace("/group/admin-portal/project-creation?folderId="+folderId+"&_current_stage=Documents"+"&_com_gaurs_project_creation_form_web_ComGaursProjectCreationFormWebPortlet_data="+projectTitle+"*"+projectDate+"*"+description+"*"+projectCategory+"*"+projectExpectedDeliveryDate);
         },
         error: function (data) {
             alert("Error saving project details: " + data.responseText);
@@ -189,11 +188,11 @@ function fetchProjectsDataInTable() {
                 
                 var rowNode = table.row.add([
                     projectId,
-                    title,
+                    '<a href="/group/guest/project-dashboard" target="_blank">' + title + '</a>',
                     category,
                     dateCreated,
                     projectExpectedDeliveryDate,
-                    projectCategory,
+                    'In-Progress',
                     '<button class="dt-action-btn edit download-btn"><i class="fa fa-download"></i></button>'
                 ]).draw(false).node();
                 $(rowNode).find(".download-btn")

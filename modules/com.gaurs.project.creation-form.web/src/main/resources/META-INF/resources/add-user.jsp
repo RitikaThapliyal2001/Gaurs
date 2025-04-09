@@ -1,5 +1,6 @@
 <portlet:resourceURL var ="saveTheDataOfAddUserUrl" id="/save/the/data/of/add/user"></portlet:resourceURL>
 <portlet:resourceURL var ="userDataGettingUrl" id="/user/data/getting"></portlet:resourceURL>
+<portlet:resourceURL var ="deleteUser" id="/delete/user"></portlet:resourceURL>
 <fieldset class="wizard-fieldset" id="userFieldset">
 <div id="project-creation-add-user">
     <div>
@@ -66,31 +67,38 @@
    }
    
 	function fetchUserDataInTable(){
-		debugger;
 		$.ajax({
 			type: "POST",
 			url: "${userDataGettingUrl}",
 			async: false,
 			success: function (data) {
-				debugger;
-				var response = data.users; 
+				var response = data.users;
+				var allData=data.allUserData;
 				var table = $("#user-list-table").DataTable();
 				table.clear();
 				var counter = 1;
 				var reversedArray = response.reverse();
 				$.each(reversedArray, function (index, user) {
-					debugger;
 					var roles = "";
 					if (Array.isArray(user.roles)) {
 						roles = user.roles.join(", ");
 					}
+					   var userId = "";
+		                var matchedUser = allData.find(function (item) {
+		                    return item.email === user.email && item.name === user.fullName;
+		                });
+ 
+		                if (matchedUser) {
+		                    userId = matchedUser.id;
+		                }
+ 
 					var rowNode = table.row.add([
 						counter,
-						user.fullName, 
+						user.fullName,
 						user.email,
 						roles,
 						'<div class="dt-actions">' +
-						'<button class="dt-action-btn delete" onclick="deleteRow(this, \'' + user.email + '\')">' +
+						'<button class="dt-action-btn delete"  onclick="deleteRow(\'' + userId + '\')">' +
 						'<i class="fas fa-trash"></i></button>' +
 						'</div>'
 					]).draw(false).node();
@@ -102,6 +110,24 @@
 			}
 		});
 	}
-
+	
+	function deleteRow(deleteUserId){
+		if (deleteUserId === null) return;
+       $.ajax({
+                 type : "POST",
+                 url : "${deleteUser}",
+                 data : {
+                         "<portlet:namespace/>deleteUserId" : deleteUserId,
+                 },
+                 async:false,
+               success : function(data) {
+                	 fetchUserDataInTable();
+                     Liferay.Util.openToast({message: "User deleted successfully", type: 'success'});
+                },
+                 error : function(data) {
+                 },
+         });
+}
+ 
 
 </script>

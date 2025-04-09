@@ -24,7 +24,8 @@
 
 .form-wizard {
 	color: #888888;
-	padding: 0;
+	padding: 30px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 .form-wizard .form-wizard-header {
@@ -213,6 +214,11 @@
 	align-items: center;
 	justify-content: space-between;
 }
+.wizard-navigation-box .next-button{
+    background: #73BD1B;
+    color: #fff;
+    border:none;
+}
 </style>
 <section class="project-creation">
 	<div class="form-content">
@@ -261,6 +267,19 @@
 
 
 <script>
+/*get category in the previous button*/
+function gettingCategorySelectInPreviousbutton(){
+	debugger;
+	var projectCat1='<%=projectCat%>';
+const optionText =projectCat1;
+const select = document.getElementById("project-category");
+
+for (let i = 0; i < select.options.length; i++) {
+  if (select.options[i].text === optionText) {
+    select.selectedIndex = i;
+    break;
+  }
+}}
 var nextWizardStep = true;
     jQuery(document).ready(function () {
     	fetchUserDataInTable();
@@ -353,13 +372,18 @@ var nextWizardStep = true;
       });
        //click on previous button
       jQuery('.form-wizard-previous-btn').click(function () {
+    	var parentFieldset = jQuery(this).parents('.wizard-fieldset');
+    	/* get category in the previous button*/
+    	 category='<%=projectCat%>';
+         if (parentFieldset.attr('id') === 'documentsFieldset' && category && category.trim() !== '') {
+        	        /* gettingCategorySelectInPreviousbutton(); */
+        }
         var counter = parseInt(jQuery(".wizard-counter").text());;
         var prev = jQuery(this);
         var currentActiveStep = jQuery(this).parents('.form-wizard').find('.form-wizard-steps .active');
         prev.parents('.wizard-fieldset').removeClass("show", "400");
         prev.parents('.wizard-fieldset').prevAll('.wizard-fieldset').first().addClass("show", "400");
         currentActiveStep.removeClass('active').prev().removeClass('activated').addClass('active', "400");
-        
         /* Handle last step */
         var isNextBtnHidden = jQuery('.form-wizard-next-btn').is('.hide')
         if(isNextBtnHidden){

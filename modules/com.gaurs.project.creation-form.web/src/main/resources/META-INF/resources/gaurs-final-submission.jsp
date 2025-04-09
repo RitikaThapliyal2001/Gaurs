@@ -45,11 +45,11 @@
                                 </defs>
                   </svg>
 				<p class="popup-main-heading">Success!</p>
-				<span class="sub-heading">You project has been successfully
+				<span class="sub-heading">Your project has been successfully
 					created.</span>
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn update-btn hidePopup"  onclick="finishProject()" data-dismiss="modal">Done</button>
+				<button type="button" class="btn update-btn hidePopup"  onclick="window.location.href ='https://gaurs.giksindia.com/group/admin-portal/project-creation';" data-dismiss="modal">Done</button>
 			</div>
 		</div>
 	</div>
