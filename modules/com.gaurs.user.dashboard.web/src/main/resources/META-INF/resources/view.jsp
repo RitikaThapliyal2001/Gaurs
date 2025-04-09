@@ -17,8 +17,10 @@
 	}
 
 	.custom-dropdown {
-		border: 1px solid #EFEFEF !important;
-		margin-left: 5px !important;
+		border-radius: 8px;
+		border: 1px solid var(--white);
+	    padding: 4px;
+	    background-color:var(--white);
 	}
 
 	.date-selector:focus {
@@ -29,6 +31,7 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: baseline;
+		margin-top: 10px;
 	}
 
 	.gaur-dashboard-header .dashboard-title {
@@ -40,7 +43,7 @@
 		border: 1px solid #eaeaea;
 		padding: 15px;
 		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-		background-color: #fff;
+		background-color: var(--white);
 	}
 
 	.custom-card .custom-progress {
@@ -76,7 +79,7 @@
 		width: 100%;
 		margin-top: 20px;
 		padding: 10px 10px;
-		background-color: #fff;
+		background-color: var(--white);
 	}
 
 	.analytics-container .main-heading {
@@ -100,7 +103,7 @@
 	.analytics-container .expenses-percentage-box {
 		display: inline-block;
 		background-color: #FBE1E1;
-		color: #EB7383;
+		color: var(--warning);
 		padding: 0px 8px;
 		border-radius: 4px;
 	}
@@ -238,7 +241,11 @@
 
 	.custom-card {
     box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
-}
+    }
+
+	.fc .fc-toolbar{
+		margin-top: 10px!important;
+	}
 </style>
 
 
@@ -497,9 +504,9 @@
 				</div>
 			</div>
 
-			<div class="col-md-12">
+			<div class="col-md-12 mt-4">
 				<div class="card shadow-sm">
-					<div class="card-body mt-2">
+					<div class="card-body">
 						<div class="container" id="dataChart">
 							<div class="row">
 								<div class="col-md-6">

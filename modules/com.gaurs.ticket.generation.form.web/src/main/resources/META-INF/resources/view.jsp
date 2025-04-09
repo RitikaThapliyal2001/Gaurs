@@ -565,7 +565,6 @@
                             .task-left {
                                 flex: 1;
                                 padding-right: 20px;
-                                margin-right: 195px;
                             }
 
                             .user-info {
