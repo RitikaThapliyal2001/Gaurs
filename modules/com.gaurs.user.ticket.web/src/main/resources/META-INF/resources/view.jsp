@@ -196,8 +196,8 @@
             }
 
             .task-left {
-                flex: 1;
                 padding-right: 20px;
+                max-width: 700px;
             }
 
             .user-info {
@@ -505,7 +505,8 @@
 
             .info {
                 display: flex;
-                justify-content: space-around;
+                justify-content: space-between;
+                padding: 0px 9px 0px 10px;
             }
             .ticket-status{
                 margin-left: 10px;

@@ -206,7 +206,7 @@
                      "<portlet:namespace/>data": data,
                  },
                  success: function (response) {
-                	 Liferay.Util.openToast({message: "Task Updated Successfully", type: 'success'});
+                	 Liferay.Util.openToast({message: "Task updated successfully", type: 'success'});
                  },
                  error: function (xhr) {
                  }
