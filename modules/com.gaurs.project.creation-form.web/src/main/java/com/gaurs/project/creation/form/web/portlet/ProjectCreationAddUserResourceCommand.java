@@ -1,7 +1,4 @@
 package com.gaurs.project.creation.form.web.portlet;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectReader;
 import com.gaurs.common.util.api.ComGaursCommonUtil;
 import com.gaurs.project.creation.form.web.constants.ComGaursProjectCreationFormWebPortletKeys;
 import com.liferay.portal.kernel.json.JSONArray;
@@ -42,33 +39,29 @@ public class ProjectCreationAddUserResourceCommand implements MVCResourceCommand
         apiRequestJSON.put("name", userName);
         apiRequestJSON.put("email", userEmail);
 
-        ObjectMapper objectMapper = new ObjectMapper();
-        ObjectReader reader = objectMapper.reader();
-        JsonNode project = null;
-
+       
         JSONArray jsonResponse = commonUtilService.getApi(resourceRequest,
                 commonUtilService.constantsUtil("projectCreationAddUser"));
 
-        boolean isDuplicate = false;
-
-        //Check for duplicate in projectCreationAddUser API response
+        String isDuplicate = "false";
+        
         for (int i = 0; i < jsonResponse.length(); i++) {
-            JSONObject projectJson = jsonResponse.getJSONObject(i);
-            try {
-                project = reader.readTree(projectJson.toString());
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-            String userName1 = project.path("name").asText().trim();
-            String userEmail1 = project.path("email").asText().trim();
-            if (userName.equalsIgnoreCase(userName1) && userEmail.equalsIgnoreCase(userEmail1)) {
-                isDuplicate = true;
-                break;
-            }
-        }
+	        JSONObject ticket = jsonResponse.getJSONObject(i);
+	        String userName1 = ticket.getString("name", ""); 
+	        String userEmail1 = ticket.getString("email", ""); 
+
+	        // Condition: Match userName1 & userEmail1
+	        if (userName.equalsIgnoreCase(userName1) && userEmail.equalsIgnoreCase(userEmail1)) {
+            isDuplicate = "true";
+              break;
+          }
+	    }
+        
+        System.out.println("------------isDuplicate"+isDuplicate);
+        
 
         // Check for duplicate in Liferay Users with User Type "Gaurs user"
-        if (!isDuplicate) {
+        if (isDuplicate.equals("false")) {
             try {
                 List<User> users = UserLocalServiceUtil.getUsers(-1, -1);
                 for (User user : users) {
@@ -84,7 +77,7 @@ public class ProjectCreationAddUserResourceCommand implements MVCResourceCommand
                         String email = user.getEmailAddress().trim();
 
                         if (fullName.equalsIgnoreCase(userName) && email.equalsIgnoreCase(userEmail)) {
-                            isDuplicate = true;
+                            isDuplicate = "true";
                             break;
                         }
                     }
@@ -95,7 +88,7 @@ public class ProjectCreationAddUserResourceCommand implements MVCResourceCommand
         }
 
         //Final Decision: Post API or Reject
-        if (isDuplicate) {
+        if (isDuplicate.equals("false")) {
             apiRequestJSON.put("success", false);
             System.out.println("Duplicate user found. Skipping API post.");
         } else {
@@ -104,6 +97,7 @@ public class ProjectCreationAddUserResourceCommand implements MVCResourceCommand
         }
         return false;
     }
+
 
     @Reference
     private ComGaursCommonUtil commonUtilService;
