@@ -27,12 +27,14 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 							<div class="form-group">
 							<label for="edit-first-name">First Name</label>
 							<input type="text" class="form-control" placeholder="First Name" id="edit-first-name" name="edit-first-name" required>
+							<span id="edit-first-name-validation" class="hide error-text">First name cannot be empty</span>
 							</div>
 						</div>
 						<div class="col-md-4">
 							<div class="form-group">
 							<label for="edit-last-name">Last Name</label>
 							<input type="text" class="form-control" placeholder="Last Name" id="edit-last-name" name="edit-last-name" required>
+							<span id="edit-last-name-validation" class="hide error-text">Last name cannot be empty</span>
 							</div>
 						</div>
 						<div class="col-md-4">
@@ -40,6 +42,7 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 							<label for="edit-email">Email Address</label>
 							<input type="email" class="form-control"  placeholder="brooklynSimmons@example.com" id="edit-email" name="edit-email" required>
 								<span id="edit-email-validation" class="hide error-text"></span>
+								<span id="edit-email-validation-blank" class="hide error-text">Email cannot be empty</span>
 							</div>
 						</div>
 						<div class="col-md-4">
@@ -54,6 +57,7 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 										<option value="User">User</option>
 										<option value="Guest">Guest</option> -->
 									</select> 
+									<span id="edit-role-validation" class="hide error-text">Role cannot be empty</span>
 								</div>
 							</div>
 						</div>
@@ -61,6 +65,7 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 							<div class="form-group">
 							<label for="edit-department">Department</label>
 							<input type="text" class="form-control" placeholder="Department" id="edit-department" name="edit-department" required>
+							<span id="edit-department-validation" class="hide error-text">Department cannot be empty</span>
 							</div>
 						</div>
 						<div class="col-md-4">
@@ -71,6 +76,7 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 										<option value="Internal Consultant">Internal Consultant</option>
 										<option value="External Consultant">External Consultant</option>
 									</select>  
+									<span id="edit-consultant-validation" class="hide error-text">Type of consultant cannot be empty</span>
 				              	</div> 
 			               </div>
 			            </div>
@@ -107,7 +113,7 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 			</div>
 			<div class="modal-footer">
 				<button type="button" class="btn close-btn hidePopup" data-bs-dismiss="modal">Cancel</button>
-				<button type="button" class="btn update-btn hidePopup" onclick="editUser()">Update</button>
+				<button type="button" class="btn update-btn" onclick="editUser()">Update</button>
 			</div>
 		</div>
 	</div>
