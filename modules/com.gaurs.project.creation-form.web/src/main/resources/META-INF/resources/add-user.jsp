@@ -2,7 +2,7 @@
 <portlet:resourceURL var ="userDataGettingUrl" id="/user/data/getting"></portlet:resourceURL>
 <fieldset class="wizard-fieldset" id="userFieldset">
 <div id="project-creation-add-user">
-    <div class="container-fluid">
+    <div>
         <div class="row">
             <div class="col-md-5">
                 <div class="form-group">
@@ -72,22 +72,21 @@
 			url: "${userDataGettingUrl}",
 			async: false,
 			success: function (data) {
+				debugger;
 				var response = data.users; 
 				var table = $("#user-list-table").DataTable();
 				table.clear();
-
 				var counter = 1;
 				var reversedArray = response.reverse();
-
 				$.each(reversedArray, function (index, user) {
+					debugger;
 					var roles = "";
 					if (Array.isArray(user.roles)) {
 						roles = user.roles.join(", ");
 					}
-
 					var rowNode = table.row.add([
 						counter,
-						user.fullName,    // ✅ use fullName, not name
+						user.fullName, 
 						user.email,
 						roles,
 						'<div class="dt-actions">' +

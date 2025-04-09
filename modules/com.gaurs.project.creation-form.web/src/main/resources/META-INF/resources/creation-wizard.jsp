@@ -24,7 +24,7 @@
 
 .form-wizard {
 	color: #888888;
-	padding: 30px;
+	padding: 0;
 }
 
 .form-wizard .form-wizard-header {
@@ -41,8 +41,7 @@
 	text-align: center;
 }
 
-.form-wizard .form-wizard-previous-btn, .form-wizard .form-wizard-save-btn,
-	.form-wizard .form-wizard-save-btn {
+.form-wizard .form-wizard-previous-btn{
 	padding: 12px;
 	background-color: rgba(40, 37, 36, 0.1);
 	border-radius: 4px;
@@ -68,8 +67,7 @@
 }
 
 .form-wizard .form-wizard-next-btn:hover, .form-wizard .form-wizard-next-btn:focus,
-	.form-wizard .form-wizard-previous-btn:hover, .form-wizard .form-wizard-previous-btn:focus,
-	.form-wizard .form-wizard-submit:hover, .form-wizard .form-wizard-submit:focus
+	.form-wizard .form-wizard-previous-btn:hover, .form-wizard .form-wizard-previous-btn:focus
 	{
 	color: #ffffff;
 	opacity: 1;
@@ -97,10 +95,10 @@
 	width: 100%;
 }
 
-.form-wizard .form-group {
+/* .form-wizard .form-group {
 	position: relative;
 	margin: 25px 0;
-}
+} */
 
 .form-wizard .wizard-form-text-label {
 	position: absolute;
@@ -121,7 +119,7 @@
 }
 
 .form-wizard .form-wizard-steps li {
-	width: 20%;
+	width: 24%;
 	float: left;
 	position: relative;
 	text-align: left;
@@ -215,22 +213,6 @@
 	align-items: center;
 	justify-content: space-between;
 }
-
-/* button css */
-.form-group .wizard-navigation-box-right {
-	display: flex;
-	text-align: center;
-	justify-content: center;
-	gap: 40px;
-	margin: auto;
-}
-
-.form-group .wizard-navigation-box-right a {
-	width: 180px;
-	padding: 6px;
-	font-size: 16px;
-	border-radius: 8px;
-}
 </style>
 <section class="project-creation">
 	<div class="form-content">
@@ -240,6 +222,8 @@
 					<div class="form-wizard">
 						<div class="form">
 							<div class="form-wizard-header">
+							   <div class="row">
+							      <div class="col-md-12">
 								<ul class="list-unstyled form-wizard-steps clearfix">
 									<li class="active">
 										<p class="application-form-lower-heading">Details</p> <span></span>
@@ -254,12 +238,14 @@
 										<p class="application-form-lower-heading">Additional Details</p>
 										<span></span>
 									</li>
-									<li class="rm fee-payment">
+									<!-- <li class="rm fee-payment">
 										<p class="application-form-lower-heading">Reference Document</p>
 										<span></span>
-									</li>
+									</li> -->
 								</ul>
 							</div>
+						  </div>
+						</div>	
 							<%@ include file="/project-creation.jsp"%>
 							<%@ include file="/documents.jsp"%>
 							<%@ include file="/add-user.jsp"%>
@@ -289,7 +275,9 @@ var nextWizardStep = true;
             $(".form-wizard-previous-btn").css({
                 "opacity": "1",
                 "pointer-events": "auto",
-                "cursor": "pointer"
+                "cursor": "pointer",
+                "color": "#ffffff",
+                "background-color":"#7493EF",
             });
         }
     	
@@ -297,11 +285,20 @@ var nextWizardStep = true;
       jQuery('.form-wizard-next-btn').click(function () {
         var parentFieldset = jQuery(this).parents('.wizard-fieldset');
         var currentActiveStep = jQuery(this).parents('.form-wizard').find('.form-wizard-steps .active')
-        if (parentFieldset.is('#ProjectCreationFieldset')) {  
-        saveProjectCreationFormDetail();
+        if (parentFieldset.is('#ProjectCreationFieldset')) {
+        	/*apply check when user click in the previous button then the function will not call if the category and the title are same  */
+            var projectTitleToCheck = $("#project-title").val();
+        	var projectCategoryToChek = $("#project-category option:selected").text();
+        	category='<%=projectCat%>';
+        	title='<%=projectTitle%>';
+        	if(category!==projectTitleToCheck && title!==projectTitleToCheck){
+             saveProjectCreationFormDetail();
+        	}
         parentFieldset.find('#documents-box').removeClass("hide");
+        if(category &&title){
+        	window.location.reload();
+        }
         }if(parentFieldset.is('#doumentsFieldset')){
-        	fetchUserDataInTable();
         	jQuery('#userFieldset').addClass('show');
         	new DataTable('#user-list-table', {
     	        columnDefs: [
@@ -321,19 +318,18 @@ var nextWizardStep = true;
     	    });
         }if(parentFieldset.is('#userFieldset')){
         	jQuery('#project-creation-additional-detail').addClass('show');
-        	saveDataOfProjectCreationAdditionalDetail();
-        }if(parentFieldset.is('#project-creation-additional-detail')){
-        	jQuery('#userDetailsFieldset').addClass('show');
         	jQuery('.form-wizard-modal-btn').removeClass('hide');
         	jQuery('.form-wizard-next-btn').addClass('hide');
+        	saveDataOfProjectCreationAdditionalDetail();
         }
         var next = jQuery(this);
         if (nextWizardStep) {
-        	debugger;
         	$(".form-wizard-previous-btn").css({
-        	    "opacity": "1",
-        	    "pointer-events": "auto",
-        	    "cursor": "pointer"
+        		"opacity": "1",
+                "pointer-events": "auto",
+                "cursor": "pointer",
+                "color": "#ffffff",
+                "background-color":"#7493EF",
         	});
           next.parents('.wizard-fieldset').removeClass("show", "400");
           currentActiveStep.removeClass('active').addClass('activated').next().addClass('active', "400");
@@ -394,6 +390,9 @@ var nextWizardStep = true;
         });
       }); 
     });
+    function finishProject(){
+        $('#finishUserModal').modal('show');
+      }
     function showLastFormStep(){
     	var currentStage = "<%=currentStage %>";
     	$( ".form-wizard-header .application-form-lower-heading" ).each( function( index, element ){

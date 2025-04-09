@@ -1,96 +1,21 @@
+<%@page import="com.liferay.portal.kernel.util.Validator"%>
 <portlet:resourceURL var ="saveProjectCreationFormDetailUrl" id="/save/project/creation/form/detail"></portlet:resourceURL>
 <portlet:resourceURL var ="projectCategoryGettingUrl" id="/project/category/get"></portlet:resourceURL>
 <portlet:resourceURL var ="projectsDataGettingUrl" id="/project/data/get"></portlet:resourceURL>
 <portlet:resourceURL var ="downloadDocStructureUrl" id="/download/Doc/Structure"></portlet:resourceURL>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script> 
-<style>
-.project-creation-info {
-	padding: 2rem;
-}
-
-.project-creation-info .form-title {
-	color: #000000;
-	font-weight: 600;
-	font-size: 20px;
-	line-height: 44px;
-	margin-bottom: 10px;
-}
-
-.form-group {
-	padding: 0 2rem 0 0;
-	margin-bottom: 1rem;
-}
-
-.form-group label {
-	font-size: 16px;
-	color: #000000;
-	font-weight: 600;
-}
-
-.form-group .form-control {
-	background: transparent;
-	border: 1px solid #EFEFEF;
-	border-radius: 8px;
-	font-weight: 500;
-	padding: 24px 12px;
-	font-size: 14px;
-	color: #4D4D4D;
-}
-.form-group textarea {
-	background: transparent;
-	border: 1px solid #EFEFEF;
-	border-radius: 8px;
-	font-weight: 500;
-	padding: 24px 12px;
-	font-size: 14px;
-	color: #4D4D4D;
-}
-
-input.form-control:focus, textarea.form-control:focus, select.form-control:focus
-	{
-	outline: none;
-	box-shadow: none;
-}
-
-.select-wrapper::after {
-	content: "";
-	position: absolute;
-	right: 20px;
-	top: 50%;
-	width: 8px;
-	height: 8px;
-	border-left: 2px solid #272833;
-	border-bottom: 2px solid #272833;
-	transform: translateY(-50%) rotate(-45deg);
-	pointer-events: none;
-}
-
-.select-wrapper {
-	position: relative;
-	display: inline-block;
-	width: 100%;
-}
-
-.form-control.focus, .form-control:focus-visible, select.form-control:focus-visible
-	{
-	background: transparent;
-	border: 1px solid #EFEFEF;
-	box-shadow: none;
-}
-</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css">
+<!-- DataTables CDN -->
+<script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script> 
 
 <fieldset class="wizard-fieldset show" id="ProjectCreationFieldset">	
  <section class="project-creation-section">
         <div class="project-creation-info" id="project-creation">
-            <div class="container-fluid">
+            <div>
                 <div class="row">
                     <div class="col-md-12">
-                        <p class="form-title">Project Creation</p>
+                       <h3 class="dashboard-title mb-4">Project Creation</h3>
                     </div>
                 </div>
                 <div class="row">
@@ -98,39 +23,31 @@ input.form-control:focus, textarea.form-control:focus, select.form-control:focus
                         <div class="form-group">
                             <label for="project-title">Project Title</label>
                             <input type="text" id="project-title" class="form-control"
-                                placeholder="Project Title">
+                                placeholder="Project Title" value="<%=Validator.isNotNull(projectTitle)?projectTitle:""%>">
+                                <span id="projectTitleValidation" class="hide error-text">Please enter Project Title</span>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="project-date">Project Date</label>
                             <input type="date" id="project-date" class="form-control"
-                                placeholder="Day  /  Month  /   Year">
+                                placeholder="Day  /  Month  /   Year" value="<%=Validator.isNotNull(projectDate)?projectDate:""%>">
                         </div>
                     </div>
                     <div class="col-md-12">
                         <div class="form-group">
                             <label for="description">Description</label>
                             <textarea rows="3" id="project-desc" class="form-control"
-                                maxlength="255" placeholder="Description"></textarea>
+                                maxlength="255" placeholder="Description"><%=Validator.isNotNull(projectDesc)?projectDesc:""%></textarea>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="project-category">Project Category</label>
                             <div class="select-wrapper">
-                               <!--  <select class="form-control select2" id="project-category"
-                                    name="project-category" placeholder="Project Category">
-                                    <option value="" selected="">Project Category</option>
-                                    <option value="Residential">Residential</option>
-                                    <option value="Premium">Premium</option>
-                                    <option value="Commercial">Commercial</option>
-                                    <option value="Retail">Retail</option>
-                                    <option value="Town Shipe">Town Shipe</option>
-                                    <option value="Luxury">Luxury</option>
-                                </select> -->
 							<select id="project-category" class="form-control select2"  name="project-category" placeholder="Project Category" required>
 								<option value="" disabled selected>Select a Category</option>
+							<span id="projectTitleValidation" class="hide error-text">Please enter Project Title</span>	
 							</select>
 						</div>
                         </div>
@@ -140,19 +57,26 @@ input.form-control:focus, textarea.form-control:focus, select.form-control:focus
                         <div class="form-group">
                             <label for="project-expected-delivery-date">Project Expected Delivery Date</label>
                             <input type="date" id="project-expected-delivery-date"
-                                class="form-control" placeholder="">
+                                class="form-control" placeholder="" value="<%=Validator.isNotNull(projectExpecDelDate)?projectExpecDelDate:""%>">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <%@ include file="/creation-wizard-button.jsp"%>
+         <!--  button -->
+		<div class="form-group wizard-navigation-box">
+			<div class="wizard-navigation-box-right">
+				<a id="save-continue" href="#"
+					class="btn btn-secondary form-wizard-previous-btn" disabled>Previous </a> 
+					<a href="#" class="btn btn-success" onclick="saveProjectCreationFormDetail();">Next </a>
+			</div>
+		</div>
+        <%-- <%@ include file="/creation-wizard-button.jsp"%> --%>
     </section>
 </fieldset>    
 <script>
 
 function saveProjectCreationFormDetail(){
-	debugger;
     var projectTitle = $("#project-title").val();
     var projectDate = $("#project-date").val();
     var description = $("#project-desc").val();
@@ -166,6 +90,13 @@ function saveProjectCreationFormDetail(){
 	}else{
 		$("#projectTitleValidation").addClass("hide");
 	}
+	if (!projectCategory || projectCategory === "Select a Category") {
+        $("#projectCategoryValidation").removeClass("hide");
+        $("#project-category").focus();
+        submitForm = false;
+    } else {
+        $("#projectCategoryValidation").addClass("hide");
+    }
 	if(submitForm){
     $.ajax({
         type: "POST",
@@ -179,17 +110,19 @@ function saveProjectCreationFormDetail(){
         },
         async: false, 
         success: function (data) {
-        	debugger;
         	var result = data.APP_DATA;
-         projectCategory=result.projectCategory;
-         projectTitle=result.projectTitle;
+        	projectTitle=result.projectTitle;
+        	projectDate=result.projectDate;
+        	description=result.description;
+            projectCategory=result.projectCategory;
+            projectExpectedDeliveryDate=result.expectedDeliveryDate;
          folderId=result.folderId;
             console.log("Project details saved successfully");
             $("#project-title").val("");
             $("#project-date").val("");
             $("#project-desc").val("");
             $("#project-expected-delivery-date").val("");
-            window.location.replace("/project-creation?folderId=" + folderId+"&_current_stage=Documents");
+            window.location.replace("/project-creation?folderId="+folderId+"&_current_stage=Documents"+"&_com_gaurs_project_creation_form_web_ComGaursProjectCreationFormWebPortlet_data="+projectTitle+"*"+projectDate+"*"+description+"*"+projectCategory+"*"+projectExpectedDeliveryDate);
         },
         error: function (data) {
             alert("Error saving project details: " + data.responseText);
@@ -200,7 +133,7 @@ function saveProjectCreationFormDetail(){
 // This function loads the categories and populates the dropdown
 function projectCategoryGetting() {
     $.ajax({
-        type: "POST",  // Use POST request
+        type: "POST",
         url: "${projectCategoryGettingUrl}",  // URL to your backend route
         success: function(response) {
             // Parse the response if it's a JSON string
@@ -238,18 +171,14 @@ function projectCategoryGetting() {
 }
 
 function fetchProjectsDataInTable() {
-	debugger;
     $.ajax({
         type: "POST",
         url: "${projectsDataGettingUrl}",
         success: function(response) {
-        	debugger;
             var parsedData = JSON.parse(response);
             var reversedArray = parsedData.jsonArray.reverse();
             var table = $("#project-list-table").DataTable();
-
             table.clear(); 
-
             $.each(reversedArray, function (index, project) {
                 var category = project.projectCategory ? String(project.projectCategory) : "Not Available";
                 var title = project.projectTitle ? String(project.projectTitle) : "Not Available";
@@ -265,7 +194,7 @@ function fetchProjectsDataInTable() {
                     dateCreated,
                     projectExpectedDeliveryDate,
                     projectCategory,
-                    '<button class="btn btn-primary download-btn">Download</button>'
+                    '<button class="dt-action-btn edit download-btn"><i class="fa fa-download"></i></button>'
                 ]).draw(false).node();
                 $(rowNode).find(".download-btn")
                     .attr("data-id", projectId)

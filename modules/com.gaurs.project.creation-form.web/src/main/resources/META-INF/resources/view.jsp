@@ -8,18 +8,33 @@
 <script>
    var currentFriendlyURL = "<%=friendlyURL%>";
     if (currentFriendlyURL.indexOf("/projects") !== -1) {
-        $("#project-list-table").DataTable({
-            pageLength: 10,
-            lengthMenu: [5, 10, 20, 50],
-            order: [],
-            autoWidth: false
-        }); 
+    	new DataTable('#project-list-table', {
+            columnDefs: [
+                {
+                    targets: [0],
+                    orderData: [0, 1]
+                },
+                {
+                    targets: [1],
+                    orderData: [1, 0]
+                },
+                {
+                    targets: [4],
+                    orderData: [4, 0]
+                }
+            ]
+        });
     	fetchProjectsDataInTable();
+    	$(".project-details").removeClass("hide");
         $("#project-list-table").removeClass("hide");
-    	$("#project-creation-additional-detail").addClass("hide");
+        $("#project-creation-additional-detail, .project-creation-section").addClass("hide");
     	$("#project-creation").addClass("hide");
     	$(".wizard-navigation-box").addClass("hide");
     	$(".form-wizard-header").addClass("hide");
+    }else{
+    	$(".project-details").addClass("hide");
+    	$(".project-creation-section").removeClass("hide");
     }
+
 </script>
 

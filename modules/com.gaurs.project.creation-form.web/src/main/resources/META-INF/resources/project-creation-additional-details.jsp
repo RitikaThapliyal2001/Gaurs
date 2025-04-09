@@ -1,39 +1,7 @@
 <portlet:resourceURL var ="saveDataOfAdditionalDetailUrl" id="/save/data/of/additional/detail"></portlet:resourceURL>
-<style>
-.additional-detail-info{
-padding: 2rem;
-}
-.form-group {
-            padding: 0 2rem 0 0;
-            margin-bottom: 1rem;
-        }
-
-        .form-group label {
-	       font-size: 16px;
-	       color: #000000;
-	       font-weight: 600;
-        }
-
-        .form-group .form-control {
-            background: transparent;
-            border: 1px solid #EFEFEF;
-            border-radius: 8px;
-            font-weight: 500;
-            padding: 24px 12px;
-            font-size: 14px;
-            color: #4D4D4D;
-        }
-
-        input.form-control:focus,
-        textarea.form-control:focus{
-            outline: none;
-            box-shadow: none;
-        }
-
-</style>
 <fieldset id="project-creation-additional-detail" class="wizard-fieldset">
 <section class="additional-detail-info">
-    <div class="container-fluid">
+    <div>
         <div class="row">
             <div class="col-md-6">
                 <div class="form-group">

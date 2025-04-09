@@ -17,6 +17,12 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 long folderId=0L;
 String currentStage="";
 String portletId="";
+String data="";
+String projectTitle="";
+String projectDate ="";
+String projectDesc="";
+String projectCat ="";
+String projectExpecDelDate="";
 HttpServletRequest httpServletRequest = PortalUtil.getOriginalServletRequest(request);
 if (Validator.isNotNull(ParamUtil.getLong(request, "folderId"))) {
 	folderId = ParamUtil.getLong(request, "folderId");
@@ -36,15 +42,40 @@ if(Validator.isNull(folderId)){
 	} 
 }
 
+if (Validator.isNotNull(ParamUtil.getLong(request, "p_p_id"))) {
+	portletId = ParamUtil.getString(request, "p_p_id");
+}else if ((Validator.isNotNull(httpServletRequest.getParameter("p_p_id")))) {
+	portletId = String.valueOf(httpServletRequest.getParameter("p_p_id"));
+} 
+if(portletId.equals("com_liferay_document_library_web_portlet_DLAdminPortlet")){
+	currentStage="Documents";
+}
 
-	if (Validator.isNotNull(ParamUtil.getLong(request, "p_p_id"))) {
-		portletId = ParamUtil.getString(request, "p_p_id");
-	}else if ((Validator.isNotNull(httpServletRequest.getParameter("p_p_id")))) {
-		portletId = String.valueOf(httpServletRequest.getParameter("p_p_id"));
-	} 
-	if(portletId.equals("com_liferay_document_library_web_portlet_DLAdminPortlet")){
-		currentStage="Documents";
+if (Validator.isNotNull(ParamUtil.getLong(request, "_com_gaurs_project_creation_form_web_ComGaursProjectCreationFormWebPortlet_data"))) {
+	data = ParamUtil.getString(request, "_com_gaurs_project_creation_form_web_ComGaursProjectCreationFormWebPortlet_data");
+	System.out.println("data is ------------"+data);
+}
+if (Validator.isNotNull(httpServletRequest.getParameter("_com_gaurs_project_creation_form_web_ComGaursProjectCreationFormWebPortlet_data"))) {
+	data = httpServletRequest.getParameter("_com_gaurs_project_creation_form_web_ComGaursProjectCreationFormWebPortlet_data");
+	String[] parts = data.split("\\*");
+	if (parts.length >= 5) {
+		projectTitle = parts[0];
+		projectDate = parts[1];
+		projectDesc = parts[2];
+		projectCat = parts[3];
+		projectExpecDelDate = parts[4];
+
+		System.out.println("First Value: " + projectTitle);
+		System.out.println("Second Value: " + projectDate);
+		System.out.println("Third Value: " + projectDesc);
+		System.out.println("Fourth Value: " + projectCat);
+		System.out.println("Fifth Value: " + projectExpecDelDate);
+	} else {
+		System.out.println("Unexpected number of data fields.");
 	}
+}
+
+
 
 System.out.println("folderId is-----------------"+folderId);
  %>
