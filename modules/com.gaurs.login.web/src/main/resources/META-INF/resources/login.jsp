@@ -564,26 +564,6 @@
                 }
             });
 
-            // Form switching function
-            function switchForms(hideSelector, showSelector) {
-                const hideForm = document.querySelector(hideSelector);
-                const showForm = document.querySelector(showSelector);
-
-                hideForm.classList.remove('active');
-                showForm.classList.add('active');
-            }
-
-            // Event listeners for navigation between forms
-            document.getElementById('raiseTicket').addEventListener('click', function (e) {
-                e.preventDefault();
-                switchForms('#loginForm', '#ticketForm');
-            });
-
-            document.getElementById('backToLoginFromTicket').addEventListener('click', function (e) {
-                e.preventDefault();
-                switchForms('#ticketForm', '#loginForm');
-            });
-
             document.getElementById('closeTicketForm').addEventListener('click', function (e) {
                 e.preventDefault();
                 switchForms('#ticketForm', '#loginForm');
