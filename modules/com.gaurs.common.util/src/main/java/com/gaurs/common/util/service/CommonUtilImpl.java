@@ -27,16 +27,16 @@ import org.osgi.service.component.annotations.Component;
 
 @Component(service = ComGaursCommonUtil.class)
 public class CommonUtilImpl implements ComGaursCommonUtil {
-	public static final String PROJECT_CREATION_URL = "http://localhost:8080/o/c/projectcreations/";
-	public static final String TICKET_URL = "http://localhost:8080/o/c/ticketgenerations/";
-	public static final String CATEGORY_URL = "http://localhost:8080/o/c/categories/";
-	public static final String PROJECT_CREATION_ADDITIONAL_DETAIL_URL="http://localhost:8080/o/c/projectcreationadditionaldetails/";
-	public static final String PROJECT_CREATION_ADD_USER_URL="http://localhost:8080/o/c/projectcreationaddusers/";
+	public static final String PROJECT_CREATION_URL = "https://gaurs.giksindia.com/o/c/projectcreations/";
+	public static final String TICKET_URL = "https://gaurs.giksindia.com/o/c/ticketgenerations/";
+	public static final String CATEGORY_URL = "https://gaurs.giksindia.com/o/c/categories/";
+	public static final String PROJECT_CREATION_ADDITIONAL_DETAIL_URL="https://gaurs.giksindia.com/o/c/projectcreationadditionaldetails/";
+	public static final String PROJECT_CREATION_ADD_USER_URL="https://gaurs.giksindia.com/o/c/projectcreationaddusers/";
 	private static Log _log = LogFactoryUtil.getLog(CommonUtilImpl.class.getName());
 	public static String tokenValue = "";
 
 	public static void getAccessToken(ResourceRequest resourceRequest) {
-		String url = "http://localhost:8080/o/oauth2/token";
+		String url = "https://gaurs.giksindia.com/o/oauth2/token";
 		Unirest.setTimeouts(0, 0);
 		JSONObject jsonObj = null;
 		ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
@@ -69,7 +69,7 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 		HttpResponse<String> response = null;
 		try {
 			Unirest.setTimeouts(0, 0);
-			response = Unirest.get("http://localhost:8080/o/captcha/v1.0/captcha/challenge")
+			response = Unirest.get("https://gaurs.giksindia.com/o/captcha/v1.0/captcha/challenge")
 					.header("accept", "application/json").asString();
 		} catch (UnirestException e) {
 		}
@@ -198,7 +198,7 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 		Unirest.setTimeouts(0, 0);
 		HttpResponse<String> response = null;
 		try {
-			response = Unirest.post("http://localhost:8080/o/captcha/v1.0/captcha/response")
+			response = Unirest.post("https://gaurs.giksindia.com/o/captcha/v1.0/captcha/response")
 					.header("Accept", "application/json").header("Content-Type", "application/json")
 					.basicAuth("test@liferay.com", "test").body(verificationObj.toString()).asString();
 		} catch (Exception e) {
