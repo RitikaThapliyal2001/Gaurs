@@ -136,7 +136,7 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 							 <h3>Confirm Deletion</h3>
 						</div>
 						<div class="col-md-12">
-							 <p>Are you sure you want to delete this User? This action cannot be undone.</p>
+							 <p>Are you sure you want to delete this user? This action cannot be undone.</p>
 						</div>
 					</div>
 				</div>

@@ -617,6 +617,7 @@ function deleteUser(){
                                  gettingUserList();
                                  Liferay.Util.openToast({message: "User deleted successfully", type: 'success'});
                          }else{
+
                                  Liferay.Util.openToast({message: "Error occurred while deleting the user", type: 'danger'});
                          }
                          $('#deleteUserModal').modal('hide');
