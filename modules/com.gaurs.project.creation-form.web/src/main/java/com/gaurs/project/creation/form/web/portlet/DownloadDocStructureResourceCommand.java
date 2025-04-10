@@ -8,6 +8,7 @@ import com.liferay.document.library.kernel.service.DLFileEntryLocalServiceUtil;
 import com.liferay.document.library.kernel.service.DLFolderLocalServiceUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.repository.model.FileEntry;
+import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.WebKeys;
@@ -41,14 +42,21 @@ public class DownloadDocStructureResourceCommand implements MVCResourceCommand {
         	ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
             String projectCategory = ParamUtil.getString(resourceRequest, "projectCategory");
             String projectTitle = ParamUtil.getString(resourceRequest, "projectTitle");
-            DLFolder gaursFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(), DLFolderConstants.DEFAULT_PARENT_FOLDER_ID,"Gaurs");
-            DLFolder categoryFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getSiteGroupId(), gaursFolder.getFolderId(), projectCategory);
-            DLFolder titleFolder = DLFolderLocalServiceUtil.getFolder(categoryFolder.getGroupId(), categoryFolder.getFolderId(), projectTitle);
-
+            long GroupId=0;
+            List<com.liferay.portal.kernel.model.Group> allGroups = GroupLocalServiceUtil.getGroups(themeDisplay.getCompanyId(), 0, true);
+            for (com.liferay.portal.kernel.model.Group group : allGroups) {
+            	System.out.println("group is----------"+group);
+                	if(group.getGroupKey().equals("Admin Portal")){
+                		GroupId =group.getGroupId();
+                	}
+                    break;
+               }
+            DLFolder gaursFolder = DLFolderLocalServiceUtil.getFolder(GroupId, DLFolderConstants.DEFAULT_PARENT_FOLDER_ID,"Gaurs");
+            DLFolder categoryFolder = DLFolderLocalServiceUtil.getFolder(GroupId, gaursFolder.getFolderId(), projectCategory);
+            DLFolder titleFolder = DLFolderLocalServiceUtil.getFolder(GroupId, categoryFolder.getFolderId(), projectTitle);
             if (titleFolder == null) {
                 return false; 
             }
-
             resourceResponse.setContentType("application/zip");
             resourceResponse.setProperty("Content-Disposition", "attachment; filename=\"" + projectTitle + ".zip\"");
 
@@ -69,8 +77,6 @@ public class DownloadDocStructureResourceCommand implements MVCResourceCommand {
 
     private void addFolderToZip(DLFolder folder, String parentPath, ZipOutputStream zipOut) throws Exception {
         String folderPath = parentPath + folder.getName() + "/";
-        
-
         zipOut.putNextEntry(new ZipEntry(folderPath));
         zipOut.closeEntry();
 
@@ -78,7 +84,6 @@ public class DownloadDocStructureResourceCommand implements MVCResourceCommand {
         for (DLFolder subFolder : subFolders) {
             addFolderToZip(subFolder, folderPath, zipOut);
         }
-
         List<FileEntry> fileEntries = DLAppServiceUtil.getFileEntries(folder.getRepositoryId(), folder.getFolderId());
         for (FileEntry fileEntry : fileEntries) {
 

@@ -42,7 +42,7 @@ public class ProjectCreationAddUserResourceCommand implements MVCResourceCommand
         apiRequestJSON.put("email", userEmail);
         apiRequestJSON.put("projectCategory", projectCategory);
         apiRequestJSON.put("projectTitle", projectTitle);
-
+         System.out.println();
        
         JSONArray jsonResponse = commonUtilService.getApi(resourceRequest,
                 commonUtilService.constantsUtil("projectCreationAddUser"));
@@ -77,10 +77,12 @@ public class ProjectCreationAddUserResourceCommand implements MVCResourceCommand
                     }
 
                     if ("Gaurs user".equalsIgnoreCase(userTypeCF)) {
-                        String fullName =(user.getFirstName() +" "+ user.getLastName()).trim();
+                    	System.out.println("inside the Gaurs User------"+userTypeCF);
+                        String fullName =(user.getFirstName().trim() +" "+ user.getLastName()).trim();
                         String email = user.getEmailAddress().trim();
-
-                        if (fullName.equalsIgnoreCase(userName) && email.equalsIgnoreCase(userEmail)) {
+                        System.out.println("fullName------"+fullName);
+                        System.out.println("email------"+email);
+                        if (fullName.equals(userName) && email.equals(userEmail)) {
                             isDuplicate = "true";
                             break;
                         }
@@ -98,6 +100,7 @@ public class ProjectCreationAddUserResourceCommand implements MVCResourceCommand
         } else {
             commonUtilService.postApi(apiRequestJSON, resourceRequest,
                     commonUtilService.constantsUtil("projectCreationAddUser"));
+            System.out.println("data is created sucessfully----------");
         }
         return false;
     }

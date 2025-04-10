@@ -123,8 +123,10 @@ public class ProjectCreationResourceCommand implements MVCResourceCommand {
 					projectFolder = dlFolderLocalService.addFolder(String.valueOf(CounterLocalServiceUtil.increment()),
 							userId, groupId, groupId, false, categoryFolder.getFolderId(), projectTitle, projectTitle,
 							false, serviceContext);
+					commonUtilService.updateFolderPermissionGuest(projectFolder);
 				} catch (PortalException e) {
 
+				} catch (Exception e) {
 				}
 			}
 
@@ -141,11 +143,13 @@ public class ProjectCreationResourceCommand implements MVCResourceCommand {
 
 				if (subFolder == null) {
 					try {
-						dlFolderLocalService.addFolder(String.valueOf(CounterLocalServiceUtil.increment()), userId,
+						DLFolder folder = dlFolderLocalService.addFolder(String.valueOf(CounterLocalServiceUtil.increment()), userId,
 								groupId, groupId, false, projectFolder.getFolderId(), folderName, folderName, false,
 								serviceContext);
-
+						commonUtilService.updateFolderPermissionGuest(folder);
 					} catch (PortalException e) {
+					} catch (Exception e) {
+						e.printStackTrace();
 					}
 				}
 			}

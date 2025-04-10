@@ -1,3 +1,4 @@
+
 <%@ include file="/init.jsp" %>
     <%@ include file="/js/common-js.jsp" %>
 
@@ -247,6 +248,8 @@
             .task-right {
                 align-items: flex-end;
                 margin-right: 0px;
+                flex: 1;
+                max-width: 366px;
             }
 
             .dates {

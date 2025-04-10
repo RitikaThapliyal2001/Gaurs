@@ -1,5 +1,6 @@
 package com.gaurs.common.util.api;
 
+import com.liferay.document.library.kernel.model.DLFolder;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONObject;
 
@@ -21,4 +22,5 @@ public interface ComGaursCommonUtil {
     public int verifyCaptcha(JSONObject jsonObject );
 	public void sendMailToUsers(String subject,String fromAddress, String addresslist,String body);
 	public String getTemplateFromJournalArticle(long groupId, String urlTitle);
+	public void updateFolderPermissionGuest(DLFolder dlFolder) throws Exception;
 }
