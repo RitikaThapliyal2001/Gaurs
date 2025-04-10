@@ -58,6 +58,8 @@
 	function saveTheDataOfAddUser() {
 		userName = $("#user-name").val();
 		userEmail = $("#user-email").val();
+		var projectTitle = '<%=projectTitle%>';
+		var projectCategory = '<%=projectCat%>';
 		var isValid = true;
 	    $(".error-text").hide();
 
@@ -84,6 +86,8 @@
 		data : {
 			"<portlet:namespace/>userName" : userName,
 			"<portlet:namespace/>userEmail" : userEmail,
+			"<portlet:namespace/>projectTitle" : projectTitle,
+			"<portlet:namespace/>projectCategory" : projectCategory,
 		},
 		async : false,
 		success : function(data) {
@@ -100,14 +104,22 @@
    }
    
 	function fetchUserDataInTable(){
+		debugger;
 		$("#documentsFieldset .navigation-bar-secondary").addClass("hide");
         $("#documentsFieldset .container-view").addClass("mx-0");
         $("#documentsFieldset .container-fluid-max-xl").css({"max-width":"100%"});
+        var projectTitleInUser = '<%=projectTitle%>';
+		var projectCategoryInUSer = '<%=projectCat%>';
 		$.ajax({
 			type: "POST",
 			url: "${userDataGettingUrl}",
+			data : {
+				"<portlet:namespace/>projectTitle" : projectTitleInUser,
+				"<portlet:namespace/>projectCategory" : projectCategoryInUSer,
+			},
 			async: false,
 			success: function (data) {
+				debugger;
 				var response = data.users;
 				var allData=data.allUserData;
 				var table = $("#user-list-table").DataTable();
@@ -122,7 +134,7 @@
 					   var userId = "";
 		                var matchedUser = allData.find(function (item) {
 		                    return item.email === user.email && item.name === user.fullName;
-		                });
+		                }); 
  
 		                if (matchedUser) {
 		                    userId = matchedUser.id;
@@ -134,7 +146,7 @@
 						user.email,
 						roles,
 						'<div class="dt-actions">' +
-						'<button class="dt-action-btn delete"  onclick="deleteRow(\'' + userId + '\')">' +
+						'<button class="dt-action-btn delete"  onclick="deleteRow(\'' + userId + '\')">' + 
 						'<i class="fas fa-trash"></i></button>' +
 						'</div>'
 					]).draw(false).node();

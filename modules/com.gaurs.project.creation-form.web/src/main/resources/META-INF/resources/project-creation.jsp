@@ -68,13 +68,25 @@
 			<div class="wizard-navigation-box-right">
 				<a id="save-continue" href="#"
 					class="btn btn-secondary form-wizard-previous-btn" disabled>Previous </a> 
-					<a href="#" class="btn btn-success next-button" onclick="saveProjectCreationFormDetail();">Next </a>
+					<a href="#" class="btn btn-success next-button" id="project-next-button" onclick="callingFirstFunctionInTheBasisOFCondition('<%=projectTitle%>','<%=projectCat%>');">Next </a>
 			</div>
 		</div>
         <%-- <%@ include file="/creation-wizard-button.jsp"%> --%>
     </section>
 </fieldset>    
 <script>
+function callingFirstFunctionInTheBasisOFCondition(projectTitle, projectCat){
+    var projectTitleForm = $("#project-title").val();
+    var projectCategoryForm = $("#project-category option:selected").text();
+        if(projectTitle && projectCat && projectTitleForm != projectTitle && projectCategoryForm != projectCat) {
+           saveProjectCreationFormDetail();
+        }else if(projectTitle == "" && projectCat == "") {
+              saveProjectCreationFormDetail();
+        }else {
+            window.location.reload();
+       }
+    }
+
 function saveProjectCreationFormDetail(){
     var projectTitle = $("#project-title").val();
     var projectDate = $("#project-date").val();
@@ -138,9 +150,7 @@ function projectCategoryGetting() {
             // Parse the response if it's a JSON string
             var parsedData = JSON.parse(response); 
 
-            // Backend se correct key: "jsonArray" (not "jsonAray")
             var reversedArray = parsedData.jsonArray.reverse(); 
-
             console.log("Reversed categories:", reversedArray);
 
             // Get the dropdown select element
@@ -149,18 +159,15 @@ function projectCategoryGetting() {
             select.empty();
             // Add a default "Select a Category" option
             select.append('<option value="" disabled selected>Select a Category</option>');
-
             // Loop through the reversed array and add them to the dropdown
             reversedArray.forEach(function(item) {
                 // Backend se category ka correct key check karlo (e.g., "name" ya "category")
                 var category = item.name || item.category || "Unknown Category";  
                 var value = item.id || item.value;  
-
                 // Create the option element
                 var option = $('<option>').val(value).text(category);  
                 select.append(option);  
             });
-
             console.log("Categories populated in dropdown.");
         },
         error: function(xhr, status, error) {

@@ -1,14 +1,14 @@
 <style>
 .modal-content .main-content .popup-main-heading {
-	color: #000000;
-	font-size: 18px;
-	font-weight: 600;
+	color: var(--black);
+	font-size: var(--font-size-lg);
+	font-weight: var(--font-weight-normal);
 	margin: 10px 0 10px 0;
 }
 
 .modal-content .main-content .sub-heading {
-	color: #4D4D4D;
-	font-size: 16px;
+	color: var(--gray-800);
+	font-size: var(--font-size-base);
 }
 
 </style>

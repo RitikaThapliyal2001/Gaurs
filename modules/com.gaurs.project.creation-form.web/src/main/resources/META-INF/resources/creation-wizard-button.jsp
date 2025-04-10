@@ -10,12 +10,12 @@
 .form-group .wizard-navigation-box-right a {
 	width: 180px;
 	padding: 6px;
-	font-size: 16px;
+	font-size: var(--font-size-base);
 	border-radius: 8px;
 }
 .form-wizard .form-wizard-modal-btn{
-background-color: #73BD1B;
-	color: #ffffff;
+background-color: var(--primary);
+	color: var(--white);
 	display: inline-block;
 	min-width: 100px;
 	min-width: 120px;
