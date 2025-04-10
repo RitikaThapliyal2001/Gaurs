@@ -42,12 +42,12 @@
 	.custom-card {
 		border: 1px solid #eaeaea;
 		padding: 15px;
-		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+		box-shadow: 0 2px 5px var(--black);
 		background-color: var(--white);
 	}
 
 	.custom-card .custom-progress {
-		background-color: #DEF3E6;
+		background-color: var(--success);
 		border-radius: 5px;
 		text-align: center;
 		margin-top: 30px;
@@ -61,7 +61,7 @@
 	.custom-card .custom-progress .percentage {
 		font-size: 14px;
 		font-weight: 600;
-		color: #7BC999;
+		color: var(--secondary);
 	}
 
 	.main-box .right .sub-text {
@@ -90,8 +90,8 @@
 
 	.analytics-container .income-percentage-box {
 		display: inline-block;
-		background-color: #DEF3E6;
-		color: #7BC999;
+		background-color: var(--success);
+		color: var(--secondary);
 		padding: 0px 8px;
 		border-radius: 4px;
 	}
@@ -102,7 +102,7 @@
 
 	.analytics-container .expenses-percentage-box {
 		display: inline-block;
-		background-color: #FBE1E1;
+		background-color: var(--info);
 		color: var(--warning);
 		padding: 0px 8px;
 		border-radius: 4px;
@@ -117,7 +117,7 @@
 
 	.analytics-container .summary-box .bottom-box-heading {
 		font-size: 12px;
-		color: #000000B2;
+		color: var(--black);
 	}
 
 	.analytics-container .summary-box .total-value {
