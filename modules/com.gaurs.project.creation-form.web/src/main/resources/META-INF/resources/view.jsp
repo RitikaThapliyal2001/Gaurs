@@ -37,9 +37,9 @@ if (currentFriendlyURL.indexOf("/projects") !== -1) {
     $("#project-creation").addClass("hide");
     $(".wizard-navigation-box").addClass("hide");
     $(".form-wizard-header").addClass("hide");
+    $(".project-creation").addClass("hide");
 } else {
     $(".project-details").addClass("hide");
-    $(".project-creation").addClass("hide");
     $(".project-creation-section").removeClass("hide");
 }
 

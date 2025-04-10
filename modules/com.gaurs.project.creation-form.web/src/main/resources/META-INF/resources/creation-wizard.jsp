@@ -1,31 +1,17 @@
 <style>
-.wizard-section {
-	background-color: #fafaf9;
-}
-
-.wizard-section .application-form-upper-title {
-	font-weight: 400;
-	font-size: 14px;
-	line-height: 16px;
-	margin-bottom: 5px;
-	color: #D5D3D1;
-}
-
-.wizard-section .application-form-lower-heading {
-	color: #A7A29E;
-	font-weight: 900;
-	font-size: 12px;
-	line-height: 18px;
-	text-transform: uppercase;
-	margin-bottom: 0;
-	/* letter-spacing: 1px; */
-	letter-spacing: .5px;
-}
-
 .form-wizard {
 	color: #888888;
 	padding: 30px;
 	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.form-wizard .application-form-lower-heading {
+	color: #A7A29E;
+	font-weight: 900;
+	font-size: var(--display1-size);
+	line-height: 18px;
+	text-transform: uppercase;
+	margin-bottom: 0;
+	letter-spacing: .5px;
 }
 
 .form-wizard .form-wizard-header {
@@ -33,8 +19,8 @@
 }
 
 .form-wizard .form-wizard-next-btn, .form-wizard .form-wizard-submit {
-	background-color: #73BD1B;
-	color: #ffffff;
+	background-color: var(--primary);
+	color:var(--white);
 	display: inline-block;
 	min-width: 100px;
 	min-width: 120px;
@@ -47,21 +33,15 @@
 	background-color: rgba(40, 37, 36, 0.1);
 	border-radius: 4px;
 	font-weight: 400;
-	font-size: 18px;
+	font-size: var(--font-size-lg);
 	line-height: 18px;
 	color: #282524;
 	border: 2px solid transparent;
 }
 
-.form-wizard .form-wizard-save-btn {
-	border-color: #047247;
-	background-color: transparent;
-	color: #047247;
-}
-
 .form-wizard .form-wizard-next-btn {
-	background: #73BD1B;
-	color: #fff;
+	background: var(--primary);
+	color: var(--white);
 	padding: 12px;
 	border-radius: 4px;
 	border:0;
@@ -70,7 +50,7 @@
 .form-wizard .form-wizard-next-btn:hover, .form-wizard .form-wizard-next-btn:focus,
 	.form-wizard .form-wizard-previous-btn:hover, .form-wizard .form-wizard-previous-btn:focus
 	{
-	color: #ffffff;
+	color: var(--white);
 	opacity: 1;
 	text-decoration: none;
 	outline: 0;
@@ -112,7 +92,7 @@
 	color: #d65470;
 	top: -18px;
 	transition: 0.2s linear all;
-	font-size: 12px;
+	font-size: var(--display1-size);
 }
 
 .form-wizard .form-wizard-steps {
@@ -133,7 +113,7 @@
 	left: -50%;
 	position: absolute;
 	right: 0;
-	top: 87%;
+	top: 80%;
 	transform: translateY(-50%);
 	width: 100%;
 }
@@ -155,14 +135,14 @@
 .form-wizard .form-wizard-steps li.active span, .form-wizard .form-wizard-steps li.activated span
 	{
 	background: #FAFAF9;
-	border: 2px solid #73BD1B;
+	border: 2px solid var(--primary);
 }
 
-.form-wizard .form-wizard-steps li.active .application-form-upper-title,
+/* .form-wizard .form-wizard-steps li.active .application-form-upper-title,
 	.form-wizard .form-wizard-steps li.activated .application-form-upper-title
 	{
 	color: #77716D;
-}
+} */
 
 .form-wizard .form-wizard-steps li.active .application-form-lower-heading,
 	.form-wizard .form-wizard-steps li.activated .application-form-upper-title
@@ -179,11 +159,11 @@
 }
 
 .form-wizard .form-wizard-steps li.active span {
-	background-color: #73BD1B;
+	background-color: var(--primary);
 }
 
 .form-wizard .form-wizard-steps li.activated::after {
-	background-color: #73BD1B;
+	background-color: var(--primary);
 	left: 0;
 	width: 100%;
 	border-color: #10AD6F;
@@ -192,10 +172,10 @@
 .form-wizard .form-wizard-steps li.active::after {
 	left: 0;
 	width: 50%;
-	background-color: #73BD1B;
+	background-color: var(--primary);
 	left: 0;
 	width: 50%;
-	border-color: #73BD1B;
+	border-color:var(--primary);
 }
 
 .form-wizard .form-wizard-steps li.activated::after {
@@ -215,8 +195,8 @@
 	justify-content: space-between;
 }
 .wizard-navigation-box .next-button{
-    background: #73BD1B;
-    color: #fff;
+    background: var(--primary);
+    color: var(--white);
     border:none;
 }
 </style>
@@ -269,7 +249,6 @@
 <script>
 /*get category in the previous button*/
 function gettingCategorySelectInPreviousbutton(){
-	debugger;
 	var projectCat1='<%=projectCat%>';
 const optionText =projectCat1;
 const select = document.getElementById("project-category");
@@ -376,7 +355,7 @@ var nextWizardStep = true;
     	/* get category in the previous button*/
     	 category='<%=projectCat%>';
          if (parentFieldset.attr('id') === 'documentsFieldset' && category && category.trim() !== '') {
-        	        /* gettingCategorySelectInPreviousbutton(); */
+        	        gettingCategorySelectInPreviousbutton(); 
         }
         var counter = parseInt(jQuery(".wizard-counter").text());;
         var prev = jQuery(this);

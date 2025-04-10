@@ -2,13 +2,15 @@ package com.gaurs.project.creation.form.web.portlet;
 
 import com.gaurs.project.creation.form.web.constants.ComGaursProjectCreationFormWebPortletKeys;
 import com.liferay.document.library.kernel.model.DLFolder;
+import com.liferay.document.library.kernel.model.DLFolderConstants;
 import com.liferay.document.library.kernel.service.DLAppServiceUtil;
 import com.liferay.document.library.kernel.service.DLFileEntryLocalServiceUtil;
 import com.liferay.document.library.kernel.service.DLFolderLocalServiceUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.repository.model.FileEntry;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.kernel.util.WebKeys;
 
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -36,13 +38,12 @@ public class DownloadDocStructureResourceCommand implements MVCResourceCommand {
     public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
             throws PortletException {
         try {
-            long repositoryId = PortalUtil.getScopeGroupId(resourceRequest);
+        	ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
             String projectCategory = ParamUtil.getString(resourceRequest, "projectCategory");
             String projectTitle = ParamUtil.getString(resourceRequest, "projectTitle");
-
-            DLFolder gaursFolder = DLFolderLocalServiceUtil.getFolder(repositoryId, 0, "Gaurs");
-            DLFolder categoryFolder = DLFolderLocalServiceUtil.getFolder(repositoryId, gaursFolder.getFolderId(), projectCategory);
-            DLFolder titleFolder = DLFolderLocalServiceUtil.getFolder(repositoryId, categoryFolder.getFolderId(), projectTitle);
+            DLFolder gaursFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getScopeGroupId(), DLFolderConstants.DEFAULT_PARENT_FOLDER_ID,"Gaurs");
+            DLFolder categoryFolder = DLFolderLocalServiceUtil.getFolder(themeDisplay.getSiteGroupId(), gaursFolder.getFolderId(), projectCategory);
+            DLFolder titleFolder = DLFolderLocalServiceUtil.getFolder(categoryFolder.getGroupId(), categoryFolder.getFolderId(), projectTitle);
 
             if (titleFolder == null) {
                 return false; 

@@ -10,6 +10,7 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.io.IOException;
 import java.util.HashSet;
@@ -32,7 +33,10 @@ public class ProjectUserDataGetResourceCommand implements MVCResourceCommand {
     @Override
     public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
             throws PortletException {
-
+    	String projectTitle=ParamUtil.getString(resourceRequest, "projectTitle");
+    	String projectCategory=ParamUtil.getString(resourceRequest, "projectCategory");
+    	System.out.println("projectTitle is----------"+projectTitle);
+    	System.out.println("projectCategory is----------"+projectCategory);
         JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
         JSONArray matchedUsersArray = JSONFactoryUtil.createJSONArray();
 
@@ -47,17 +51,25 @@ public class ProjectUserDataGetResourceCommand implements MVCResourceCommand {
             for (int i = 0; i < apiUsersArray.length(); i++) {
                 JSONObject apiUser = apiUsersArray.getJSONObject(i);
                 String apiName = apiUser.getString("name", "").trim();
-                String apiEmail = apiUser.getString("email", "").trim().toLowerCase();
-
-                if (!apiName.isEmpty() && !apiEmail.isEmpty()) {
-                    apiNameEmailSet.add(apiName + "|" + apiEmail);
-                }
+                String apiEmail = apiUser.getString("email", "").trim();
+                String apiProjectTitle = apiUser.getString("projectTitle", "").trim();
+                String apiProjectCategory = apiUser.getString("projectCategory", "").trim();
+              	System.out.println("apiName is----------"+apiName);
+            	System.out.println("apiEmail is----------"+apiEmail);
+              	System.out.println("apiProjectTitle is----------"+apiProjectTitle);
+            	System.out.println("apiProjectCategory is----------"+apiProjectCategory);
+                if (!apiName.isEmpty() && !apiEmail.isEmpty() &&
+                        apiProjectTitle.equals(projectTitle) &&
+                        apiProjectCategory.equals(projectCategory)) {
+                	System.out.println("inside if---------");
+                        apiNameEmailSet.add(apiName + "|" + apiEmail);
+                    }
             }
 
             List<User> allUsers = UserLocalServiceUtil.getUsers(-1, -1);
             for (User user : allUsers) {
                 String fullName = (user.getFirstName() + " " + user.getLastName()).trim();
-                String email = user.getEmailAddress().trim().toLowerCase();
+                String email = user.getEmailAddress().trim();
                 String key = fullName + "|" + email;
 
                 if (apiNameEmailSet.contains(key)) {
@@ -78,7 +90,8 @@ public class ProjectUserDataGetResourceCommand implements MVCResourceCommand {
             }
 
             responseJSON.put("users", matchedUsersArray);
-            responseJSON.put("allUserData", apiUsersArray);
+			 responseJSON.put("allUserData", apiUsersArray);
+            System.out.println("apiUsersArray is -----------"+matchedUsersArray);
             resourceResponse.setContentType("application/json");
             resourceResponse.getWriter().write(responseJSON.toString());
 

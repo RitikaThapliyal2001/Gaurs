@@ -34,10 +34,14 @@ public class ProjectCreationAddUserResourceCommand implements MVCResourceCommand
 
         String userName = ParamUtil.getString(resourceRequest, "userName").trim();
         String userEmail = ParamUtil.getString(resourceRequest, "userEmail").trim();
+        String projectTitle = ParamUtil.getString(resourceRequest, "projectTitle").trim();
+        String projectCategory = ParamUtil.getString(resourceRequest, "projectCategory").trim();
 
         JSONObject apiRequestJSON = JSONFactoryUtil.createJSONObject();
         apiRequestJSON.put("name", userName);
         apiRequestJSON.put("email", userEmail);
+        apiRequestJSON.put("projectCategory", projectCategory);
+        apiRequestJSON.put("projectTitle", projectTitle);
 
        
         JSONArray jsonResponse = commonUtilService.getApi(resourceRequest,
