@@ -9,6 +9,10 @@ import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -30,7 +34,16 @@ public class CategoryGettingResourceCommand implements MVCResourceCommand{
 		JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
 		JSONArray api = commonUtilService.getApi(resourceRequest,commonUtilService.constantsUtil("categories"));
 		System.out.println("api data is -------------"+api);
+		
+		
+		 //Project Count
+        JSONArray apiResponse = commonUtilService.getApi(resourceRequest,commonUtilService.constantsUtil("Project"));
+	    
+	    // Get category-wise unique project count
+       JSONObject categoryWiseCounts = getCategoryWiseProjectCount(apiResponse);
+
 		responseJSON.put("jsonAray", api);
+		responseJSON.put("categoryCounts", categoryWiseCounts);
 		PrintWriter writer = null;
 		try {
 			writer = resourceResponse.getWriter();
@@ -44,6 +57,31 @@ public class CategoryGettingResourceCommand implements MVCResourceCommand{
 		
 		return false;
 	}
+	
+	  private JSONObject getCategoryWiseProjectCount(JSONArray apiResponse) {
+		    Map<String, Set<String>> categoryProjectMap = new HashMap<>();
+
+		    for (int i = 0; i < apiResponse.length(); i++) {
+		        JSONObject project = apiResponse.getJSONObject(i);
+		        String projectCategory = project.getString("projectCategory");
+		        String projectTitle = project.getString("projectTitle");
+
+		        // Ensure category exists in the map
+		        categoryProjectMap.putIfAbsent(projectCategory, new HashSet<>());
+
+		        // Add project title to the category (ensuring uniqueness within category)
+		        categoryProjectMap.get(projectCategory).add(projectTitle);
+		    }
+
+		    // Convert map data to JSON
+		    JSONObject categoryWiseCounts = JSONFactoryUtil.createJSONObject();
+		    for (Map.Entry<String, Set<String>> entry : categoryProjectMap.entrySet()) {
+		        categoryWiseCounts.put(entry.getKey(), entry.getValue().size());
+		    }
+
+		    return categoryWiseCounts;
+		}
+	  
 	@Reference
 	private ComGaursCommonUtil commonUtilService;
 }

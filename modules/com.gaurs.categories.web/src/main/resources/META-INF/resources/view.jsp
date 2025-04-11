@@ -171,6 +171,7 @@ function categoryGetting() {
         },
         success: function(response) {
             var parsedData = JSON.parse(response);
+            var categoryCounts = parsedData.categoryCounts;
 		    var table = $("#dataTable").DataTable();
 		    table.clear(); // Clear previous data from DataTable
 		    var counter = 1;
@@ -184,12 +185,15 @@ function categoryGetting() {
                         var options = { day: '2-digit', month: 'short', year: 'numeric' };
                         formattedDate = date.toLocaleDateString('en-GB', options).replace(' ', ', ');
                     }
+                    
+                    var projectCount = categoryCounts[entry.category] || 0;
+                    
 			        // Add row to DataTable
 			        var rowNode = table.row.add([
 			            counter,
 			            entry.category,
 			            entry.description,
-			            entry.totalProjects,
+			            projectCount,
 			            formattedDate,
 			            entry.projectStatus,
 			            '<div class="dt-actions">' +
