@@ -103,11 +103,11 @@ public class CategoriesNameDescriptionResourceCommand implements MVCResourceComm
             if (existingFolderId > 0) {
                 return existingFolderId; 
             }
-
             DLFolder folder = DLFolderLocalServiceUtil.addFolder(
                     null, userId, groupId, groupId, false, parentFolderId, folderName, description,
                     false, serviceContext
             );
+            commonUtilService.updateFolderPermissionGuest(folder);
             return folder.getFolderId();
         } catch (Exception e) {
             e.printStackTrace();
