@@ -6,26 +6,84 @@ const UserAccounts = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchData = async () => {
-      const url = "/o/headless-admin-user/v1.0/user-accounts";
+    const queryParams = new URLSearchParams(window.location.search);
+    const projectTitle = queryParams.get("projectTitle");
+    const projectCategory = queryParams.get("projectCategory");
 
+    if (!projectTitle || !projectCategory) {
+      console.log("Project details missing in URL");
+      return;
+    }
+
+    const fetchData = async () => {
       try {
-        const response = await fetch(url, {
+        console.log("Fetching data for projectTitle:", projectTitle, "projectCategory:", projectCategory);
+    
+         const externalRes = await fetch("https://gaurs.giksindia.com/o/c/projectcreationaddusers/", {
           method: "GET",
           headers: {
-            Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@123"), // Replace with your credentials
+            Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@123"),
             "Content-Type": "application/json",
             Accept: "application/json",
           },
         });
+        const externalUsersData = await externalRes.json();
+        const externalUsers = externalUsersData.items || [];
+        
+        console.log("Parsed external users:", externalUsers);
 
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
+        const filteredUsers = externalUsers.filter(
+          (user) =>
+            user.projectTitle === projectTitle &&
+            user.projectCategory === projectCategory
+        );
 
-        const data = await response.json();
-        setUserAccounts(data.items || []);
+        console.log("Filtered users (matched with project):", filteredUsers);
+
+        const liferayRes = await fetch("/o/headless-admin-user/v1.0/user-accounts", {
+          method: "GET",
+          headers: {
+            Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@123"),
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+        });
+        const liferayData = await liferayRes.json();
+        const liferayUsers = liferayData.items || [];
+        
+        console.log("Liferay Users:", liferayUsers);
+
+        // Ensure filteredUsers is an array before calling map
+        const merged = Array.isArray(filteredUsers)
+          ? filteredUsers.map((externalUser) => {
+              const match = liferayUsers.find(
+                (lu) => lu.emailAddress.toLowerCase() === externalUser.email.toLowerCase()
+              );
+
+              const roles =
+                match?.roleBriefs
+                  ?.filter((role) => role.name !== "User")
+                  .map((role) => role.name)
+                  .join(", ") || "No roles assigned";
+                  
+	          const department = match?.customFields?.find(
+	          (field) => field.name === "Department"
+	           )?.customValue?.data || "N/A";
+
+              return {
+                name: externalUser.name,
+                email: externalUser.email,
+                role: roles,
+                department: department,
+                dateCreated: match?.dateCreated || null,
+              };
+            })
+          : []; // If filteredUsers is not an array, return an empty array
+
+        console.log("Merged Final Data:", merged);
+        setUserAccounts(merged);
       } catch (err) {
+        console.error("Error fetching data:", err);
         setError(err.message);
       }
     };
@@ -33,10 +91,9 @@ const UserAccounts = () => {
     fetchData();
   }, []);
 
-  // Define columns for the DataTable
   const columns = [
     {
-      name: 'S. No',
+      name: "S. No",
       selector: (row, index) => index + 1,
       sortable: true,
     },
@@ -47,60 +104,58 @@ const UserAccounts = () => {
     },
     {
       name: "Email",
-      selector: (row) => row.emailAddress,
+      selector: (row) => row.email,
       sortable: true,
     },
     {
       name: "Date Created",
-      selector: (row) => new Date(row.dateCreated).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      }),
+      selector: (row) =>
+        row.dateCreated
+          ? new Date(row.dateCreated).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+            })
+          : "N/A",
       sortable: true,
     },
     {
       name: "Role",
-      cell: (row) => {
-        if (row.roleBriefs && row.roleBriefs.length > 0) {
-          // Filter out "User" and join role names with commas
-          const roles = row.roleBriefs
-            .filter((role) => role.name !== "User")
-            .map((role) => role.name)
-            .join(", ");
-          return roles || "No roles assigned"; // Return "No roles assigned" if no valid roles
-        }
-        return "No roles assigned"; // Default message if roleBriefs is empty or undefined
-      },
+      selector: (row) => row.role,
       sortable: false,
     },
     {
       name: "Department",
-      cell: (row) => row.department || "N/A", // Replace "N/A" with hardcoded values if needed
+      selector: (row) => row.department,
       sortable: true,
-    }
+    },
   ];
 
   if (error) return <p>Error: {error}</p>;
 
   return (
     <div className="user-accounts-container">
-  <div className="header-container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
-    <h4>Project Members</h4>
-    <button className="commonButton btn">Add Member</button>
-  </div>
-  <DataTable
-    columns={columns}
-    data={userAccounts.map((user) => ({
-      ...user,
-      department: "Planning", // Replace "Planning" with any hardcoded value or logic for assigning departments
-    }))}
-    pagination
-    highlightOnHover
-    striped
-  />
-</div>
+      <div
+        className="header-container"
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: "1rem",
+        }}
+      >
+        <h4>Project Members</h4>
+        <button className="commonButton btn">Add Member</button>
+      </div>
 
+      <DataTable
+        columns={columns}
+        data={userAccounts}
+        pagination
+        highlightOnHover
+        striped
+      />
+    </div>
   );
 };
 

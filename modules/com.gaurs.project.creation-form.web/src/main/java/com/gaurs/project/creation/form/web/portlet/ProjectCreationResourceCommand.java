@@ -82,18 +82,7 @@ public class ProjectCreationResourceCommand implements MVCResourceCommand {
 			apiRequestJSON.put("success", false);
 			System.out.println("Project with the same title and category already exists.");
 		} else {
-			apiRequestJSON.put("projectTitle", projectTitle);
-			apiRequestJSON.put("projectDate", projectDate);
-			apiRequestJSON.put("description", description);
-			apiRequestJSON.put("projectCategory", projectCategory);
-			apiRequestJSON.put("projectExpectedDeliveryDate", expectedDeliveryDate);
-			commonUtilService.postApi(apiRequestJSON, resourceRequest, commonUtilService.constantsUtil("Project"));
-			jsonOBJ.put("projectTitle", projectTitle);
-			jsonOBJ.put("projectDate", projectDate);
-			jsonOBJ.put("description", description);
-			jsonOBJ.put("projectCategory", projectCategory);
-			jsonOBJ.put("expectedDeliveryDate", expectedDeliveryDate);
-			jsonFeed.put("APP_DATA", jsonOBJ);
+			
 			ServiceContext serviceContext = new ServiceContext();
 			serviceContext.setScopeGroupId(groupId);
 			serviceContext.setUserId(userId);
@@ -153,7 +142,22 @@ public class ProjectCreationResourceCommand implements MVCResourceCommand {
 					}
 				}
 			}
+			
+			apiRequestJSON.put("projectTitle", projectTitle);
+			apiRequestJSON.put("projectDate", projectDate);
+			apiRequestJSON.put("description", description);
+			apiRequestJSON.put("projectCategory", projectCategory);
+			apiRequestJSON.put("projectExpectedDeliveryDate", expectedDeliveryDate);
+			apiRequestJSON.put("projectFolderId", projectFolder.getFolderId());
+			commonUtilService.postApi(apiRequestJSON, resourceRequest, commonUtilService.constantsUtil("Project"));
+			jsonOBJ.put("projectTitle", projectTitle);
+			jsonOBJ.put("projectDate", projectDate);
+			jsonOBJ.put("description", description);
+			jsonOBJ.put("projectCategory", projectCategory);
+			jsonOBJ.put("expectedDeliveryDate", expectedDeliveryDate);
 			jsonOBJ.put("folderId", projectFolder.getFolderId());
+			jsonFeed.put("APP_DATA", jsonOBJ);
+			
 			resourceResponse.setContentType("application/json");
 			try {
 				resourceResponse.getWriter().write(jsonFeed.toString());

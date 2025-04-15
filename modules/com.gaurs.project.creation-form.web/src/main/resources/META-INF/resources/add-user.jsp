@@ -91,20 +91,17 @@
 		},
 		async : false,
 		success : function(data) {
-			console.log("Project creation add user data saved successfully");
 			$("#user-name").val("");
 			$("#user-email").val("");
 			$(".dt-error-message").hide();
             $(".dt-form-group").removeClass('has-error'); 
 		},
 		error : function(data) {
-			console.log("Error saving project details:"+ data.responseText);
 		 }
 	  });
    }
    
 	function fetchUserDataInTable(){
-		debugger;
 		$("#documentsFieldset .navigation-bar-secondary").addClass("hide");
         $("#documentsFieldset .container-view").addClass("mx-0");
         $("#documentsFieldset .container-fluid-max-xl").css({"max-width":"100%"});
@@ -119,7 +116,6 @@
 			},
 			async: false,
 			success: function (data) {
-				debugger;
 				var response = data.users;
 				var allData=data.allUserData;
 				var table = $("#user-list-table").DataTable();
@@ -154,7 +150,6 @@
 				});
 			},
 			error: function (err) {
-				console.error("Error fetching user data", err);
 			}
 		});
 	}

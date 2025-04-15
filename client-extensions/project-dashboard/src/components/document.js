@@ -37,27 +37,81 @@ const LiferayFoldersDocuments = () => {
   };
 
   useEffect(() => {
-    const fetchFolders = async () => {
-      try {
-        const response = await fetch(
-          "/o/headless-delivery/v1.0/document-folders/44054/document-folders",
-          { method: "GET", headers }
-        );
-        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-        const data = await response.json();
-        setFolders(data.items || []);
-      } catch (err) {
-        setError(err.message);
-      }
-    };
+  const queryParams = new URLSearchParams(window.location.search);
+  const projectTitle = queryParams.get("projectTitle");
+  const projectCategory = queryParams.get("projectCategory");
 
-    fetchFolders();
-  }, []);
+  if (!projectTitle || !projectCategory) {
+    console.log("Project details missing in URL");
+    return;
+  }
+
+  const fetchData = async () => {
+    try {
+      console.log("Fetching data for projectTitle:", projectTitle, "projectCategory:", projectCategory);
+      
+      
+       const externalRes = await fetch("https://gaurs.giksindia.com/o/c/projectcreations/", {
+          method: "GET",
+          headers: {
+            Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@123"),
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+        });
+
+     
+      const externalUsersData = await externalRes.json();
+      const externalUsers = externalUsersData.items || [];
+
+      console.log("Parsed external users for document:", externalUsers);
+     
+		const filteredUsers = externalUsers.filter((user) => {
+		  return (
+		    user.projectTitle?.toLowerCase().includes(projectTitle?.toLowerCase()) &&
+		    user.projectCategory?.toLowerCase().includes(projectCategory?.toLowerCase())
+		  );
+		});
+
+
+
+      console.log("Filtered project folderid data", filteredUsers);
+
+      if (filteredUsers.length === 0) {
+        console.log("No matching project folder ID found");
+        return;
+      }
+
+      const fetchFolders = async () => {
+        try {
+          const response = await fetch(
+            `/o/headless-delivery/v1.0/document-folders/${filteredUsers[0].projectFolderId}/document-folders`,
+            { method: "GET", headers }
+          );
+          if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+          const data = await response.json();
+          console.log("dattttta",data);
+          setFolders(data.items || []);
+        } catch (err) {
+          setError(err.message);
+        }
+      };
+
+      fetchFolders();
+    } catch (err) {
+      console.error("Error in fetchData:", err.message);
+    }
+  };
+
+  fetchData();
+}, []);
+
 
   const fetchSubfolders = async (folderId) => {
+  console.log("inside sub folder fetch");
     try {
       const response = await fetch(
-        `/o/headless-delivery/v1.0/document-folders/${folderId}/document-folders`,
+         `/o/headless-delivery/v1.0/document-folders/${folderId}/document-folders`,
         { method: "GET", headers }
       );
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
@@ -69,6 +123,7 @@ const LiferayFoldersDocuments = () => {
   };
 
   const fetchDocuments = async (subfolderId) => {
+  console.log("inside fetchDocuments",subfolderId);
     try {
       const response = await fetch(
         `/o/headless-delivery/v1.0/document-folders/${subfolderId}/documents`,
@@ -183,11 +238,13 @@ const LiferayFoldersDocuments = () => {
     };
 
   const handleFolderChange = (event) => {
+    console.log("inside folder change");
     const folderId = event.target.value;
+    console.log("--folderId",folderId);
     setSelectedFolder(folderId);
     setSubfolders([]);
     setDocuments([]);
-    if (folderId) fetchSubfolders(folderId);
+    if (folderId) fetchDocuments(folderId);
   };
 
   const handleSubfolderChange = (event) => {
@@ -223,6 +280,8 @@ const LiferayFoldersDocuments = () => {
       }
   
       const historyData = await response.json();
+      
+      console.log("historyData",historyData);
       setDocumentHistory(historyData);  // Store history data
       setShowHistoryModal(true);  // Open modal
     } catch (error) {
@@ -324,6 +383,7 @@ const LiferayFoldersDocuments = () => {
           </select>
         </div>
 
+{/* 
         <div className="enhanced-subfolder-dropdown">
           <label>Subfolder:</label>
           <select
@@ -340,6 +400,8 @@ const LiferayFoldersDocuments = () => {
             ))}
           </select>
         </div>
+ */}
+ 
       </div>
 
       <div>
@@ -523,7 +585,7 @@ const LiferayFoldersDocuments = () => {
             {documentHistory.map((entry, index) => (
               <li key={index} className="history-item">
                 <div><strong>Version:</strong> {entry.version}</div>
-                <div><strong>Created Date:</strong> {entry.createDate}</div>
+                <div><strong>Created Date:</strong> {new Date(entry.createDate).toLocaleDateString()}</div>
                 <div><strong>Status:</strong> {entry.status}</div>
               </li>
             ))}

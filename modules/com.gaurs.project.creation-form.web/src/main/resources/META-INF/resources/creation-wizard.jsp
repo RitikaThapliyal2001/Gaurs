@@ -318,7 +318,7 @@ var nextWizardStep = true;
         	jQuery('#project-creation-additional-detail').addClass('show');
         	jQuery('.form-wizard-modal-btn').removeClass('hide');
         	jQuery('.form-wizard-next-btn').addClass('hide');
-        	saveDataOfProjectCreationAdditionalDetail();
+        /* 	saveDataOfProjectCreationAdditionalDetail(); */
         }
         var next = jQuery(this);
         if (nextWizardStep) {
@@ -394,6 +394,7 @@ var nextWizardStep = true;
       }); 
     });
     function finishProject(){
+    	saveDataOfProjectCreationAdditionalDetail();
         $('#finishUserModal').modal('show');
       }
     function showLastFormStep(){
