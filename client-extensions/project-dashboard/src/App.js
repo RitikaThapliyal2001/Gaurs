@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { ActivityIcon, Add, CalendarIcon, Connected, Court4, Document, Expenses, FeeReceived, Next, Notes, TeamIcon, Timesheet, Update } from "./icons";
 import './App.css';
 import Marquee from "react-fast-marquee";
@@ -19,6 +19,8 @@ export default function App() {
   
   const [value, setValue] = useState('');
   const [dateValue, setDateValue] = useState([new DateObject().subtract(4, "days"),new DateObject().add(4, "days")]);
+  const [projectDetails, setProjectDetails] = useState({});
+
 
   const modules = {
     toolbar: [
@@ -29,6 +31,52 @@ export default function App() {
       ['clean']
     ],
   };
+  
+  useEffect(() => {
+  const queryParams = new URLSearchParams(window.location.search);
+  const projectTitle = queryParams.get("projectTitle");
+  const projectCategory = queryParams.get("projectCategory");
+
+  if (!projectTitle || !projectCategory) {
+    console.log("Project details missing in URL");
+    return;
+  }
+
+  const fetchData = async () => {
+    try {
+      const externalRes = await fetch("https://gaurs.giksindia.com/o/c/projectcreationadditionaldetails/", {
+        method: "GET",
+        headers: {
+          Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@123"),
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+      });
+
+      const externalUsersData = await externalRes.json();
+      const externalUsers = externalUsersData.items || [];
+      
+       console.log("Parsed project data:", externalUsers);
+
+      const filteredUsers = externalUsers.filter(
+        (user) =>
+          user.projectTitle === projectTitle &&
+          user.projectCategory === projectCategory
+      );
+      
+       console.log("Filtered project data:", filteredUsers);
+
+      if (filteredUsers.length > 0) {
+        setProjectDetails(filteredUsers[0]); // Store full user data
+      }
+    } catch (error) {
+      console.error("Error fetching users:", error);
+    }
+  };
+
+  fetchData();
+}, []);
+
 
   return (
     <div className="container-fluid">
@@ -36,7 +84,7 @@ export default function App() {
         <div className="row mb-4">
           <div className="col-md-3">
             <h2 className="caseheading">
-            Passport Studios
+           {projectDetails.projectTitle || 'Not Available'}
             </h2>
           </div>
           <div className="col-lg-6">
@@ -100,7 +148,7 @@ export default function App() {
                       </div>
                       <div className="col border">
                         <div className="caseNumber">
-                          Ajantapuram , Ghaziabad
+                         {projectDetails.location || 'Not Available'}
                         </div>
                       </div>
                     </div>
@@ -112,7 +160,7 @@ export default function App() {
                       </div>
                       <div className="col border">
                         <div className="caseNumber">
-                          Studios
+                           {projectDetails.apartmentType || 'Not Available'}
                         </div>
                       </div>
                     </div>
@@ -124,7 +172,7 @@ export default function App() {
                       </div>
                       <div className="col border">
                         <div className="caseNumber">
-                        30.37 Lakhs Onwards*
+                        {projectDetails.cost || 'Not Available'}
                         </div>
                       </div>
                     </div>
@@ -136,7 +184,7 @@ export default function App() {
                       </div>
                       <div className="col border">
                         <div className="caseNumber">
-                          270 Units
+                          {projectDetails.totalNumberOfUnits || 'Not Available'}
                         </div>
                       </div>
                     </div>
@@ -147,7 +195,9 @@ export default function App() {
                         </div>
                       </div>
                       <div className="col border">
-                        <div className="caseNumber">10</div>
+                        <div className="caseNumber">
+                         {projectDetails.totalNumberOfFloor || 'Not Available'}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -236,7 +286,7 @@ export default function App() {
                       </div>
                       <div className="col border">
                         <div className="caseNumber">
-                        270 Units
+                        {projectDetails.totalNumberOfUnits || 'Not Available'}
                         </div>
                       </div>
                     </div>
@@ -246,7 +296,7 @@ export default function App() {
                       </div>
                       <div className="col border">
                         <div className="caseNumber">
-                        10 (3rd, 4th, 5th, 6th, 7th, 8th, 9th, 10th, 11th, 12th floor)
+                        {projectDetails.totalNumberOfFloor || 'Not Available'}
                         </div>
                       </div>
                     </div>
@@ -274,6 +324,8 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            {/* 
             <div className="card px-0 mb-4">
             <div className="caseCard">
               <div className={`card-header d-flex justify-content-between caseCards`}>
@@ -288,8 +340,10 @@ export default function App() {
             >
                 Add Consultant
             </a>
-                    {/* ------------- Consultant form hard code ---------------------------------------------- */}
+                  
  
+
+
                     <div
                 className="modal fade"
                 id="addConsultantModal"
@@ -371,6 +425,8 @@ export default function App() {
                 </div>
             </div>
 
+            
+
                   </div>
                 </div>
               </div>
@@ -381,6 +437,10 @@ export default function App() {
             </div>
 
             </div>
+
+            */}
+            
+            
             <div className="card px-0 mb-4">
             <div className="caseCard">
               <div className={`card-header d-flex caseCards`}>

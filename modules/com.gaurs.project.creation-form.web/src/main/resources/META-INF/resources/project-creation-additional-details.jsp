@@ -53,6 +53,9 @@ function saveDataOfProjectCreationAdditionalDetail(){
     var totalNumberOfUnits = $("#total-number-of-units").val();
     var cost = $("#cost").val();
     var totalNumberOfFloor = $("#total-number-of-floor").val();
+    var projectTitle = '<%=projectTitle%>';
+	var projectCategory = '<%=projectCat%>';
+
     /* var expectedDeliveryDate = $("#expected-delivery-date").val(); */
     $.ajax({
         type: "POST",
@@ -63,11 +66,12 @@ function saveDataOfProjectCreationAdditionalDetail(){
             "<portlet:namespace/>totalNumberOfUnits": totalNumberOfUnits,
             "<portlet:namespace/>cost": cost,
             "<portlet:namespace/>totalNumberOfFloor": totalNumberOfFloor,
+            "<portlet:namespace/>projectTitle": projectTitle,
+            "<portlet:namespace/>projectCategory": projectCategory,
             /* "<portlet:namespace/>expectedDeliveryDate": expectedDeliveryDate */
         },
         async: false, 
         success: function (data) {
-            console.log("Project creation Additional details saved successfully");
             $("#apartment-type").val("");
             $("#location").val("");
             $("#total-number-of-units").val("");
@@ -77,7 +81,6 @@ function saveDataOfProjectCreationAdditionalDetail(){
             
         },
         error: function (data) {
-        	console.log("Error saving project details: " + data.responseText);
         }
     });
 }

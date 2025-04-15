@@ -32,6 +32,8 @@ public class ProjectCreationAdditionalDetailSaveResourceCommand implements MVCRe
             String cost = ParamUtil.getString(resourceRequest, "cost");
             String totalNumberOfFloor = ParamUtil.getString(resourceRequest, "totalNumberOfFloor");
             String expectedDeliveryDate = ParamUtil.getString(resourceRequest, "expectedDeliveryDate");
+            String projectTitle = ParamUtil.getString(resourceRequest, "projectTitle");
+            String projectCategory = ParamUtil.getString(resourceRequest, "projectCategory");
 
             JSONObject apiRequestJSON = JSONFactoryUtil.createJSONObject();
             apiRequestJSON.put("apartmentType", apartmentType);
@@ -40,6 +42,8 @@ public class ProjectCreationAdditionalDetailSaveResourceCommand implements MVCRe
             apiRequestJSON.put("cost", cost);
             apiRequestJSON.put("totalNumberOfFloor", totalNumberOfFloor);
             apiRequestJSON.put("expectedDeliveryDate", expectedDeliveryDate);
+            apiRequestJSON.put("projectTitle", projectTitle);
+            apiRequestJSON.put("projectCategory", projectCategory);
             commonUtilService.postApi(apiRequestJSON, resourceRequest, commonUtilService.constantsUtil("projectAdditionalDetail"));
 			return false;
     }

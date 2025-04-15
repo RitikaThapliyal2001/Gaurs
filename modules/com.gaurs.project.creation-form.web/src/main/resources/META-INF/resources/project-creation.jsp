@@ -128,7 +128,6 @@ function saveProjectCreationFormDetail(){
             projectCategory=result.projectCategory;
             projectExpectedDeliveryDate=result.expectedDeliveryDate;
          folderId=result.folderId;
-            console.log("Project details saved successfully");
             $("#project-title").val("");
             $("#project-date").val("");
             $("#project-desc").val("");
@@ -151,7 +150,6 @@ function projectCategoryGetting() {
             var parsedData = JSON.parse(response); 
 
             var reversedArray = parsedData.jsonArray.reverse(); 
-            console.log("Reversed categories:", reversedArray);
 
             // Get the dropdown select element
             var select = $("#project-category");
@@ -168,7 +166,6 @@ function projectCategoryGetting() {
                 var option = $('<option>').val(value).text(category);  
                 select.append(option);  
             });
-            console.log("Categories populated in dropdown.");
         },
         error: function(xhr, status, error) {
             alert("Error fetching categories: " + xhr.responseText);
@@ -195,7 +192,7 @@ function fetchProjectsDataInTable() {
                 
                 var rowNode = table.row.add([
                     projectId,
-                    '<a href="/group/guest/project-dashboard" target="_blank">' + title + '</a>',
+                    '<a href="/group/guest/project-dashboard?projectTitle=' + encodeURIComponent(title) + '&projectCategory=' + encodeURIComponent(projectCategory) + '" target="_blank">' + title + '</a>',
                     category,
                     dateCreated,
                     projectExpectedDeliveryDate,
@@ -208,17 +205,14 @@ function fetchProjectsDataInTable() {
                     .attr("data-title", title);
             });
 
-            console.log("Data loaded successfully:", reversedArray);
         },
         error: function(xhr, status, error) {
-            console.error("Error fetching projects:", error);
         }
     });
 }
 function formatDate(dateString) {
     // Ensure the dateString is not empty or undefined
     if (!dateString) {
-        console.error("Invalid date string:", dateString);  
         return "Invalid Date";  // Return a fallback for empty or invalid date
     }
     // Split the date string at the 'T' and return only the date part (before the 'T')
@@ -227,7 +221,6 @@ function formatDate(dateString) {
     if (dateParts.length > 0) {
         return dateParts[0];  // Return only the date (e.g., "2025-03-28")
     } else {
-        console.error("Invalid date format:", dateString);
         return "Invalid Date";  // Fallback in case the string doesn't match the expected format
     }
 }
