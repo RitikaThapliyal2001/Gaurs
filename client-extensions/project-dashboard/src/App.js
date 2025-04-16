@@ -44,7 +44,7 @@ export default function App() {
 
   const fetchData = async () => {
     try {
-      const externalRes = await fetch("https://gaurs.giksindia.com/o/c/projectcreationadditionaldetails/", {
+      const externalRes = await fetch("https://gaurs.giksindia.com/o/c/projectcreationadditionaldetails/?page=1&pageSize=100", {
         method: "GET",
         headers: {
           Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@123"),
