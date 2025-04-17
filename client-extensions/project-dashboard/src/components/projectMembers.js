@@ -19,7 +19,7 @@ const UserAccounts = () => {
       try {
         console.log("Fetching data for projectTitle:", projectTitle, "projectCategory:", projectCategory);
     
-         const externalRes = await fetch("https://gaurs.giksindia.com/o/c/projectcreationaddusers/", {
+         const externalRes = await fetch("https://gaurs.giksindia.com/o/c/projectcreationaddusers/?page=1&pageSize=100", {
           method: "GET",
           headers: {
             Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@123"),

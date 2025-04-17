@@ -53,6 +53,9 @@
                 	    if (entry.createdDate) {
                 	        var dateTime = entry.createdDate;
                 	        var createDate = dateTime.substring(0, 10);
+                	        
+                	        var today = new Date().toISOString().substring(0, 10);
+                  	        var isOverdue = onlyDate < today;
                 	    }
 
                 	    var priorityClass = "";
@@ -73,8 +76,8 @@
                 	        "<span class='department'><strong>Department :</strong> " + entry.departmentName + "</span>" +
                 	        "</div>" +
                 	        "<div class='task-details'>" +
-                	        "<span class='task-title'>Description</span>" +
-                	        "<p>" + entry.description + "</p>" +
+                	        "<span class='task-title'>Description" + (isOverdue ? " <span class='overdue-label' style='color: red; font-weight: bold;'>Overdue</span>" : "") + "</span>" +
+                 	        "<p>" + entry.description + "</p>" +
                 	        "</div>" +
                 	        "</div>" +
                 	        "<div class='task-right'>" +
@@ -303,6 +306,9 @@
                    	    if (entry.createdDate) {
                    	        var dateTime = entry.createdDate;
                    	        var createDate = dateTime.substring(0, 10);
+                   	        
+                   	        var today = new Date().toISOString().substring(0, 10);
+               	            var isOverdue = onlyDate < today;
                    	    }
 
                    	    var priorityClass = "";
@@ -323,8 +329,8 @@
                    	        "<span class='department'><strong>Department :</strong> " + entry.departmentName + "</span>" +
                    	        "</div>" +
                    	        "<div class='task-details'>" +
-                   	        "<span class='task-title'>Description</span>" +
-                   	        "<p>" + entry.description + "</p>" +
+	                   	    "<span class='task-title'>Description" + (isOverdue ? " <span class='overdue-label' style='color: red; font-weight: bold;'>Overdue</span>" : "") + "</span>" +
+	              	        "<p>" + entry.description + "</p>" +
                    	        "</div>" +
                    	        "</div>" +
                    	        "<div class='task-right'>" +
@@ -491,6 +497,9 @@
                       	    if (entry.createdDate) {
                       	        var dateTime = entry.createdDate;
                       	        var createDate = dateTime.substring(0, 10);
+                      	        
+                      	        var today = new Date().toISOString().substring(0, 10);
+                    	        var isOverdue = onlyDate < today;
                       	    }
 
                       	    var priorityClass = "";
@@ -511,8 +520,8 @@
                       	        "<span class='department'><strong>Department :</strong> " + entry.departmentName + "</span>" +
                       	        "</div>" +
                       	        "<div class='task-details'>" +
-                      	        "<span class='task-title'>Description</span>" +
-                      	        "<p>" + entry.description + "</p>" +
+	                      	    "<span class='task-title'>Description" + (isOverdue ? " <span class='overdue-label' style='color: red; font-weight: bold;'>Overdue</span>" : "") + "</span>" +
+	                   	        "<p>" + entry.description + "</p>" +
                       	        "</div>" +
                       	        "</div>" +
                       	        "<div class='task-right'>" +

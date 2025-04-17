@@ -354,7 +354,7 @@
                                 <div class="row">
                                     <div class="col-md-2">
                                         <div class="form-group pr-0">
-                                            <label for="userNameFilter">User Name</label>
+                                            <label for="userNameFilter">Ticket Originator</label>
                                             <div class="select-wrapper">
                                                 <select id="userNameFilter" class="form-control"
                                                 onchange="searchTickets();"></select>
