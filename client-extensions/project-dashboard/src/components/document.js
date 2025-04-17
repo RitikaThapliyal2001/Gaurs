@@ -122,7 +122,7 @@ const LiferayFoldersDocuments = () => {
     }
   };
 
-  const fetchDocuments = async (subfolderId) => {
+ const fetchDocuments = async (subfolderId) => {
   console.log("inside fetchDocuments",subfolderId);
     try {
       const response = await fetch(
@@ -136,6 +136,35 @@ const LiferayFoldersDocuments = () => {
       setError(err.message);
     }
   };
+  
+  const uploadFileTofolder = async (folderId, formData) => {
+  try {
+  console.log("----inside api of fileupload");
+    const response = await fetch(
+      `/o/headless-delivery/v1.0/document-folders/${folderId}/documents`,
+      {
+        method: "POST",
+       headers: {
+           "x-csrf-token": Liferay.authToken,
+        },
+       
+        body: formData,
+      }
+    );
+
+    if (!response.ok) throw new Error(`Upload failed: ${response.statusText}`);
+
+    const result = await response.json();
+    console.log("Upload successful:", result);
+
+    // Refresh documents after successful upload
+    fetchDocuments(folderId);
+  } catch (err) {
+    console.error("Error uploading document:", err);
+    setError(err.message);
+  }
+};
+
 
   const fetchComments = async (documentId) => {
     try {
@@ -253,6 +282,27 @@ const LiferayFoldersDocuments = () => {
     setDocuments([]);
     if (subfolderId) fetchDocuments(subfolderId);
   };
+  
+
+const handleFileUpload = async (event) => {
+  console.log("inside handlefileupload");
+  const file = event.target.files[0];
+  console.log("inside handlefileupload file",file);
+
+  if (file && selectedFolder) {
+   console.log("----------inside selectedFolder and file",selectedFolder);
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("description", file.name);
+    formData.append("title", file.name);
+
+    await uploadFileTofolder(selectedFolder, formData);
+  }
+};
+
+  
+  
+  
 
   const handleViewDocument = (doc) => {
     setSelectedDocument(doc);
@@ -401,6 +451,32 @@ const LiferayFoldersDocuments = () => {
           </select>
         </div>
  */}
+ 
+ <div className="enhanced-file-upload">
+  <label>Upload File:</label>
+  <input
+    type="file"
+    className="enhanced-file-input"
+    onChange={handleFileUpload}
+    disabled={!selectedFolder}
+  />
+</div>
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  
       </div>
 

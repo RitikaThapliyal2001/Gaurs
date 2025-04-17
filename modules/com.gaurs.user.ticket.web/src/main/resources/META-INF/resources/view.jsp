@@ -8,7 +8,7 @@
                 <div class="row info">
                     <div class="col-md-2">
                         <div class="form-group">
-                            <label for="userNameFilter">User Name</label>
+                            <label for="userNameFilter">Ticket Originator</label>
                             <div class="select-wrapper">
                                 <select id="userNameFilter" class="form-control" onchange="searchTickets();"></select>
                             </div>
