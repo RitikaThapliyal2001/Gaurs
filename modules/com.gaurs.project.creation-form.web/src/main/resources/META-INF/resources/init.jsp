@@ -1,3 +1,4 @@
+<%@page import="javax.portlet.PortletSession"%>
 <%@page import="com.liferay.portal.kernel.util.ParamUtil"%>
 <%@page import="com.liferay.portal.kernel.util.PortalUtil"%>
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
@@ -23,6 +24,26 @@ String projectDate ="";
 String projectDesc="";
 String projectCat ="";
 String projectExpecDelDate="";
+
+PortletSession portletSessions = renderRequest.getPortletSession();
+ projectTitle = (String) portletSessions.getAttribute("projectTitle");
+ projectDate = (String) portletSessions.getAttribute("projectDate");
+ projectDesc = (String) portletSessions.getAttribute("description");
+ projectCat = (String) portletSessions.getAttribute("projectCategory");
+ projectExpecDelDate = (String) portletSessions.getAttribute("expectedDeliveryDate");
+ String fullUrl = themeDisplay.getURLCurrent();
+ System.out.println("Full URL: " + fullUrl);
+ if(fullUrl.equals("/group/admin-portal/project-creation")){
+      portletSessions.removeAttribute("projectTitle");
+      portletSessions.removeAttribute("projectDate");
+      portletSessions.removeAttribute("description");
+      portletSessions.removeAttribute("projectCategory");
+      portletSessions.removeAttribute("expectedDeliveryDate");
+
+      System.out.println("Session attributes cleared.");
+ }
+
+
 HttpServletRequest httpServletRequest = PortalUtil.getOriginalServletRequest(request);
 if (Validator.isNotNull(ParamUtil.getLong(request, "folderId"))) {
 	folderId = ParamUtil.getLong(request, "folderId");
@@ -74,8 +95,5 @@ if (Validator.isNotNull(httpServletRequest.getParameter("_com_gaurs_project_crea
 		System.out.println("Unexpected number of data fields.");
 	}
 }
-
-
-
 System.out.println("folderId is-----------------"+folderId);
  %>
