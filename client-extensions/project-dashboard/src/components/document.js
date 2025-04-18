@@ -5,6 +5,11 @@ import DataTableExtensions from 'react-data-table-component-extensions';
 import 'react-data-table-component-extensions/dist/index.css';
 
 const LiferayFoldersDocuments = () => {
+  let disabledStyle = {
+    opacity: 0.4,
+    pointerEvents: 'none',
+    cursor: 'default'
+  };  
   const [folders, setFolders] = useState([]);
   const [subfolders, setSubfolders] = useState([]);
   const [documents, setDocuments] = useState([]);
@@ -85,7 +90,7 @@ const LiferayFoldersDocuments = () => {
       const fetchFolders = async () => {
         try {
           const response = await fetch(
-            `/o/headless-delivery/v1.0/document-folders/${filteredUsers[0].projectFolderId}/document-folders`,
+            `/o/headless-delivery/v1.0/document-folders/${filteredUsers[0].projectFolderId}/document-folders?sort=name`,
             { method: "GET", headers }
           );
           if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
@@ -283,7 +288,20 @@ const LiferayFoldersDocuments = () => {
     if (subfolderId) fetchDocuments(subfolderId);
   };
   
+  const [isSubmitEnabled, setIsSubmitEnabled] = useState(false);
+  const [fileCount, setFileCount] = useState(0);
 
+  const enableSubmitButton = (event) => {
+    const files = event.target.files;
+    if (files.length > 0) {
+      setIsSubmitEnabled(true); // Enable submit button
+      setFileCount(files.length); // Set file count
+    } else {
+      setIsSubmitEnabled(false);
+      setFileCount(0);
+    }
+  };
+  
 const handleFileUpload = async (event) => {
   console.log("inside handlefileupload");
   const file = event.target.files[0];
@@ -413,6 +431,7 @@ const handleFileUpload = async (event) => {
 
   if (error) return <p>Error: {error}</p>;
 
+  
   return (
     <div className="outer-side-drop">
        <h5>Total Document Entries -{documents.length}</h5>
@@ -454,12 +473,32 @@ const handleFileUpload = async (event) => {
  
  <div className="enhanced-file-upload">
   <label>Upload File:</label>
-  <input
+  {/* <input
     type="file"
     className="enhanced-file-input"
     onChange={handleFileUpload}
     disabled={!selectedFolder}
-  />
+  /> */}
+  <div className="right"> 
+    <input
+      type="file"
+      classNameName="enhanced-file-input"
+      disabled={!selectedFolder}
+      onChange={enableSubmitButton}
+      id="docUpload" hidden multiple
+    />
+    <label className="custom-upload" for="docUpload" style={selectedFolder ? {} : disabledStyle}> 
+      <span> 
+        <svg className="mr-2" width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg"> 
+          <path d="M5 13H9C9.55 13 10 12.55 10 12V6.99997H11.59C12.48 6.99997 12.93 5.91997 12.3 5.28997L7.71 0.699971C7.32 0.309971 6.69 0.309971 6.3 0.699971L1.71 5.28997C1.08 5.91997 1.52 6.99997 2.41 6.99997H4V12C4 12.55 4.45 13 5 13ZM1 15H13C13.55 15 14 15.45 14 16C14 16.55 13.55 17 13 17H1C0.45 17 0 16.55 0 16C0 15.45 0.45 15 1 15Z" fill="#333"></path> 
+        </svg>Upload  
+      </span>
+      <span class="file-length">{fileCount > 0 ? `${fileCount} file${fileCount > 1 ? 's'  : ''} uploaded` : ''}</span>
+    </label> 
+  </div>
+</div>
+<div className="submit-btn-box">
+  <button className="submit-btn" onClick={handleFileUpload} style={!isSubmitEnabled ? disabledStyle :{}}>Submit</button>
 </div>
 
  
