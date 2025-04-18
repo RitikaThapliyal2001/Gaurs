@@ -31,8 +31,6 @@ public class FetchingPendingStatusDocument implements MVCResourceCommand {
             throws PortletException {
 
         long groupId = ParamUtil.getLong(resourceRequest, "groupId");
-//        String folderName = ParamUtil.getString(resourceRequest, "folderName");
-//        long applicationId = ParamUtil.getLong(resourceRequest, "applicationId");
 
         ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
 

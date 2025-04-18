@@ -185,6 +185,7 @@ public class GettingUploadDoccumentData {
                     fileObject.put("folderPath", parentPath); // Full Folder Path
                     fileObject.put("categoryFolder", residentialFolder); // Residential Folder
                     fileObject.put("projectFolder", projectFolder); // Project Folder
+                    fileObject.put("uploader", fileEntry.getUserName());
 
                     jsonArray.put(fileObject);
                     System.out.println("Added Pending Document: " + fileEntry.getFileName() + " | Folder: " + folder.getName() + " | Path: " + parentPath);

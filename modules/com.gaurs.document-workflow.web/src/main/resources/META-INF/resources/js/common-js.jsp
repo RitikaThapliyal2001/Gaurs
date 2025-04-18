@@ -15,7 +15,6 @@ function updateFileName(input) {
 }
 	
 function uploadDocuments(fileID, folderName) {
-    debugger;
     $.ajaxFileUpload({
         secureuri: false,
         method: "POST",
@@ -67,17 +66,14 @@ function uploadDocuments(fileID, folderName) {
                     }
                 }
             } catch (e) {
-                console.error("Error parsing JSON response: ", e);
             }
         },
         error: function (data, status, e) {
-            console.error("Upload failed:", e);
         }
     });
 }
 
 function fetchUploadedFiles() {
-    debugger;
     var groupId = <%=themeDisplay.getScopeGroupId()%>,
     $.ajax({
         type: "POST",
@@ -86,7 +82,6 @@ function fetchUploadedFiles() {
             "<portlet:namespace/>folderName": folderName
         },
         success: function (data) {
-            debugger;
             try {
                 // Clean response string
                 if (typeof data === "string") {
@@ -127,11 +122,9 @@ function fetchUploadedFiles() {
                     });
                 }
             } catch (e) {
-                console.error("Error parsing JSON response: ", e);
             }
         },
         error: function (data) {
-            console.error("Error fetching uploaded files.");
         },
     });
 }
@@ -142,31 +135,43 @@ function fetchUploadedFiles() {
 
 
 <script>
-$(document).ready(function() {
-	  fetchUploadedPendingFiles();
+var table;
+
+$(document).ready(function () {
+	new DataTable('#dataTable', {
+        columnDefs: [
+            {
+                targets: [0],
+                orderData: [0, 1]
+            },
+            {
+                targets: [1],
+                orderData: [1, 0]
+            },
+            {
+                targets: [4],
+                orderData: [4, 0]
+            }
+        ]
+    });
+	$(".data-table-box").find(".dt-layout-row").first().addClass("hide");
+	table= $("#dataTable").DataTable()
+
+    fetchUploadedPendingFiles(); 
 });
 
 
 function fetchUploadedPendingFiles() {
-    debugger;
-    var folderName = "Gaur Normal User";
     var groupId = <%= themeDisplay.getScopeGroupId() %>;
-    var applicationId = 0;
 
     $.ajax({
         type: "GET",
         url: "${fetchPendingDocumentsUrl}",
         data: {
-            "<portlet:namespace/>folderName": folderName,
             "<portlet:namespace/>groupId": groupId,
-            "<portlet:namespace/>applicationId": applicationId
         },
         success: function (data) {
-            debugger;
             try {
-                console.log("📥 Raw Response:", data);
-
-                // Clean response string if needed
                 if (typeof data === "string") {
                     data = data.trim();
                     if (data.startsWith('"') && data.endsWith('"')) {
@@ -174,84 +179,52 @@ function fetchUploadedPendingFiles() {
                     }
                 }
 
-                var response = JSON.parse(data.replace(/\\"/g, '"')); 
-                console.log("Parsed JSON Response:", response);
+                var parsedData = JSON.parse(data);
 
-                var tableBody = document.querySelector("#documentTable1 tbody");
+                table.clear(); // Clear previous entries
 
-                // Ensure tableBody exists
-                if (!tableBody) {
-                    console.error("Table body element with ID 'documentTable1' not found.");
-                    alert("Table body not found! Ensure it exists in the DOM.");
-                    return;
-                }
+                let counter = 1;
 
-                // Clear old table data
-                tableBody.innerHTML = "";
+                $.each(parsedData, function (index, file) {
+                	var fileName = file.fileName || "Not Available";
+                	var downloadLink = file.downloadLink
+                	    ? '<a href="' + file.downloadLink + '" target="_blank">' + fileName + '</a>'
+                	    : fileName;
 
-                if (response.length === 0) {
-                    tableBody.innerHTML = "<tr><td colspan='4' style='text-align:center;'>No pending documents found.</td></tr>";
-                    return;
-                }
+                	    var actions = 
+                	        '<div class="dt-actions">' +
+                	            '<button class="dt-action-btn edit" title="Approve" onclick="updateDocumentStatus(' + file.fileEntryId + ', \'approve\')">' +
+                	                '<i class="fas fa-check"></i>' +
+                	            '</button>' +
+                	            '<button class="dt-action-btn delete" title="Reject" style="margin-left: 8px;" onclick="updateDocumentStatus(' + file.fileEntryId + ', \'reject\')">' +
+                	                '<i class="fas fa-times"></i>' +
+                	            '</button>' +
+                	        '</div>';
 
-                // Append new data using document.createElement
-                response.forEach(function (file, index) {
-                    var row = document.createElement("tr");
 
-                    var cell1 = document.createElement("td");
-                    cell1.innerHTML = index + 1; // Auto-increment serial number
-                    row.appendChild(cell1);
-
-                    var cell2 = document.createElement("td");
-                    cell2.innerHTML = file.fileName;
-                    row.appendChild(cell2);
-
-                    var cell3 = document.createElement("td");
-                    var link = document.createElement("a");
-                    link.href = file.downloadLink; // Updated key to use "downloadLink"
-                    link.target = "_blank";
-                    link.innerHTML = file.fileName; // Show document name as the link text
-                    cell3.appendChild(link);
-                    row.appendChild(cell3);
-
-                    var cell4 = document.createElement("td");
-
-                    var approveBtn = document.createElement("button");
-                    approveBtn.innerHTML = "Approve";
-                    approveBtn.onclick = function () {
-                        updateDocumentStatus(file.fileEntryId, "approve");
-                    };
-                    cell4.appendChild(approveBtn);
-
-                    var rejectBtn = document.createElement("button");
-                    rejectBtn.innerHTML = "Reject";
-                    rejectBtn.onclick = function () {
-                        updateDocumentStatus(file.fileEntryId, "reject");
-                    };
-                    cell4.appendChild(rejectBtn);
-
-                    row.appendChild(cell4);
-
-                    tableBody.appendChild(row);
+                    table.row.add([
+                        counter,
+                        fileName,
+                        file.uploader || "Not Available",
+                        file.categoryFolder || "Not Available",
+                        file.projectFolder || "Not Available",
+                        file.defaultfolderName || "Not Available",
+                        downloadLink,
+                        actions
+                    ]).draw(false);
+                    counter++;
                 });
 
-                console.log("Table updated successfully.");
             } catch (e) {
-                console.error("Error parsing JSON response: ", e);
-                alert("Error parsing server response.");
             }
         },
-
-
         error: function(xhr, status, error) {
-            console.error(" Error fetching pending documents:", status, error);
-            alert("Error fetching pending documents. Please try again.");
         }
     });
 }
 
+
 function updateDocumentStatus(fileEntryId, action) {
-	debugger;
     $.ajax({
         type: "POST",
         url: "${updateDocumentStatusUrl}",
@@ -260,30 +233,27 @@ function updateDocumentStatus(fileEntryId, action) {
             "<portlet:namespace/>action": action
         },
         success: function(response) {
-        	debugger;
-            alert("Document " + action + "d successfully!");
-            location.reload(); // Refresh table after update
+        	 try {
+                 // If response is string, parse it
+                 if (typeof response === "string") {
+                     response = JSON.parse(response);
+                 }
+
+                 if (response.status === "success") {
+                	 Liferay.Util.openToast({message: "Document status updated successfully", type: 'success'});
+                	 location.reload(); // Refresh table
+                 } else {
+                	 Liferay.Util.openToast({message: "Error occured while updating document status", type: 'danger'});
+                 }
+             } catch (e) {
+             }
         },
         error: function() {
-            alert("Error updating document status.");
         }
     });
 }
 
 
 </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 <%}%>
