@@ -17,7 +17,7 @@ String friendlyURL = "";
 if(themeDisplay.getLayout().getFriendlyURL().contains("/document-workflow-page")){
 	friendlyURL = "document-workflow";
 }
-if(themeDisplay.getLayout().getFriendlyURL().contains("/document-admin-page")){
+if(themeDisplay.getLayout().getFriendlyURL().contains("/pending-document")){
 	friendlyURL = "document-admin";
 }
 %>
