@@ -23,6 +23,7 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.WebKeys;
 
 import javax.portlet.PortletException;
+import javax.portlet.PortletSession;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 
@@ -142,7 +143,15 @@ public class ProjectCreationResourceCommand implements MVCResourceCommand {
 					}
 				}
 			}
-			
+			// ✅ Store values in session
+			PortletSession portletSession = resourceRequest.getPortletSession();
+			portletSession.setAttribute("projectTitle", projectTitle);
+			portletSession.setAttribute("projectDate", projectDate);
+			portletSession.setAttribute("description", description);
+			portletSession.setAttribute("projectCategory", projectCategory);
+			portletSession.setAttribute("expectedDeliveryDate", expectedDeliveryDate);
+			portletSession.setAttribute("projectFolderId", projectFolder.getFolderId());
+						
 			apiRequestJSON.put("projectTitle", projectTitle);
 			apiRequestJSON.put("projectDate", projectDate);
 			apiRequestJSON.put("description", description);

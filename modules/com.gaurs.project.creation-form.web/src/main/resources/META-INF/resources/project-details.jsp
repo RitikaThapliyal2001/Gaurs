@@ -44,7 +44,7 @@
 	width: 160px;
 }
 </style>
-<section class="project-details">
+<section class="project-details hide">
 	<div class="form-content">
 		<div class="project-toggle-btns">
 			<div class="project-tabs">
