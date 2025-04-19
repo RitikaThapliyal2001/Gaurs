@@ -1,0 +1,6 @@
+Bundle-Name: com.gaurs.pending-document.remote.service-api
+Bundle-SymbolicName: com.gaurs.pending.document.remote.service.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.gaurs.pending.document.remote.service.dto.v1_0,\
+	com.gaurs.pending.document.remote.service.resource.v1_0

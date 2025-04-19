@@ -1,0 +1,83 @@
+openapi: 3.0.1
+info:
+  description: "ComGaursPendingDocumentRemoteService REST API"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+  title: "ComGaursPendingDocumentRemoteService"
+  version: v1.0
+
+paths:
+  /pending-documents:
+    get:
+      tags:
+        - PendingDocuments
+      summary: Get all documents with pending workflow status inside a folder
+      operationId: getPendingDocumentsByFolderId
+      parameters:
+        - name: folderId
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: Liferay folder ID to fetch documents from
+      responses:
+        '200':
+          description: List of pending documents in the given folder
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PendingDocument'
+            application/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PendingDocument'
+        '400':
+          description: Invalid folder ID
+        '500':
+          description: Server error
+
+components:
+  schemas:
+    PendingDocument:
+      type: object
+      description: Basic info about a document with pending workflow status
+      properties:
+        id:
+          type: integer
+          description: Unique ID of the document (DLFileEntryId)
+        title:
+          type: string
+          description: Title of the document
+        fileName:
+          type: string
+          description: File name of the document
+        status:
+          type: string
+          description: Workflow status (should be Pending)
+          enum: [Pending]
+        downloadUrl:
+          type: string
+          description: Public download URL for the document
+        uploaderName:
+          type: string
+          description: Full name of the user who uploaded the document
+        uploaderId:                      
+          type: integer
+          format: int64 
+          description: ID of the user who uploaded the document
+        contentUrl:
+          type: string
+          description: Public URL to view or download the file
+        dateCreated:
+          type: string
+          format: date-time
+        dateModified:
+          type: string
+          format: date-time
+tags:
+  - name: PendingDocuments
+    description: APIs for retrieving documents in pending state

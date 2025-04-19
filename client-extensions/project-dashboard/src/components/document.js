@@ -128,19 +128,64 @@ const LiferayFoldersDocuments = () => {
   };
 
  const fetchDocuments = async (subfolderId) => {
-  console.log("inside fetchDocuments",subfolderId);
-    try {
-      const response = await fetch(
-        `/o/headless-delivery/v1.0/document-folders/${subfolderId}/documents`,
-        { method: "GET", headers }
-      );
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-      const data = await response.json();
-      setDocuments(data.items || []);
-    } catch (err) {
-      setError(err.message);
+  console.log("📂 [1] Starting fetchDocuments for subfolder:", subfolderId);
+
+  try {
+    // Step 1: Get current user info
+    console.log("👤 [2] Fetching current user info...");
+    const userRes = await fetch(`/o/headless-admin-user/v1.0/my-user-account`, { headers });
+    const userData = await userRes.json();
+    const currentUserId = userData.id;
+    const userRoles = userData.roleBriefs.map((role) => role.name);
+    const isGaurAdmin = userRoles.includes("Gaur Admin");
+    console.log("✅ [2.1] Current user ID:", currentUserId);
+    console.log("🛡️ [2.2] Current user roles:", userRoles);
+    console.log("🔐 [2.3] Is Gaur Admin:", isGaurAdmin);
+
+    // Step 2: Fetch approved documents
+    console.log("📄 [3] Fetching approved documents in folder...");
+    const approvedRes = await fetch(
+      `/o/headless-delivery/v1.0/document-folders/${subfolderId}/documents`,
+      { method: "GET", headers }
+    );
+    if (!approvedRes.ok) throw new Error(`HTTP error! status: ${approvedRes.status}`);
+    let approvedDocuments = (await approvedRes.json()).items || [];
+    console.log(`✅ [3.1] Approved documents fetched: ${approvedDocuments.length}`);
+
+    // Step 3: Fetch pending documents via custom API
+    console.log("⏳ [4] Fetching pending documents from custom API...");
+    const pendingRes = await fetch(
+      `https://gaurs.giksindia.com/o/com.gaurs.pending-document.remote.service/v1.0/pending-documents?folderId=${subfolderId}`,
+      { headers }
+    );
+
+    let pendingDocuments = [];
+    if (pendingRes.ok) {
+      const pendingData = await pendingRes.json();
+      pendingDocuments = pendingData.items || [];
+      console.log(`✅ [4.1] Pending documents fetched: ${pendingDocuments.length}`);
+    } else {
+      console.warn(`⚠️ [4.2] Failed to fetch pending documents: ${pendingRes.status}`);
     }
-  };
+
+    // Step 4.1: Filter pending docs if uploaded by user OR if user is Gaur Admin
+    const filteredPendingDocs = pendingDocuments.filter(
+      (doc) => doc.uploaderId === currentUserId || isGaurAdmin
+    );
+    console.log(`📌 [4.3] Pending docs after filtering (uploader or Gaur Admin): ${filteredPendingDocs.length}`);
+
+    // Step 5: Combine documents
+    const allDocuments = [...approvedDocuments, ...filteredPendingDocs];
+    console.log("📋 [5] Final document list to set in state:", allDocuments.length);
+
+    setDocuments(allDocuments);
+  } catch (err) {
+    console.error("🔥 [ERROR] Failed to fetch documents:", err);
+    setError(err.message);
+  }
+};
+
+
   
   const uploadFileTofolder = async (folderId, formData) => {
   try {
@@ -290,37 +335,46 @@ const LiferayFoldersDocuments = () => {
   
   const [isSubmitEnabled, setIsSubmitEnabled] = useState(false);
   const [fileCount, setFileCount] = useState(0);
+  const [selectedFiles, setSelectedFiles] = useState([]);
 
   const enableSubmitButton = (event) => {
     const files = event.target.files;
     if (files.length > 0) {
+      setSelectedFiles(Array.from(files));
       setIsSubmitEnabled(true); // Enable submit button
       setFileCount(files.length); // Set file count
     } else {
+      setSelectedFiles([]); 
       setIsSubmitEnabled(false);
       setFileCount(0);
     }
   };
   
-const handleFileUpload = async (event) => {
-  console.log("inside handlefileupload");
-  const file = event.target.files[0];
-  console.log("inside handlefileupload file",file);
 
-  if (file && selectedFolder) {
-   console.log("----------inside selectedFolder and file",selectedFolder);
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("description", file.name);
-    formData.append("title", file.name);
+const handleFileUpload = async () => {
+  console.log("inside handleFileUpload");
 
-    await uploadFileTofolder(selectedFolder, formData);
+  if (selectedFiles.length > 0 && selectedFolder) {
+    for (const file of selectedFiles) {
+      console.log("Uploading:", file.name);
+
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("description", file.name);
+      formData.append("title", file.name);
+
+      await uploadFileTofolder(selectedFolder, formData);
+    }
+
+    // reset UI
+    setSelectedFiles([]);
+    setFileCount(0);
+    setIsSubmitEnabled(false);
+  } else {
+    console.warn("No files selected or folder not selected.");
   }
 };
 
-  
-  
-  
 
   const handleViewDocument = (doc) => {
     setSelectedDocument(doc);
@@ -443,7 +497,7 @@ const handleFileUpload = async (event) => {
             value={selectedFolder || ""}
             onChange={handleFolderChange}
           >
-            <option value="">Select Folder</option>
+            <option value="" selected disabled>Select Folder</option>
             {folders.map((folder) => (
               <option key={folder.id} value={folder.id}>
                 {folder.name}
@@ -501,22 +555,6 @@ const handleFileUpload = async (event) => {
   <button className="submit-btn" onClick={handleFileUpload} style={!isSubmitEnabled ? disabledStyle :{}}>Submit</button>
 </div>
 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
       </div>
 
       <div>
@@ -541,13 +579,24 @@ const handleFileUpload = async (event) => {
           fixed: true,
         },
         {
-          name: 'Creator Name',
-          selector: (row) =>
-            row.creator
-              ? `${row.creator.givenName} ${row.creator.familyName}`
-              : 'Unknown',
-          sortable: true,
-        },
+		  name: 'Document Status',
+		  selector: (row) => row.status || 'Approved',
+		  sortable: true,
+		},
+        {
+		  name: 'Creator Name',
+		  selector: (row) => {
+		    if (row.creator) {
+		      return `${row.creator.givenName} ${row.creator.familyName}`;
+		    } else if (row.uploaderName) {
+		      return row.uploaderName;
+		    } else {
+		      return 'Not Available';
+		    }
+		  },
+		  sortable: true,
+       },
+        
         {
           name: 'Created Date',
           selector: (row) =>

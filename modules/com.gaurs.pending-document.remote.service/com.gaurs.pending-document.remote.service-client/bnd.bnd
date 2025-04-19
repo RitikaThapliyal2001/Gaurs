@@ -1,0 +1,3 @@
+Bundle-Name: com.gaurs.pending-document.remote.service-client
+Bundle-SymbolicName: com.gaurs.pending.document.remote.service.client
+Bundle-Version: 1.0.0

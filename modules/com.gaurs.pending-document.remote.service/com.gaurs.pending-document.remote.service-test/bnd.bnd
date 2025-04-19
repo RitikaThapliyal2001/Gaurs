@@ -1,0 +1,5 @@
+Bundle-Name: com.gaurs.pending-document.remote.service-test
+Bundle-SymbolicName: com.gaurs.pending.document.remote.service.test
+Bundle-Version: 1.0.0
+-includeresource: com.gaurs.pending.document.remote.service.client.jar=../com.gaurs.pending-document.remote.service-client/build/libs/com.gaurs.pending.document.remote.service.client-1.0.0.jar;lib:=true
+-provider-policy: ${replacestring;${range;[==,==]};.*,(.*)];$1}
