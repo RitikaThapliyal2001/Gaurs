@@ -1,0 +1,9 @@
+apiDir: "../com.gaurs.pending-document.remote.service-api/src/main/java"
+apiPackagePath: "com.gaurs.pending.document.remote.service"
+application:
+    baseURI: "/com.gaurs.pending-document.remote.service"
+    className: "ComGaursPendingDocumentRemoteServiceApplication"
+    name: "ComGaursPendingDocumentRemoteService"
+author: "hp"
+clientDir: "../com.gaurs.pending-document.remote.service-client/src/main/java"
+testDir: "../com.gaurs.pending-document.remote.service-test/src/testIntegration/java"
