@@ -2,10 +2,12 @@ package com.gaurs.document.util;
 
 import com.liferay.bookmarks.exception.NoSuchFolderException;
 import com.liferay.document.library.kernel.model.DLFileEntry;
+import com.liferay.document.library.kernel.model.DLFileVersion;
 import com.liferay.document.library.kernel.model.DLFolder;
 import com.liferay.document.library.kernel.model.DLFolderConstants;
 import com.liferay.document.library.kernel.service.DLAppLocalServiceUtil;
 import com.liferay.document.library.kernel.service.DLFileEntryLocalServiceUtil;
+import com.liferay.document.library.kernel.service.DLFileVersionLocalServiceUtil;
 import com.liferay.document.library.kernel.service.DLFolderLocalServiceUtil;
 import com.liferay.document.library.util.DLURLHelperUtil;
 import com.liferay.petra.string.StringPool;
@@ -13,6 +15,7 @@ import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.repository.model.FileEntry;
+import com.liferay.portal.kernel.repository.model.FileVersion;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.workflow.WorkflowConstants;
 
@@ -167,31 +170,38 @@ public class GettingUploadDoccumentData {
             System.out.println("Total Documents Found in '" + folder.getName() + "': " + fileEntries.size());
 
             for (DLFileEntry fileEntry : fileEntries) {
-                int docStatus = fileEntry.getStatus();
-                System.out.println("Checking File: " + fileEntry.getFileName() + " | Status: " + docStatus);
+            	DLFileVersion latestFileVersion = DLFileVersionLocalServiceUtil.getLatestFileVersion(fileEntry.getFileEntryId(), false);
+            	int docStatus = latestFileVersion.getStatus();
 
-                // Check if document is in pending status
-                if (docStatus == WorkflowConstants.STATUS_PENDING) {
-                    FileEntry liferayFileEntry = DLAppLocalServiceUtil.getFileEntry(fileEntry.getFileEntryId());
-                    String fileUrl = DLURLHelperUtil.getPreviewURL(
-                        liferayFileEntry, liferayFileEntry.getFileVersion(), themeDisplay, StringPool.BLANK, false, true
-                    );
 
-                    JSONObject fileObject = JSONFactoryUtil.createJSONObject();
-                    fileObject.put("fileName", fileEntry.getFileName());
-                    fileObject.put("fileEntryId", fileEntry.getFileEntryId());
-                    fileObject.put("downloadLink", fileUrl);
-                    fileObject.put("defaultfolderName", folder.getName());  // Direct Folder Name
-                    fileObject.put("folderPath", parentPath); // Full Folder Path
-                    fileObject.put("categoryFolder", residentialFolder); // Residential Folder
-                    fileObject.put("projectFolder", projectFolder); // Project Folder
-                    fileObject.put("uploader", fileEntry.getUserName());
+            	if (docStatus == WorkflowConstants.STATUS_PENDING) {
+            	    FileEntry liferayFileEntry = DLAppLocalServiceUtil.getFileEntry(fileEntry.getFileEntryId());
 
-                    jsonArray.put(fileObject);
-                    System.out.println("Added Pending Document: " + fileEntry.getFileName() + " | Folder: " + folder.getName() + " | Path: " + parentPath);
-                } else {
-                    System.out.println("Skipping File: " + fileEntry.getFileName() + " (Not Pending, Status: " + docStatus + ")");
-                }
+            	    FileVersion latestFileVersionInterface = liferayFileEntry.getLatestFileVersion();
+            	    String fileUrl = DLURLHelperUtil.getPreviewURL(
+            	        liferayFileEntry, latestFileVersionInterface, themeDisplay, StringPool.BLANK
+            	    );
+
+            	    JSONObject fileObject = JSONFactoryUtil.createJSONObject();
+            	    fileObject.put("fileName", latestFileVersion.getFileName());
+            	    fileObject.put("fileEntryId", fileEntry.getFileEntryId());
+            	    fileObject.put("downloadLink", fileUrl);
+            	    fileObject.put("version", latestFileVersion.getVersion());
+            	    fileObject.put("status", WorkflowConstants.getStatusLabel(docStatus));
+            	    fileObject.put("defaultfolderName", folder.getName());
+            	    fileObject.put("folderPath", parentPath);
+            	    fileObject.put("categoryFolder", residentialFolder);
+            	    fileObject.put("projectFolder", projectFolder);
+            	    fileObject.put("uploader", latestFileVersion.getUserName());
+
+            	    jsonArray.put(fileObject);
+            	    
+            	    System.out.println("✅ Added Pending Document: " + latestFileVersion.getFileName());
+            	} else {
+            	    System.out.println("Skipping File: " + latestFileVersion.getFileName()
+            	        + " | Status: " + docStatus + " (" + WorkflowConstants.getStatusLabel(docStatus) + ")");
+            	}
+
             }
         } catch (Exception e) {
             System.err.println("ERROR: Failed to fetch documents from folder: " + folder.getName());

@@ -3,15 +3,19 @@ package com.gaurs.pending.document.remote.service.internal.resource.v1_0;
 import com.gaurs.pending.document.remote.service.dto.v1_0.PendingDocument;
 import com.gaurs.pending.document.remote.service.resource.v1_0.PendingDocumentsResource;
 import com.liferay.document.library.kernel.model.DLFileEntry;
+import com.liferay.document.library.kernel.model.DLFileVersion;
 import com.liferay.document.library.kernel.model.DLFolder;
 import com.liferay.document.library.kernel.model.DLFolderConstants;
 import com.liferay.document.library.kernel.service.DLAppLocalService;
+import com.liferay.document.library.kernel.service.DLAppLocalServiceUtil;
 import com.liferay.document.library.kernel.service.DLFileEntryLocalServiceUtil;
+import com.liferay.document.library.kernel.service.DLFileVersionLocalServiceUtil;
 import com.liferay.document.library.kernel.service.DLFolderLocalServiceUtil;
 import com.liferay.document.library.util.DLURLHelperUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.repository.model.FileEntry;
+import com.liferay.portal.kernel.repository.model.FileVersion;
 import com.liferay.portal.kernel.service.UserLocalService;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.WebKeys;
@@ -70,30 +74,34 @@ public class PendingDocumentsResourceImpl extends BasePendingDocumentsResourceIm
 
         for (DLFileEntry fileEntry : fileEntries) {
             System.out.println("Checking file: " + fileEntry.getFileName() + " | Status: " + fileEntry.getStatus());
+            DLFileVersion latestFileVersion = DLFileVersionLocalServiceUtil.getLatestFileVersion(fileEntry.getFileEntryId(), false);
+        	int docStatus = latestFileVersion.getStatus();
 
-            if (fileEntry.getStatus() == WorkflowConstants.STATUS_PENDING) {
+
+            if (docStatus == WorkflowConstants.STATUS_PENDING) {
+
                 FileEntry file = dlAppLocalService.getFileEntry(fileEntry.getFileEntryId());
-
-                String downloadUrl = DLURLHelperUtil.getPreviewURL(
-                    file, file.getFileVersion(), getThemeDisplay(), StringPool.BLANK, false, true
-                );
+                FileVersion latestFileVersionInterface = file.getLatestFileVersion();
+         	    String downloadUrl = DLURLHelperUtil.getPreviewURL(
+         	    		file, latestFileVersionInterface, getThemeDisplay(), StringPool.BLANK
+         	    );
 
                 String contentUrl = DLURLHelperUtil.getDownloadURL(
-                        file, file.getFileVersion(), getThemeDisplay(), StringPool.BLANK
+                        file, latestFileVersionInterface, getThemeDisplay(), StringPool.BLANK
                     );
                 User uploader = userLocalService.getUser(fileEntry.getUserId());
 
                 PendingDocument doc = new PendingDocument();
-                doc.setId(Math.toIntExact(fileEntry.getFileEntryId()));
-                doc.setTitle(fileEntry.getTitle());
-                doc.setFileName(fileEntry.getFileName());
+                doc.setId(Math.toIntExact(latestFileVersion.getFileEntryId()));
+                doc.setTitle(latestFileVersion.getTitle());
+                doc.setFileName(latestFileVersion.getFileName());
                 doc.setStatus(PendingDocument.Status.PENDING);
                 doc.setDownloadUrl(downloadUrl);
                 doc.setUploaderName(uploader.getFullName());
                 doc.setUploaderId(Long.valueOf(uploader.getUserId()));
                 doc.setContentUrl(contentUrl);
-                doc.setDateCreated(fileEntry.getCreateDate());
-                doc.setDateModified(fileEntry.getModifiedDate());
+                doc.setDateCreated(latestFileVersion.getCreateDate());
+                doc.setDateModified(latestFileVersion.getModifiedDate());
 
                 
                 pendingDocs.add(doc);
