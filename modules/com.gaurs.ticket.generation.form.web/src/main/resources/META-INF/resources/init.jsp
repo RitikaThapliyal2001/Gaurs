@@ -16,7 +16,7 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
    if(themeDisplay.getLayout().getFriendlyURL().contains("/ticket-generation")){
    friendlyURL="ticket-generation" ; 
    }
-   if(themeDisplay.getLayout().getFriendlyURL().contains("/ticket-admin")){ 
+   if(themeDisplay.getLayout().getFriendlyURL().contains("/support-ticket-admin")){ 
     friendlyURL="ticket-admin"; 
    }
    

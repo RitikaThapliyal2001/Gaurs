@@ -174,42 +174,80 @@ function projectCategoryGetting() {
 }
 
 function fetchProjectsDataInTable() {
+    var currentUserName = Liferay.ThemeDisplay.getUserName(); 
+    var currentUserEmail = Liferay.ThemeDisplay.getUserEmailAddress(); 
+
     $.ajax({
         type: "POST",
         url: "${projectsDataGettingUrl}",
         success: function(response) {
-            var parsedData = JSON.parse(response);
-            var reversedArray = parsedData.jsonArray.reverse();
-            var table = $("#project-list-table").DataTable();
-            table.clear(); 
-            $.each(reversedArray, function (index, project) {
-                var category = project.projectCategory ? String(project.projectCategory) : "Not Available";
-                var title = project.projectTitle ? String(project.projectTitle) : "Not Available";
-                var projectExpectedDeliveryDate = project.projectExpectedDeliveryDate ? formatDate(project.projectExpectedDeliveryDate) : "Not Available";
-                var projectId = project.id ? String(project.id) : "Not Available";
-                var projectCategory = project.projectCategory ? String(project.projectCategory) : "Not Available";
-                var dateCreated = project.dateCreated ? formatDate(project.dateCreated) : "Not Available";
-                
-                var rowNode = table.row.add([
-                    projectId,
-                    '<a href="/group/guest/project-dashboard?projectTitle=' + encodeURIComponent(title) + '&projectCategory=' + encodeURIComponent(projectCategory) + '" target="_blank">' + title + '</a>',
-                    category,
-                    dateCreated,
-                    projectExpectedDeliveryDate,
-                    'In-Progress',
-                    '<button class="dt-action-btn edit download-btn"><i class="fa fa-download"></i></button>'
-                ]).draw(false).node();
-                $(rowNode).find(".download-btn")
-                    .attr("data-id", projectId)
-                    .attr("data-category", category)
-                    .attr("data-title", title);
-            });
+            var parsedData = typeof response === "string" ? JSON.parse(response) : response;
+            var projects = parsedData.jsonArray.reverse();
+            var users = parsedData.jsonResponse.reverse();
+            var isGaurAdmin = parsedData.isGaurAdmin;
 
+            var table = $("#project-list-table").DataTable();
+            table.clear();
+
+            var matchedCount = 0;
+
+            if (isGaurAdmin) {
+                // Show all projects for Gaur Admin
+                projects.forEach(project => {
+                    addProjectToTable(project, table);
+                    matchedCount++;
+                });
+            } else {
+                // Filter by current user
+                var userProjectKeys = users
+                    .filter(userInfo => userInfo.name === currentUserName && userInfo.email === currentUserEmail)
+                    .map(userInfo => userInfo.projectTitle + "|" + userInfo.projectCategory);
+
+                projects.forEach(project => {
+                    var title = project.projectTitle ? String(project.projectTitle) : "Not Available";
+                    var category = project.projectCategory ? String(project.projectCategory) : "Not Available";
+                    var projectKey = title + "|" + category;
+
+                    if (userProjectKeys.includes(projectKey)) {
+                        addProjectToTable(project, table);
+                        matchedCount++;
+                    }
+                });
+            }
+
+            if (matchedCount === 0) {
+            	return;
+            }
         },
         error: function(xhr, status, error) {
+            console.error("Failed to fetch project data:", error);
         }
     });
+
+    function addProjectToTable(project, table) {
+        var title = project.projectTitle ? String(project.projectTitle) : "Not Available";
+        var category = project.projectCategory ? String(project.projectCategory) : "Not Available";
+        var projectExpectedDeliveryDate = project.projectExpectedDeliveryDate ? formatDate(project.projectExpectedDeliveryDate) : "Not Available";
+        var projectId = project.id ? String(project.id) : "Not Available";
+        var dateCreated = project.dateCreated ? formatDate(project.dateCreated) : "Not Available";
+
+        var rowNode = table.row.add([
+            projectId,
+            '<a href="/group/guest/project-dashboard?projectTitle=' + encodeURIComponent(title) + '&projectCategory=' + encodeURIComponent(category) + '" target="_blank">' + title + '</a>',
+            category,
+            dateCreated,
+            projectExpectedDeliveryDate,
+            'In-Progress',
+            '<button class="dt-action-btn edit download-btn"><i class="fa fa-download"></i></button>'
+        ]).draw(false).node();
+
+        $(rowNode).find(".download-btn")
+            .attr("data-id", projectId)
+            .attr("data-category", category)
+            .attr("data-title", title);
+    }
 }
+
 function formatDate(dateString) {
     // Ensure the dateString is not empty or undefined
     if (!dateString) {

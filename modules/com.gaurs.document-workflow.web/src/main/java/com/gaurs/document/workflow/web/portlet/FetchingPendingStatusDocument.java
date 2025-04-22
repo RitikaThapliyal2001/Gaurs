@@ -31,11 +31,13 @@ public class FetchingPendingStatusDocument implements MVCResourceCommand {
             throws PortletException {
 
         long groupId = ParamUtil.getLong(resourceRequest, "groupId");
+        System.out.println("--groupId----"+groupId);
+        long userSiteGroupId = 69691L;
 
         ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
 
         // Fetch only pending documents from the gaurs folder
-        JSONArray pendingDocuments = GettingUploadDoccumentData.getPendingDocuments(themeDisplay, groupId);
+        JSONArray pendingDocuments = GettingUploadDoccumentData.getPendingDocuments(themeDisplay, userSiteGroupId);
         System.out.println("-----pendingDocuments--------"+pendingDocuments);
         try {
             PrintWriter writer = resourceResponse.getWriter();
