@@ -18,6 +18,10 @@ const LiferayFoldersDocuments = () => {
   const [error, setError] = useState(null);
   const [documentHistory, setDocumentHistory] = useState([]);
   const [showHistoryModal, setShowHistoryModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [docId, setDocId] = useState(null);
+  const [editDocFolderId, setEditDocFolderId] = useState(null);
   
 
 
@@ -202,14 +206,26 @@ const LiferayFoldersDocuments = () => {
       }
     );
 
-    if (!response.ok) throw new Error(`Upload failed: ${response.statusText}`);
+    if (!response.ok) {
+     Liferay.Util.openToast({
+	      message: 'An error occurred while uploading.',
+	      type: 'danger',
+	    });
+    throw new Error(`Upload failed: ${response.statusText}`);
+    }
 
     const result = await response.json();
-    console.log("Upload successful:", result);
-
+	 Liferay.Util.openToast({
+		  message: 'Document uploaded successfully',
+		  type: 'success',
+	  });
     // Refresh documents after successful upload
     fetchDocuments(folderId);
   } catch (err) {
+     Liferay.Util.openToast({
+	      message: 'An error occurred while uploading.',
+	      type: 'danger',
+	    });
     console.error("Error uploading document:", err);
     setError(err.message);
   }
@@ -388,7 +404,68 @@ const handleFileUpload = async () => {
 
   const handleEditDocument = (doc) => {
     console.log('Editing document:', doc);
+     setDocId(doc.id);
+     setEditDocFolderId(doc.documentFolderId);
+     setShowEditModal(true);
+     
   };
+  
+  const handleFileSelect = (e) => {
+  const file = e.target.files[0];
+  console.log("file",file)
+  if (file) {
+    setSelectedFile(file);
+    setIsSubmitEnabled(true);
+  }
+};
+
+const handleSubmitEdit = async () => {
+  if (!selectedFile || !docId) return;
+
+console.log("-handleSubmitEdit");
+  const formData = new FormData();
+  formData.append('file', selectedFile);
+
+  try {
+    const response = await fetch(
+      `/o/headless-delivery/v1.0/documents/${docId}`,
+      {
+        method: "PUT",
+       headers: {
+           "x-csrf-token": Liferay.authToken,
+        },
+       
+        body: formData,
+      }
+    );
+
+    if (response.ok) {
+     Liferay.Util.openToast({
+	  message: 'Document updated successfully',
+	  type: 'success',
+  });
+      
+       await fetchDocuments(editDocFolderId);
+       setShowEditModal(false);
+       setSelectedFile(null);
+       setIsSubmitEnabled(false);
+       setDocId(null);
+       setEditDocFolderId(null);
+    } else {
+       Liferay.Util.openToast({
+	      message: 'An error occurred while uploading.',
+	      type: 'danger',
+	    });
+    }
+  } catch (error) {
+    console.error('Upload error:', error);
+    Liferay.Util.openToast({
+      message: 'An error occurred while uploading.',
+      type: 'danger',
+    });
+  }
+};
+
   
   const handleViewHistory = async (doc) => {
     try {
@@ -410,6 +487,13 @@ const handleFileUpload = async () => {
       console.error('Error fetching document history:', error);
     }
   };
+  
+  const isPreviewable = (fileName) => {
+  const previewableExtensions = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'];
+  const ext = fileName?.split('.').pop()?.toLowerCase();
+  return previewableExtensions.includes(ext);
+};
+
   
   
   const handleEditDownload = (doc) => {
@@ -568,7 +652,7 @@ const handleFileUpload = async () => {
         },
         {
           name: 'Document Name',
-          selector: (row) => row.title || 'Untitled Document',
+          selector: (row) => row.fileName || 'Untitled Document',
           sortable: true,
           fixed: true,
         },
@@ -678,6 +762,65 @@ const handleFileUpload = async () => {
   )}
 </div>
 
+{/*     Edit Document Model         */}
+
+{showEditModal && (
+  <div className="history-modal-overlay">
+    <div className="history-modal">
+      {/* Header */}
+      <div className="history-modal-header">
+        <h3>✏️ Edit Document</h3>
+        <button className="history-close-btn" onClick={() => setShowEditModal(false)}>×</button>
+      </div>
+
+      {/* Modal Body */}
+      <div className="history-modal-body">
+        <div className="enhanced-file-upload">
+          <label>Upload New Version:</label>
+          <div className="right">
+            <input
+              type="file"
+              className="enhanced-file-input"
+              disabled={!selectedFolder}
+              onChange={handleFileSelect}
+              id="editDocUpload"
+              hidden
+              multiple={false}
+            />
+            <label
+              className="custom-upload"
+              htmlFor="editDocUpload"
+              style={selectedFolder ? {} : disabledStyle}
+            >
+              <span>
+                <svg className="mr-2" width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 13H9C9.55 13 10 12.55 10 12V6.99997H11.59C12.48 6.99997 12.93 5.91997 12.3 5.28997L7.71 0.699971C7.32 0.309971 6.69 0.309971 6.3 0.699971L1.71 5.28997C1.08 5.91997 1.52 6.99997 2.41 6.99997H4V12C4 12.55 4.45 13 5 13ZM1 15H13C13.55 15 14 15.45 14 16C14 16.55 13.55 17 13 17H1C0.45 17 0 16.55 0 16C0 15.45 0.45 15 1 15Z" fill="#333" />
+                </svg>
+                Upload
+              </span>
+              <span className="file-length">
+                {selectedFile ? `${selectedFile.name} selected` : ''}
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className="history-modal-footer">
+        <button
+          className="submit-btn"
+          onClick={handleSubmitEdit}
+          style={!isSubmitEnabled ? disabledStyle : {}}
+        >
+          Submit
+        </button>
+        <button className="history-close-btn-footer" onClick={() => setShowEditModal(false)}>Cancel</button>
+      </div>
+    </div>
+  </div>
+)}
+
 
 
       {/* Bootstrap Modal */}
@@ -702,11 +845,37 @@ const handleFileUpload = async () => {
         ></button>
       </div>
       <div className="modal-body">
-        <iframe
-          src={`https://docs.google.com/viewer?url=https://gaurs.giksindia.com${selectedDocument?.contentUrl}&embedded=true`}
-          title="PDF Viewer"
-          style={{ width: "100%", height: "500px" }}
-        />
+      {console.log("Document URL:", `https://gaurs.giksindia.com${selectedDocument?.contentUrl}`)}
+
+   {selectedDocument?.contentUrl ? (
+  isPreviewable(selectedDocument.title) ? (
+    <iframe
+      key={selectedDocument.id}
+      src={`https://gaurs.giksindia.com${selectedDocument.contentUrl.replace('&download=true', '')}`}
+      title="PDF Viewer"
+      style={{ width: "100%", height: "500px", border: '1px solid #ccc' }}
+      type="application/pdf"
+    />
+  ) : (
+    <div
+      style={{
+        width: '100%',
+        height: '500px',
+        border: '1px solid #ccc',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: '#f9f9f9',
+        fontSize: '16px',
+        color: '#666',
+      }}
+    >
+      No preview available for this file type.
+    </div>
+  )
+) : null}
+
+
         <div className="comments-section mt-3">
           <h4>Comments</h4>
           {comments.length > 0 ? (
