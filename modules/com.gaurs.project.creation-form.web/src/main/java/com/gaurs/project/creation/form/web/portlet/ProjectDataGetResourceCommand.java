@@ -5,10 +5,15 @@ import com.gaurs.project.creation.form.web.constants.ComGaursProjectCreationForm
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.model.Role;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
+import com.liferay.portal.kernel.util.WebKeys;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.List;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -25,8 +30,26 @@ public class ProjectDataGetResourceCommand implements MVCResourceCommand {
 	public boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
 
+		ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
+		User currentUser = themeDisplay.getUser();
+
+		List<Role> userRoles = currentUser.getRoles();
+
+		boolean isGaurAdmin = false;
+
+		for (Role role : userRoles) {
+		    if ("Gaur Admin".equals(role.getName())) {
+		        isGaurAdmin = true;
+		        break;
+		    }
+		}
+
+		
 		JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
 		JSONArray api = commonUtilService.getApi(resourceRequest, commonUtilService.constantsUtil("Project"));
+		JSONArray jsonResponse = commonUtilService.getApi(resourceRequest,commonUtilService.constantsUtil("projectCreationAddUser"));
+		responseJSON.put("isGaurAdmin", isGaurAdmin);
+		responseJSON.put("jsonResponse", jsonResponse);
 		responseJSON.put("jsonArray", api);
 		try (PrintWriter writer = resourceResponse.getWriter()) {
 			writer.write(responseJSON.toString());

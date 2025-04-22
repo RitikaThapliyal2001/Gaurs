@@ -14,8 +14,11 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.repository.model.FileEntry;
 import com.liferay.portal.kernel.repository.model.FileVersion;
+import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.workflow.WorkflowConstants;
 
@@ -117,13 +120,23 @@ public class GettingUploadDoccumentData {
 
         try {
             System.out.println("Fetching Pending Documents from all subfolders...");
+            
+            User currentUser = themeDisplay.getUser();
+            System.out.println("currentUser"+currentUser);
+            String userDepartment = getCustomField(currentUser, "Department");
+            System.out.println("--currentUser--userDepartment-------"+userDepartment);
+            boolean isGaurAdmin = isGaurAdmin(currentUser);
+            System.out.println("--currentUser--isGaurAdmin-------"+isGaurAdmin);
+
+
 
             // Get the main "Workflow" folder
             DLFolder workflowFolder = DLFolderLocalServiceUtil.getFolder(groupId, DLFolderConstants.DEFAULT_PARENT_FOLDER_ID, "Gaurs");
             System.out.println("Found 'Gaurs' folder: " + workflowFolder.getFolderId());
 
             // Start recursive traversal (Initially, residentialFolder and projectFolder will be empty)
-            traverseAndFetchPendingDocs(jsonArray, themeDisplay, groupId, workflowFolder, "Gaurs", "", "");
+            traverseAndFetchPendingDocs(jsonArray, themeDisplay, groupId, workflowFolder, "Gaurs", "", "", userDepartment, isGaurAdmin);
+
 
             if (jsonArray.length() == 0) {
                 System.out.println("No pending documents found.");
@@ -141,7 +154,7 @@ public class GettingUploadDoccumentData {
         return jsonArray;
     }
 
-    private static void traverseAndFetchPendingDocs(JSONArray jsonArray, ThemeDisplay themeDisplay, long groupId, DLFolder folder, String parentPath, String residentialFolder, String projectFolder) {
+    private static void traverseAndFetchPendingDocs(JSONArray jsonArray, ThemeDisplay themeDisplay, long groupId, DLFolder folder, String parentPath, String residentialFolder, String projectFolder,String userDepartment, boolean isGaurAdmin) {
         try {
             // Get all subfolders of the current folder
             List<DLFolder> subFolders = DLFolderLocalServiceUtil.getFolders(groupId, folder.getFolderId());
@@ -162,7 +175,7 @@ public class GettingUploadDoccumentData {
                 System.out.println("Checking Folder: " + currentPath + " | Residential: " + residentialFolder + " | Project: " + projectFolder);
 
                 // Recursively fetch documents from subfolders
-                traverseAndFetchPendingDocs(jsonArray, themeDisplay, groupId, subFolder, currentPath, residentialFolder, projectFolder);
+                traverseAndFetchPendingDocs(jsonArray, themeDisplay, groupId, subFolder, currentPath, residentialFolder, projectFolder,userDepartment,isGaurAdmin);
             }
 
             // Get all files in the current folder
@@ -174,7 +187,12 @@ public class GettingUploadDoccumentData {
             	int docStatus = latestFileVersion.getStatus();
 
 
-            	if (docStatus == WorkflowConstants.STATUS_PENDING) {
+            	User uploaderUser = UserLocalServiceUtil.getUser(latestFileVersion.getUserId());
+            	String uploaderDepartment = getCustomField(uploaderUser, "Department");
+            	System.out.println("------uploaderDepartment-"+uploaderDepartment);
+
+            	if (docStatus == WorkflowConstants.STATUS_PENDING &&
+            	    (isGaurAdmin || (uploaderDepartment != null && uploaderDepartment.equalsIgnoreCase(userDepartment)))) {
             	    FileEntry liferayFileEntry = DLAppLocalServiceUtil.getFileEntry(fileEntry.getFileEntryId());
 
             	    FileVersion latestFileVersionInterface = liferayFileEntry.getLatestFileVersion();
@@ -206,6 +224,30 @@ public class GettingUploadDoccumentData {
         } catch (Exception e) {
             System.err.println("ERROR: Failed to fetch documents from folder: " + folder.getName());
             e.printStackTrace();
+        }
+    }
+
+    private static String getCustomField(User user, String fieldName) {
+        try {
+            return (String) user.getExpandoBridge().getAttribute(fieldName);
+        } catch (Exception e) {
+            System.err.println("Error fetching custom field '" + fieldName + "' for user: " + user.getUserId());
+            return null;
+        }
+    }
+    
+    private static boolean isGaurAdmin(User user) {
+        try {
+            return RoleLocalServiceUtil.hasUserRole(
+                user.getUserId(),
+                user.getCompanyId(),
+                "Gaur Admin",
+                true // inherited
+            );
+        } catch (Exception e) {
+            System.err.println("Failed to check if user is Gaur Admin");
+            e.printStackTrace();
+            return false;
         }
     }
 
