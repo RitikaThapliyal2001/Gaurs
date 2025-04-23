@@ -29,7 +29,9 @@ function gettingLatestTicketData(){
 		             		    <p class="empty-task-heading mb-0">Nothing!!</p>
 		             		    <span>Your task list is empty</span></div>
 		             		    </div`); 
+		             	$(".view-all-container").addClass("hide");
 		            } else {
+		            	$(".view-all-container").removeClass("hide");
 		            $.each(parsedData.jsonAray, function (index, entry) {
 		                var createdDate = entry.createdDate ? entry.createdDate.substring(0, 10) : '';
 		                var dueDate = (entry.dueDate && entry.dueDate !== "") ? entry.dueDate.substring(0, 10) : 'Not Available';
@@ -308,7 +310,9 @@ function projectCountsData(){
           		    <p class="empty-task-heading mb-0">Nothing!!</p>
           		    <span>Your task list is empty</span></div>
           		    </div`); 
+          	$(".view-all-container").addClass("hide");
          } else {
+        	 $(".view-all-container").removeClass("hide");
          $.each(parsedData, function (index, entry) {
              var createdDate = entry.createdDate ? entry.createdDate.substring(0, 10) : '';
              var dueDate = (entry.dueDate && entry.dueDate !== "") ? entry.dueDate.substring(0, 10) : 'Not Available';
@@ -412,6 +416,7 @@ function projectCountsData(){
             $("#message-container").addClass("hide");
             $("#chart-row-body").removeClass("hide");
             $(".legend-container").removeClass("hide");
+            $(".chart-heading").removeClass("hide");
             if (window.chart instanceof Chart) {
                 window.chart.destroy();
             }

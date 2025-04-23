@@ -119,19 +119,34 @@
 		</div>
 	</div>
 </section>
-<script>	
-	$(document).ready(function() {
-		$(".toggle-btn").click(function() {
-			$(".toggle-btn").removeClass("active");
-			$(this).addClass("active");
+<script>
+$(document).ready(function () {
+    // Check URL on page load
+    if (window.location.search.includes("archived")) {
+        $("#active-projects").addClass("hide");
+        $("#archived-projects").removeClass("hide");
+        $(".toggle-btn").removeClass("active");
+        $("#archived-btn").addClass("active");
+    } else {
+        $("#archived-projects").addClass("hide");
+        $("#active-projects").removeClass("hide");
+        $(".toggle-btn").removeClass("active");
+        $("#active-btn").addClass("active");
+    }
 
-			if ($(this).attr("id") === "archived-btn") {
-				$("#active-projects").addClass("hide");
-				$("#archived-projects").removeClass("hide");
-			} else {
-				$("#archived-projects").addClass("hide");
-				$("#active-projects").removeClass("hide");
-			}
-		});
-	});
+    // Button click handler
+    $(".toggle-btn").click(function () {
+        $(".toggle-btn").removeClass("active");
+        $(this).addClass("active");
+
+        if ($(this).attr("id") === "archived-btn") {
+            $("#active-projects").addClass("hide");
+            $("#archived-projects").removeClass("hide");
+        } else {
+            $("#archived-projects").addClass("hide");
+            $("#active-projects").removeClass("hide");
+        }
+    });
+});
+
 </script>

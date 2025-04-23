@@ -219,7 +219,9 @@
         border-bottom: 1px solid #ddd;
         padding: 12px;
         font-size: var(--font-size-lg);
-        text-align: center;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
     }
 
     .task-container {
@@ -343,6 +345,19 @@
                     font-size: var(--font-size-lg);
                     color: #00000061;
                 }
+                
+                /* view all button */
+          
+                .view-all-container .view-all-link{
+                  color: var(--gray-800);
+                  text-decoration: none;
+                  font-weight: 500;
+                  font-size: var(--font-size-sm);
+                }
+                .view-all-link:hover {
+                  text-decoration: underline;
+                }
+                
 </style>
 <section class="outer-main">
     <div class="form-content">
@@ -351,24 +366,6 @@
                 <div class="col-md-12">
                     <div class="gaur-dashboard-header">
                         <h3 class="dashboard-title">Dashboard</h3>
-                        <!--   <button class="month-btn">
-                            <span>
-                                <svg width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M13.375 5.375H0.625M10.5417 1.125V2.54167M3.45833 1.125V2.54167M11.25 7.5H9.83333M7.70833 7.5H6.29167M4.16667 7.5H2.75M11.25 9.625H9.83333M7.70833 9.625H6.29167M4.16667 9.625H2.75M11.25 11.75H9.83333M7.70833 11.75H6.29167M4.16667 11.75H2.75M11.1083 13.875H2.89167C2.09826 13.875 1.70152 13.875 1.3985 13.7206C1.13195 13.5848 0.915205 13.368 0.779417 13.1015C0.625001 12.7985 0.625 12.4017 0.625 11.6083V4.80833C0.625 4.01492 0.625001 3.61822 0.779417 3.31518C0.915205 3.04861 1.13195 2.83189 1.3985 2.69608C1.70152 2.54167 2.09826 2.54167 2.89167 2.54167H11.1083C11.9017 2.54167 12.2984 2.54167 12.6015 2.69608C12.8681 2.83189 13.0848 3.04861 13.2206 3.31518C13.375 3.61822 13.375 4.01492 13.375 4.80833V11.6083C13.375 12.4017 13.375 12.7985 13.2206 13.1015C13.0848 13.368 12.8681 13.5848 12.6015 13.7206C12.2984 13.875 11.9017 13.875 11.1083 13.875Z"
-                                        stroke="black" stroke-linecap="round" />
-                                </svg>
-                            </span> This Month
-                            <span>
-                                <svg width="18" height="17" viewBox="0 0 18 17" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M4.54243 6.87799C4.2658 7.15461 4.2658 7.60312 4.54243 7.87973L8.00773 11.3416C8.56108 11.8944 9.45769 11.8942 10.0108 11.3412L13.4747 7.87718C13.7514 7.60057 13.7514 7.15206 13.4747 6.87544C13.1981 6.59881 12.7496 6.59881 12.473 6.87544L9.50819 9.84025C9.23159 10.1169 8.78307 10.1169 8.50647 9.84025L5.54416 6.87799C5.26754 6.60137 4.81905 6.60137 4.54243 6.87799Z"
-                                        fill="black" />
-                                </svg>
-                            </span>
-                        </button> -->
                         <div class="dropdown">
                             <span class="dropdown-icon">
                                 <div class="custom-dropdown">
@@ -393,6 +390,7 @@
                     </div>
                 </div>
                 <div class="col-md-3 mt-4">
+                <a href="/group/admin-portal/projects?active" style="text-decoration: none; color: inherit;">
                     <div class="custom-card">
                         <div class="main-box">
                             <div class="left">
@@ -428,8 +426,10 @@
                                 <span class="percentage ml-2">4.42%</span></small>
                         </div>
                     </div>
+                  </a>
                 </div>
                 <div class="col-md-3 mt-4">
+                  <a href="/group/admin-portal/projects?archived" style="text-decoration: none; color: inherit;">
                     <div class="custom-card">
                         <div class="main-box">
                             <div class="left">
@@ -465,8 +465,10 @@
                                 <span class="percentage ml-2">4.42%</span></small>
                         </div>
                     </div>
+                  </a>
                 </div>
                 <div class="col-md-3 mt-4">
+                  <a href="/group/admin-portal/user-management" style="text-decoration: none; color: inherit;">
                     <div class="custom-card">
                         <div class="main-box">
                             <div class="left">
@@ -488,7 +490,7 @@
                             <div class="right">
                                 <div>
                                     <p class="count-number mb-0" id="internalConsultantCount"><strong></strong></p>
-                                    <span class="sub-text">Total Internal Consultant</span>
+                                    <span class="sub-text">Total Project Employee</span>
                                 </div>
                             </div>
                         </div>
@@ -502,8 +504,10 @@
                                 <span class="percentage ml-2">4.42%</span></small>
                         </div>
                     </div>
+                  </a>
                 </div>
                 <div class="col-md-3 mt-4">
+                  <a href="/group/admin-portal/user-management" style="text-decoration: none; color: inherit;">
                     <div class="custom-card">
                         <div class="main-box">
                             <div class="left">
@@ -541,8 +545,10 @@
                                 <span class="low-percentage ml-2">4.42%</span></small>
                         </div>
                     </div>
+                   </a>
                 </div>
                 <div class="col-md-3 mt-4">
+                  <a href="/group/admin-portal/support-ticket-admin" style="text-decoration: none; color: inherit;">
                     <div class="custom-card">
                         <div class="main-box">
                             <div class="left">
@@ -578,8 +584,10 @@
                                 <span class="percentage ml-2">4.42%</span></small>
                         </div>
                     </div>
+                  </a>
                 </div>
                 <div class="col-md-3 mt-4">
+                  <a href="/group/admin-portal/support-ticket-admin" style="text-decoration: none; color: inherit;">
                     <div class="custom-card">
                         <div class="main-box">
                             <div class="left">
@@ -616,6 +624,7 @@
                                 <span class="percentage ml-2">4.42%</span></small>
                         </div>
                     </div>
+                   </a>
                 </div>
                 <div class="col-md-3 mt-4">
                     <div class="custom-card">
@@ -724,7 +733,7 @@
                                             </div>
                                             <div class="col-md-6 mt-5">
                                                 <div class="chart-heading">
-                                                    <h3>Project Category</h3>
+                                                    <h3>Category Based Project</h3>
                                                 </div>
                                                 <!-- <div class="legend-container">
                                                     <ul>
@@ -799,13 +808,19 @@
                 </div>                
                 <div class="col-md-6 mt-4">
                     <div class="ticket-container">
-                        <div class="header">
-                            <p class="mb-0"><strong>Recent Tickets</strong></p>
+						<div class="header">
+							<p class="mb-0">
+								<strong>Recent Support Tickets</strong>
+							</p>
+							  <div class="view-all-container">
+								<a href="/group/admin-portal/support-ticket-admin"
+									class="view-all-link" title="View All">
+									<svg xmlns="http://www.w3.org/2000/svg" width="22" height="20" viewBox="0 0 24 24" fill="#4D4D4D"> <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14V3z"></path> <path d="M5 5h7V3H5c-1.1 0-2 .9-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7H5V5z"></path> </svg></a>
+					          </div>
                         </div>
                             <div class="ticket-body"></div>
                     </div>
-                </div>
-                
+				</div>
             </div>
         </div>
     </div>

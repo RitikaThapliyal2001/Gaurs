@@ -282,6 +282,7 @@
 			</div>
 
 			<div class="col-md-3 mt-4">
+			  <a href="/group/guest/projects" style="text-decoration: none; color: inherit;">
 				<div class="custom-card">
 					<div class="main-box">
 						<div class="left">
@@ -326,9 +327,11 @@
 							<span class="percentage ml-2">4.42%</span></small>
 					</div>
 				</div>
+			  </a>
 			</div>
 
 			<div class="col-md-3 mt-4">
+			  <a href="/group/guest/task" style="text-decoration: none; color: inherit;">
 				<div class="custom-card">
 					<div class="main-box">
 						<div class="left">
@@ -375,10 +378,12 @@
 							<span class="percentage ml-2">4.42%</span></small>
 					</div>
 				</div>
+			   </a>
 			</div>
 
 
 			<div class="col-md-3 mt-4">
+			  <a href="/group/guest/task" style="text-decoration: none; color: inherit;">
 				<div class="custom-card">
 					<div class="main-box">
 						<div class="left">
@@ -415,11 +420,13 @@
 							<span class="percentage ml-2">4.42%</span></small>
 					</div>
 				</div>
+			   </a>
 			</div>
 
 
 
 			<div class="col-md-3 mt-4">
+			  <a href="/group/guest/task" style="text-decoration: none; color: inherit;">
 				<div class="custom-card">
 					<div class="main-box">
 						<div class="left">
@@ -464,6 +471,7 @@
 							<span class="percentage ml-2">4.42%</span></small>
 					</div>
 				</div>
+			  </a>
 			</div>
 
 			<div class=col-md-6>
@@ -598,6 +606,7 @@
 			<div class="col-md-6">
 				<div class="row">
 			 <div class="col-md-6 mt-4">
+			  <a href="/group/guest/task" style="text-decoration: none; color: inherit;">
 				<div class="custom-card">
 					<div class="main-box">
 						<div class="left">
@@ -634,9 +643,11 @@
 							<span class="percentage ml-2">Due This Week</span></small>
 					</div>
 				</div>
+			  </a>
 			</div>
 
 			<div class="col-md-6 mt-4">
+			  <a href="/group/guest/task" style="text-decoration: none; color: inherit;">
 				<div class="custom-card">
 					<div class="main-box">
 						<div class="left">
@@ -681,6 +692,7 @@
 							<span class="percentage ml-2">4.42%</span></small>
 					</div>
 				</div>
+			   </a>	
 			</div>
 
 			<div class="col-md-12">
