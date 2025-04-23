@@ -13,6 +13,7 @@ import DatePicker, { DateObject } from "react-multi-date-picker";
 import EnhancedFolderDropdown from './components/connected';
 import AddTimesheet from './components/AddTimesheet';
 import ExpenseAll from './components/AllExpenses';
+import Activity from './components/Activity';
 
 
 export default function App() {
@@ -587,69 +588,7 @@ const postData = async () => {
             <div className="tab-content" id="pills-tabContent">
               <div className="tab-pane fade show active" id="pills-activity" role="tabpanel" aria-labelledby="pills-activity-tab" tabindex="0">
                 <div className="activityFormWrapper">
-                  <ReactQuill theme='snow' value={value} onChange={setValue} modules={modules} />
-                  <form>
-                    <div className="d-flex gap-5">
-                      <div >
-                        <h2>Would you like to inform Consultant(s)?</h2>
-                        <div className="radioWrapper">
-                        <label htmlFor="informClientYes">
-                          <input type="radio" name="informClient" id="informClientYes" value="yes"/>
-                          <span>Yes</span>
-                        </label>
-                        <label htmlFor="informClientNo">
-                          <input type="radio" name="informClient" id="informClientNo" value="no"/>
-                          <span>No</span>
-                        </label>
-                        </div>
-                      </div>
-                    </div>
-                    <button type="button" className="commonButton btn mt-3">Submit </button>
-                  </form>
-                </div>
-                <div className={`activityFormWrapper mt-3`}>
-                  <div className="documentReviewWrapper">
-                    <h6>Gaur Admin</h6>
-                    <div className="timestampWrapper">
-                      <span className="timestamp">
-                        <CalendarIcon color="#898989"/>
-                        <span>10-09-2024</span>
-                      </span>
-                      <span className="timestamp">
-                        <CalendarIcon color="#898989"/>
-                        <span>12:41</span>
-                      </span>
-                    </div>
-                  </div>
-                  <hr className="horizontalRow"/>
-                  <div className="d-flex flex-wrap gap-4">
-                  <div className="documentWrapper">
-                    <h2 className="mb-1">Added Attachment</h2>
-                    <p className="mb-1">Drawing Document (2).pdf</p>
-                  </div>
-                </div>
-                </div>
-                <div className={`activityFormWrapper mt-3`}>
-                  <div className="documentReviewWrapper">
-                    <h6>Arjun Rawat </h6>
-                    <div className="timestampWrapper">
-                      <span className="timestamp">
-                        <CalendarIcon color="#898989"/>
-                        <span>10-09-2024</span>
-                      </span>
-                      <span className="timestamp">
-                        <CalendarIcon color="#898989"/>
-                        <span>12:41</span>
-                      </span>
-                    </div>
-                  </div>
-                  <hr className="horizontalRow"/>
-                  <div className="d-flex flex-wrap gap-4">
-                  <div className="documentWrapper">
-                    <h2 className="mb-1">Added Attachment</h2>
-                    <p className="mb-1">RGI APL-02 (2).pdf</p>
-                  </div>
-                </div>
+                    <Activity/>
                 </div>
               </div>
               <div class="tab-content" id="pills-tabContent">
@@ -773,11 +712,15 @@ onChange={(e) => setSelectedDepartment(e.target.value)} // Set selected departme
 
                 </div>
                 </div>
-                <div class="d-flex flex-column">
+                <div class="d-flex flex-column" style={{width: '45%'}}>
                   <label>Please Select the due Date</label>
-              <DatePicker value={dateValue} onChange={setDateValue} range dateSeparator=' to '/>
-              </div>
-              <button type="button" className="commonButton btn mt-3" onClick={postData}>Submit </button>
+                  {/* <DatePicker value={dateValue} onChange={setDateValue} range dateSeparator=' to '/> */}
+                  <DatePicker placeholder='Please select' onChange={setDateValue} range dateSeparator=' to '/>
+                </div>
+                <div className='submit-btn-box'>
+                    <button type="button" className="commonButton btn mt-3 submit-btn" onClick={postData}>Submit </button>
+                </div>
+              
               </div>
               </div>
               {/* <div class="tab-pane fade" id="pills-connected" role="tabpanel" aria-labelledby="pills-connected-tab" tabindex="0">
