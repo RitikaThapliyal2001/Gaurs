@@ -185,8 +185,16 @@ function fetchProjectsDataInTable() {
             var projects = parsedData.jsonArray.reverse();
             var users = parsedData.jsonResponse.reverse();
             var isGaurAdmin = parsedData.isGaurAdmin;
+            var consultantType = parsedData.consultantType; // Now used here
+
+            var hideDownload = consultantType === "External Consultant";
 
             var table = $("#project-list-table").DataTable();
+            if (hideDownload) {
+                table.column(6).visible(false);
+            } else {
+                table.column(6).visible(true);
+            }
             table.clear();
 
             var matchedCount = 0;
@@ -194,7 +202,7 @@ function fetchProjectsDataInTable() {
             if (isGaurAdmin) {
                 // Show all projects for Gaur Admin
                 projects.forEach(project => {
-                    addProjectToTable(project, table);
+                    addProjectToTable(project, table, false); // Gaur Admin sees downloads
                     matchedCount++;
                 });
             } else {
@@ -209,14 +217,14 @@ function fetchProjectsDataInTable() {
                     var projectKey = title + "|" + category;
 
                     if (userProjectKeys.includes(projectKey)) {
-                        addProjectToTable(project, table);
+                        addProjectToTable(project, table, hideDownload);
                         matchedCount++;
                     }
                 });
             }
 
             if (matchedCount === 0) {
-            	return;
+                return;
             }
         },
         error: function(xhr, status, error) {
@@ -224,12 +232,16 @@ function fetchProjectsDataInTable() {
         }
     });
 
-    function addProjectToTable(project, table) {
+    function addProjectToTable(project, table, hideDownload) {
         var title = project.projectTitle ? String(project.projectTitle) : "Not Available";
         var category = project.projectCategory ? String(project.projectCategory) : "Not Available";
         var projectExpectedDeliveryDate = project.projectExpectedDeliveryDate ? formatDate(project.projectExpectedDeliveryDate) : "Not Available";
         var projectId = project.id ? String(project.id) : "Not Available";
         var dateCreated = project.dateCreated ? formatDate(project.dateCreated) : "Not Available";
+
+        var downloadButton = hideDownload 
+            ? '' 
+            : '<button class="dt-action-btn edit download-btn"><i class="fa fa-download"></i></button>';
 
         var rowNode = table.row.add([
             projectId,
@@ -238,15 +250,18 @@ function fetchProjectsDataInTable() {
             dateCreated,
             projectExpectedDeliveryDate,
             'In-Progress',
-            '<button class="dt-action-btn edit download-btn"><i class="fa fa-download"></i></button>'
+            downloadButton
         ]).draw(false).node();
 
-        $(rowNode).find(".download-btn")
-            .attr("data-id", projectId)
-            .attr("data-category", category)
-            .attr("data-title", title);
+        if (!hideDownload) {
+            $(rowNode).find(".download-btn")
+                .attr("data-id", projectId)
+                .attr("data-category", category)
+                .attr("data-title", title);
+        }
     }
 }
+
 
 function formatDate(dateString) {
     // Ensure the dateString is not empty or undefined

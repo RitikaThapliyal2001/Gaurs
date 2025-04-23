@@ -149,7 +149,7 @@ const LiferayFoldersDocuments = () => {
     // Step 2: Fetch approved documents
     console.log("📄 [3] Fetching approved documents in folder...");
     const approvedRes = await fetch(
-      `/o/headless-delivery/v1.0/document-folders/${subfolderId}/documents`,
+      `/o/headless-delivery/v1.0/document-folders/${subfolderId}/documents?pageSize=1000`,
       { method: "GET", headers }
     );
     if (!approvedRes.ok) throw new Error(`HTTP error! status: ${approvedRes.status}`);
@@ -159,7 +159,7 @@ const LiferayFoldersDocuments = () => {
     // Step 3: Fetch pending documents via custom API
     console.log("⏳ [4] Fetching pending documents from custom API...");
     const pendingRes = await fetch(
-      `https://gaurs.giksindia.com/o/com.gaurs.pending-document.remote.service/v1.0/pending-documents?folderId=${subfolderId}`,
+      `https://gaurs.giksindia.com/o/com.gaurs.pending-document.remote.service/v1.0/pending-documents?folderId=${subfolderId}&pageSize=1000`,
       { headers }
     );
 

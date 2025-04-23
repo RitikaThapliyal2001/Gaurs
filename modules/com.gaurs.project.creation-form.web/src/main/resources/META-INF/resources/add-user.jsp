@@ -125,8 +125,11 @@
 				$.each(reversedArray, function (index, user) {
 					var roles = "";
 					if (Array.isArray(user.roles)) {
-						roles = user.roles.join(", ");
+					  roles = user.roles
+					    .filter((role) => role !== "Site Content Reviewer")
+					    .join(", ");
 					}
+
 					   var userId = "";
 		                var matchedUser = allData.find(function (item) {
 		                    return item.email === user.email && item.name === user.fullName;
