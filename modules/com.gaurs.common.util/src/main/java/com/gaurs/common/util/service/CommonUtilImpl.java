@@ -44,6 +44,9 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
 	public static final String CATEGORY_URL = "https://gaurs.giksindia.com/o/c/categories/";
 	public static final String PROJECT_CREATION_ADDITIONAL_DETAIL_URL="https://gaurs.giksindia.com/o/c/projectcreationadditionaldetails/";
 	public static final String PROJECT_CREATION_ADD_USER_URL="https://gaurs.giksindia.com/o/c/projectcreationaddusers/";
+	public static final String PROJECT_TO_DO_URL="https://gaurs.giksindia.com/o/c/projecttodoses/";
+	public static final String ROLE="https://gaurs.giksindia.com/o/c/roles/";
+	public static final String DEPARTMENT="https://gaurs.giksindia.com/o/c/departments/"; 
 	private static Log _log = LogFactoryUtil.getLog(CommonUtilImpl.class.getName());
 	public static String tokenValue = "";
 
@@ -183,7 +186,13 @@ public class CommonUtilImpl implements ComGaursCommonUtil {
             return PROJECT_CREATION_ADDITIONAL_DETAIL_URL;
         }else if (Type != null && Type.contains("projectCreationAddUser")) {
             return PROJECT_CREATION_ADD_USER_URL;
-        } else {
+        }else if (Type != null && Type.contains("projectToDoUser")) {
+            return PROJECT_TO_DO_URL;
+        }else if (Type != null && Type.contains("role")) {
+            return ROLE;
+        }else if (Type != null && Type.contains("department")) {
+            return DEPARTMENT;
+        }else {
 			return "Invalid URL type";
 		}
 	}
