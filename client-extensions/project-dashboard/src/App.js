@@ -16,11 +16,18 @@ import ExpenseAll from './components/AllExpenses';
 
 
 export default function App() {
-  
   const [value, setValue] = useState('');
   const [dateValue, setDateValue] = useState([new DateObject().subtract(4, "days"),new DateObject().add(4, "days")]);
   const [projectDetails, setProjectDetails] = useState({});
+   const [userDetails, setUserDetailsDetails] = useState([]);
+  if (userDetails.length > 0) {
+  const firstUser = userDetails[0];
+  console.log('First user full name:', `${firstUser.givenName}`);
+}
 
+const [departmentDetails, setDepartmentData] = useState([]);
+const [selectedDepartment, setSelectedDepartment] = useState('');
+const [selectedUser, setSelectedUser] = useState('');
 
   const modules = {
     toolbar: [
@@ -76,6 +83,98 @@ export default function App() {
 
   fetchData();
 }, []);
+
+
+useEffect(() => {
+  const fetchData = async () => {
+    try {
+      const response = await fetch(
+        'https://gaurs.giksindia.com/o/headless-admin-user/v1.0/user-accounts?page=1&pageSize=100',
+        {
+          method: 'GET',
+          headers: {
+            Authorization: 'Basic ' + btoa('admin@gaurs.giksindia.com:Giks@123'),
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+        }
+      );
+
+      const data = await response.json();
+      setUserDetailsDetails(data.items || []);
+      console.error("parse data is :", setUserDetailsDetails);
+    } catch (error) {
+      console.error('Error fetching user data:', error);
+    }
+  };
+
+  fetchData();
+}, []);
+
+
+useEffect(() => {
+  const fetchData = async () => {
+    try {
+      const response = await fetch(
+        'https://gaurs.giksindia.com/o/c/departments/?page=1&pageSize=100',
+        {
+          method: 'GET',
+          headers: {
+            Authorization: 'Basic ' + btoa('admin@gaurs.giksindia.com:Giks@123'),
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+        }
+      );
+
+      const departmentData = await response.json();
+      setDepartmentData(departmentData.items || []);
+      console.error("department data is :", setDepartmentData);
+    } catch (error) {
+      console.error('Error fetching user data:', error);
+    }
+  };
+
+  fetchData();
+}, []);
+
+
+
+
+const postData = async () => {
+    try {
+      const plainText = value.replace(/<[^>]+>/g, ''); // remove HTML tags
+      const formattedDate = new Date(dateValue).toISOString().split('T')[0];
+
+      const response = await fetch('https://gaurs.giksindia.com/o/c/projecttodoses/', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Basic ' + btoa('admin@gaurs.giksindia.com:Giks@123'),
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          createToDos: plainText,
+          relatedTo: selectedDepartment,
+          assignTo: selectedUser,
+          dueDate: formattedDate,
+        }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        console.log('To-do created:', data);
+      } else {
+        const errorText = await response.text();
+        console.error('Error creating to-do:', errorText);
+      }
+    } catch (error) {
+      console.error('Error posting data:', error);
+    }
+  };
+
+
+
+
 
 
   return (
@@ -628,36 +727,57 @@ export default function App() {
               <ReactQuill theme='snow' value={value} onChange={setValue} modules={modules} />
                 <div className="to-dos-outer">
                 <div className="enhanced-select-container">
-                  <div className="enhanced-folder-dropdown">
-                    <label>Related To:</label>
-                    <select className="enhanced-folder-select"
-                    >
-                      <option value="">Please Select</option>
-                      <option value="">Drawing Document</option>
-                      <option value="">Work order </option>
-                      <option value="">Bill and Invoice</option>
-                      <option value="">BOQ/Estimates</option>
-                    </select>
-                  </div>
+                
+               <div className="enhanced-folder-dropdown">
+			     <label>Related To:</label>
+<select
+className="enhanced-folder-select"
+value={selectedDepartment}
+onChange={(e) => setSelectedDepartment(e.target.value)} // Set selected department
+>
+<option value="">Please Select</option>
+{departmentDetails.map((data) => (
+  <option 
+  key={`${data.department}`}
+  value={`${data.department}`}
+>
+    {data.department}
+  </option>
+))}
+</select>
 
-                  <div className="enhanced-folder-dropdown">
-                    <label>Assign To:</label>
-                    <select className="enhanced-folder-select"
-                    >
-                      <option value="">Please Select</option>
-                      <option value="">Arjun Rawat</option>
-                      <option value="">Akhilesh Negi </option>
-                      <option value="">Saurav Negi </option>
-                      <option value="">Ganesh Kumar</option>
-                    </select>
-                  </div>
+			  </div>
+
+<div className="enhanced-folder-dropdown">
+      <label>Assign To:</label>
+<select
+  className="enhanced-folder-select"
+  value={selectedUser}
+  onChange={(e) => setSelectedUser(e.target.value)} // Save selected name
+>
+  <option value="">Please Select</option>
+  {userDetails.map((user) => (
+    <option
+      key={`${user.givenName}-${user.familyName}`}
+      value={`${user.givenName} ${user.familyName}`} // 👈 value is name
+    >
+      {user.givenName} {user.familyName}
+    </option>
+  ))}
+</select>
+
+
+</div>
+
+
+
                 </div>
                 </div>
                 <div class="d-flex flex-column">
                   <label>Please Select the due Date</label>
               <DatePicker value={dateValue} onChange={setDateValue} range dateSeparator=' to '/>
               </div>
-              <button type="button" className="commonButton btn mt-3">Submit </button>
+              <button type="button" className="commonButton btn mt-3" onClick={postData}>Submit </button>
               </div>
               </div>
               {/* <div class="tab-pane fade" id="pills-connected" role="tabpanel" aria-labelledby="pills-connected-tab" tabindex="0">
