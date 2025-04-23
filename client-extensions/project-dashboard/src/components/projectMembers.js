@@ -40,7 +40,7 @@ const UserAccounts = () => {
 
         console.log("Filtered users (matched with project):", filteredUsers);
 
-        const liferayRes = await fetch("/o/headless-admin-user/v1.0/user-accounts", {
+        const liferayRes = await fetch("/o/headless-admin-user/v1.0/user-accounts?pageSize=1000", {
           method: "GET",
           headers: {
             Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@123"),
@@ -119,11 +119,19 @@ const UserAccounts = () => {
           : "N/A",
       sortable: true,
     },
-    {
-      name: "Role",
-      selector: (row) => row.role,
-      sortable: false,
-    },
+	{
+	  name: "Role",
+	  cell: (row) => {
+	    const roles = row.role
+	      ?.split(",")
+	      .map((r) => r.trim())
+	      .filter((r) => r !== "Site Content Reviewer");
+	
+	    return roles?.join(", ") || "";
+	  },
+	  sortable: false,
+	},
+
     {
       name: "Department",
       selector: (row) => row.department,

@@ -44,11 +44,12 @@ public class ProjectDataGetResourceCommand implements MVCResourceCommand {
 		    }
 		}
 
-		
+         String consultantType = getCustomField(currentUser, "Consultant Type");
 		JSONObject responseJSON = JSONFactoryUtil.createJSONObject();
 		JSONArray api = commonUtilService.getApi(resourceRequest, commonUtilService.constantsUtil("Project"));
 		JSONArray jsonResponse = commonUtilService.getApi(resourceRequest,commonUtilService.constantsUtil("projectCreationAddUser"));
 		responseJSON.put("isGaurAdmin", isGaurAdmin);
+		responseJSON.put("consultantType", consultantType);
 		responseJSON.put("jsonResponse", jsonResponse);
 		responseJSON.put("jsonArray", api);
 		try (PrintWriter writer = resourceResponse.getWriter()) {
@@ -57,6 +58,15 @@ public class ProjectDataGetResourceCommand implements MVCResourceCommand {
 		}
 		return false;
 	}
+	
+    private static String getCustomField(User user, String fieldName) {
+        try {
+            return (String) user.getExpandoBridge().getAttribute(fieldName);
+        } catch (Exception e) {
+            System.err.println("Error fetching custom field '" + fieldName + "' for user: " + user.getUserId());
+            return null;
+        }
+    }
 
 	@Reference
 	private ComGaursCommonUtil commonUtilService;
