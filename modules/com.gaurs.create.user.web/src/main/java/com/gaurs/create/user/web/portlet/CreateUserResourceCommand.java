@@ -11,6 +11,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.UserConstants;
+import com.liferay.portal.kernel.model.role.RoleConstants;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
@@ -23,8 +24,10 @@ import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.kernel.util.WebKeys;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
 import javax.portlet.PortletException;
@@ -56,17 +59,37 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 		String confirmPassword = ParamUtil.getString(resourceRequest, "confirmPassword");
 		String department = ParamUtil.getString(resourceRequest, "department");
 		String consultant = ParamUtil.getString(resourceRequest, "consultant");
+		String roleVal = ParamUtil.getString(resourceRequest, "roleVal");
+		System.out.println("Called----------------"+roleVal);
 		long roleId = 0;
 		Role customRole = null;
+		String[] split = roleVal.split(",");
+	
 		/*
 		 * These Roles Created Manually in LR And Set in FrontEnd Getting The roles From
 		 * Front End Choosed By Admin
 		 */
-		try {
-			customRole = RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), role);
-			roleId = customRole.getRoleId();
-		} catch (PortalException e) {
-		}
+		   List<Long> roleIdList = new ArrayList<>();
+	        try {
+	            String[] roles = roleVal.split(",");
+	            for (String roleName : roles) {
+	                Role role1;
+	                if("Manager".equals(roleName)) {
+	                	System.out.println("Manager");
+	                	 role1 = RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), "Project Manager");
+	                }else if ("Gaur Employee".equals(roleName)) {
+	                    role1 = RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), RoleConstants.SITE_CONTENT_REVIEWER);
+	                } else {
+	                    role1 = RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), roleName.trim());
+	                }
+	                roleIdList.add(role1.getRoleId());
+	            }
+	        } catch (PortalException e) {
+	            _log.error("Failed to fetch roles", e);
+	        }
+
+		long[] roleIds = roleIdList.stream().mapToLong(Long::longValue).toArray();
+
 		boolean autoScreenName = true;
 		ServiceContext serviceContext = new ServiceContext();
 		String password1 = password;
@@ -78,7 +101,7 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 		long[] k = new long[0];
 		long[] groupIds = new long[1];
 		groupIds[0] = groupId;
-		long[] roleIds = { roleId };
+		
 		String jobTitle = "";
 		int prefixId = 0;
 		int suffixId = 0;
@@ -96,12 +119,14 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 		Locale locale = themeDisplay.getLocale();
 		String screenName = firstName;
 		boolean sendEmail = false;
-		if (Validator.isNotNull(roleId)) {
+		if (Validator.isNotNull(roleIds)) {
 			try {
 				User user = UserLocalServiceUtil.addUser(creatorUserId, companyId, autoPassword, password1, password2,
 						autoScreenName, screenName, email, locale, firstName, "", lastName, prefixId, suffixId, male,
 						birthdayMonth, birthdayDay, birthdayYear, jobTitle, UserConstants.TYPE_REGULAR, groupIds,
 						organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
+				RoleLocalServiceUtil.deleteUserRole(user.getUserId(), roleId);
+				
 				if (user != null) {
 					String departmentCF = "Department";
 					String departmentCFValue = department;
@@ -117,18 +142,25 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 					userType.setAttribute(userTypeCF, userTypeCFValue);
 					
 					String consultantType = "Consultant Type";
-					String consultantValue = consultant;
-
 					ExpandoBridge expandoConsultant = user.getExpandoBridge();
-					expandoConsultant.setAttribute(consultantType, consultantValue);
+					for (String l : split) {
+						if(l.equals("External Consultant")) {
+							expandoConsultant.setAttribute(consultantType, "External Consultant");
+							break;
+						}else {
+							expandoConsultant.setAttribute(consultantType, "Internal Consultant");
+						}
+						
+					}
 
 					UserLocalServiceUtil.updateUser(user);
 					long userSiteGroupId = 41193L;
-					assignSiteMembership(user, themeDisplay, roleId, userSiteGroupId);
+					assignSiteMembership(user, themeDisplay,userSiteGroupId);
 
 				}
 				responseObject.put("response", "0");
 			} catch (PortalException e) {
+				e.printStackTrace();
 				responseObject.put("response", "1");
 			}
 		} else {
@@ -157,39 +189,40 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 	}
 
 	
-	private void assignSiteMembership(User user, ThemeDisplay themeDisplay, long roleId, long userSiteGroupId) {
-	    try {
-	        Role gaurAdminRole = RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), "Gaur Admin");
-	        long gaurAdminRoleId = gaurAdminRole.getRoleId();
-
-	        // Remove all existing site memberships
-	        long[] userGroups = user.getGroupIds();
-	        for (long groupId : userGroups) {
-	            UserLocalServiceUtil.deleteGroupUser(groupId, user.getUserId());
-	        }
-
-	        // Assign correct site membership
-	        if (roleId == gaurAdminRoleId) {
-	            long adminSiteGroupId = getSiteGroupIdByName(themeDisplay, "Admin Portal");
-	            if (adminSiteGroupId > 0) {
-	                UserLocalServiceUtil.addGroupUser(adminSiteGroupId, user.getUserId());
+	 private void assignSiteMembership(User user, ThemeDisplay themeDisplay, long userSiteGroupId) {
+	        try {
+	            long companyId = themeDisplay.getCompanyId();
+	 
+	            // Get site group IDs
+	            long adminPortalGroupId = getSiteGroupIdByName(themeDisplay, "Admin Portal");
+	 
+	            // Add user to Admin Portal site
+	            if (adminPortalGroupId > 0) {
+	                UserLocalServiceUtil.addGroupUser(adminPortalGroupId, user.getUserId());
+	 
+	                // Assign "Site Content Reviewer" role in Admin Portal
+	                Role contentReviewerRole = RoleLocalServiceUtil.getRole(companyId, RoleConstants.SITE_CONTENT_REVIEWER);
+	                com.liferay.portal.kernel.service.UserGroupRoleLocalServiceUtil.addUserGroupRoles(
+	                    user.getUserId(),
+	                    adminPortalGroupId,
+	                    new long[]{contentReviewerRole.getRoleId()}
+	                );
 	            }
-	        } else {
+	 
+	            // Add user to User Portal site (static group ID passed in)
 	            if (userSiteGroupId > 0) {
 	                UserLocalServiceUtil.addGroupUser(userSiteGroupId, user.getUserId());
 	            }
+	 
+	        } catch (Exception e) {
+	            _log.error("Error assigning site memberships and roles", e);
 	        }
-	    } catch (Exception e) {
-	        _log.error("Error assigning site membership", e);
 	    }
-	}
-
 
 
 
 	private long getSiteGroupIdByName(ThemeDisplay themeDisplay, String siteName) {
 	    try {
-	    	System.out.println("---------siteName---------"+siteName);
 	        return GroupLocalServiceUtil.getGroup(themeDisplay.getCompanyId(), siteName).getGroupId();
 	    } catch (PortalException e) {
 	        _log.error("Site not found: " + siteName, e);
