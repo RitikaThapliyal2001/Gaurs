@@ -16,19 +16,21 @@
 
 <!-- Resource URL to get ToDo Data -->
 <portlet:resourceURL var="ToDoDataGettingUrl" id="/To/do/data/get" />
-<div class="data-table-box">
-    <table id="todo-list-table" class="dt-table display">
-        <thead>
-            <tr>
-                <th>Task</th>
-                <th>Status</th>
-                <th>Due Date</th>
-                <th>Create Date</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
+<div class="container-fluid">
+    <div class="data-table-box">
+        <table id="todo-list-table" class="dt-table display">
+            <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Status</th>
+                    <th>Due Date</th>
+                    <th>Create Date</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
 </div>
 
 <script>
