@@ -37,79 +37,77 @@ export default function Activity() {
     }, []);
 
     const handleFileUpload = (e) => {
-
-        const files = e.target.files[0];
-        console.log("Selected File:", files); // Should be a File object
-        console.log("Selected File Name:", files?.name);
-        // setFile(files);
-        if (files.length > 0) {
-            console.log("setting files length " + files.length);
-            setFile(Array.from(files));
-            setFileCount(files.length);
+        const selectedFile = e.target.files[0]; // only one file
+        console.log("Selected File:", selectedFile);
+        if (selectedFile) {
+            setFile(selectedFile);
+            console.log("Inside file submit - File name:", selectedFile.name);
+            setFileCount(1);
         } else {
-            setFile([]);
+            setFile(null);
             setFileCount(0);
         }
     };
-
     const handleSubmit = async () => {
         console.log("inside handle submit with values - Comment- " + comment + " Inform consultant - " + informConsultant + " and file " + file);
         try {
             let response;
-
             if (file) {
-                console.log("Inside file submit - File name:", file.name); //
-                const formData = new FormData();
-                formData.append("file", file);
-                // formData.append("file", file.name);
-                formData.append('comment', comment);
-                formData.append('informConsultant', informConsultant ? 'true' : 'false');
+                console.log("Inside file submit - File name:", file.name);
 
-                console.log("Sending FormData:");
-                for (let [key, val] of formData.entries()) {
-                    console.log(`${key}: ${val}`);
-                }
+                const formdata = new FormData();
+                formdata.append("file", file);
+                formdata.append("title", file.name); // required
+                formdata.append("fileName", file.name); // optional
 
-                response = await fetch(`https://gaurs.giksindia.com/o/c/projectactivities/`, {
+                const requestOptions = {
                     method: "POST",
                     headers: {
-                        'Authorization': 'Basic ' + btoa('admin@gaurs.giksindia.com:Giks@123'),
+                        "Authorization": "Basic YWRtaW5AZ2F1cnMuZ2lrc2luZGlhLmNvbTpHaWtzQDEyMw==",
                     },
-                    body: formData,
-                });
-            } else {
-                console.log("sending without files");
-                // JSON mode (no file)
-                const body = {
-                    comment,
-                    informConsultant: informConsultant ? 'true' : 'false', // string required
+                    body: formdata,
+                    credentials: "include",
+                    redirect: "follow"
                 };
 
-                console.log("Sending JSON body:", body);
-
-                response = await fetch(`https://gaurs.giksindia.com/o/c/projectactivities/`, {
-                    method: "POST",
-                    headers: {
-                        'Authorization': 'Basic ' + btoa('admin@gaurs.giksindia.com:Giks@123'),
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(body),
+                response = await fetch("https://gaurs.giksindia.com/o/headless-delivery/v1.0/document-folders/96351/documents", requestOptions);
+            }
+            const result = await response.json();
+            console.log("Response of API:", result.id);
+            let raw;
+            if (result != null && result.id > 0) {
+                let fileEntryId = result.id;
+                raw = JSON.stringify({
+                    "activityFile": fileEntryId,
+                    "comment": comment,
+                    "informConsultant": informConsultant,
+                });
+            } else {
+                raw = JSON.stringify({
+                    "comment": comment,
+                    "informConsultant": informConsultant,
                 });
             }
 
-            if (!response.ok) {
-                throw new Error(`Upload failed: ${response.statusText}`);
-                console.log("Error");
+            response = await fetch("https://gaurs.giksindia.com/o/c/projectactivities/", {
+                method: 'POST',
+                headers: {
+                    "x-csrf-token": Liferay.authToken,
+                    'Content-Type': 'application/json',
+                },
+                body: raw,
+            });
+            if (response.status == 200) {
+                Liferay.Util.openToast({
+                    message: 'Activity submitted successfully.',
+                    type: 'success',
+                });
             }
 
-            const result = await response.json();
-            Liferay.Util.openToast({
-                message: 'Activity submitted successfully.',
-                type: 'success',
-            });
+
             fetchActivities();
             setComment('');
-            setInformConsultant(false);
+            setInformConsultant("");
             setFile(null);
             setFileCount(0);
         } catch (err) {
@@ -122,90 +120,10 @@ export default function Activity() {
     };
 
 
-    // const handlePreviewDocument = (doc) => {
-    //     setShowDocument(doc);
-    // };
-    // const isPreviewable = (fileName) => {
-    //     const previewableExtensions = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'];
-    //     const ext = fileName?.split('.').pop()?.toLowerCase();
-    //     return previewableExtensions.includes(ext);
-    // };
-    // DT Initializtion
-    // const columns = [
-    //     {
-    //         name: 'S. No',
-    //         selector: (row, index) => index + 1,
-    //         sortable: true,
-    //     },
-    //     {
-    //         name: 'Comment',
-    //         selector: row => row.comment || '-',
-    //         sortable: true,
-    //     },
-    //     {
-    //         name: 'Consultant Informed',
-    //         selector: row => (row.informConsultant ? 'Yes' : 'No'),
-    //         sortable: true,
-    //     },
-    //     {
-    //         name: 'File Preview',
-    //         cell: row => {
-    //             const previewUrl = row.file?.link?.href
-    //                 ? `https://gaurs.giksindia.com${row.file.link.href.replace('&download=true', '')}`
-    //                 : null;
-
-    //             return previewUrl ? (
-    //                 <a href={previewUrl} target="_blank" rel="noopener noreferrer">
-    //                     {row.file.name}
-    //                 </a>
-    //             ) : '-';
-    //         },
-    //     },
-    //     {
-    //         name: 'Creator Name',
-    //         selector: row => row.creator?.name || '-',
-    //         sortable: true,
-    //     },
-    //     {
-    //         name: 'Created Date',
-    //         selector: row => new Date(row.dateCreated).toLocaleDateString(),
-    //         sortable: true,
-    //     },
-    //     {
-    //         name: 'Created Time',
-    //         selector: row => new Date(row.dateCreated).toLocaleTimeString([], {
-    //             hour: '2-digit',
-    //             minute: '2-digit',
-    //         }),
-    //         sortable: true,
-    //     },
-    // {
-    //     name: 'Action',
-    //     style: {
-    //         flexGrow: '1',
-    //     },
-    //     cell: (row) => (
-    //         <div style={{ display: 'flex' }}>
-    //             <button
-    //                 type="button"
-    //                 className="view-here"
-    //                 onClick={() => handlePreviewDocument(row)}
-    //                 data-bs-toggle="modal"
-    //                 data-bs-target="#documentModal">
-    //                 Preview Document
-    //             </button>
-    //         </div>
-    //         ),
-    //     ignoreRowClick: true,
-    //     allowOverflow: true,
-    //     button: true,
-    // },
-    // ];
-
     return (
         <div className="activity-review-wrapper">
             <h4>Activity / History</h4>
-            <ReactQuill theme='snow' value={comment} onChange={(e) => setComment(e.target.value)} />
+            <ReactQuill theme='snow' value={comment} onChange={setComment} />
             <form>
                 <div className="d-flex">
                     <div className="radio-box">
@@ -215,8 +133,8 @@ export default function Activity() {
                                 <input
                                     type="radio"
                                     name="informConsultant"
-                                    // checked={informConsultant === true}
-                                    onChange={() => setInformConsultant(true)}
+                                    checked={informConsultant === "yes"}
+                                    onChange={(e) => setInformConsultant(e.target.value)}
                                 />
                                 Yes
                             </label>
@@ -224,14 +142,14 @@ export default function Activity() {
                                 <input
                                     type="radio"
                                     name="informConsultant"
-                                    // checked={informConsultant === false}
-                                    onChange={() => setInformConsultant(false)}
+                                    checked={informConsultant === "no"}
+                                    onChange={(e) => setInformConsultant(e.target.value)}
                                 />
                                 No
                             </label>
                         </div>
                     </div>
-                    <div class="enhanced-file-upload ml-4"><h2>Upload File</h2><div class="right"><input type="file" classnamename="enhanced-file-input" id="activityFile" hidden multiple onChange={handleFileUpload} /><label class="custom-upload" for="activityFile"><span><svg class="mr-2" width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13H9C9.55 13 10 12.55 10 12V6.99997H11.59C12.48 6.99997 12.93 5.91997 12.3 5.28997L7.71 0.699971C7.32 0.309971 6.69 0.309971 6.3 0.699971L1.71 5.28997C1.08 5.91997 1.52 6.99997 2.41 6.99997H4V12C4 12.55 4.45 13 5 13ZM1 15H13C13.55 15 14 15.45 14 16C14 16.55 13.55 17 13 17H1C0.45 17 0 16.55 0 16C0 15.45 0.45 15 1 15Z" fill="#333"></path></svg>Upload</span><span class="file-length">{fileCount > 0 ? `${fileCount} file${fileCount > 1 ? 's' : ''} uploaded` : ''}</span></label></div></div>
+                    <div class="enhanced-file-upload ml-4"><h2>Upload File</h2><div class="right"><input type="file" className="enhanced-file-input" id="activityFile" hidden multiple onChange={handleFileUpload} /><label class="custom-upload" for="activityFile"><span><svg class="mr-2" width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13H9C9.55 13 10 12.55 10 12V6.99997H11.59C12.48 6.99997 12.93 5.91997 12.3 5.28997L7.71 0.699971C7.32 0.309971 6.69 0.309971 6.3 0.699971L1.71 5.28997C1.08 5.91997 1.52 6.99997 2.41 6.99997H4V12C4 12.55 4.45 13 5 13ZM1 15H13C13.55 15 14 15.45 14 16C14 16.55 13.55 17 13 17H1C0.45 17 0 16.55 0 16C0 15.45 0.45 15 1 15Z" fill="#333"></path></svg>Upload</span><span class="file-length">{fileCount > 0 ? `${fileCount} file${fileCount > 1 ? 's' : ''} uploaded` : ''}</span></label></div></div>
                 </div>
 
                 {/* <input
@@ -249,30 +167,20 @@ export default function Activity() {
                     </button>
                 </div>
             </form>
-
-            {/* <DataTable
-                columns={columns}
-                data={activities}
-                progressPending={loading}
-                pagination
-                highlightOnHover
-                striped
-                className="mt-4"
-            /> */}
-            <div className={`activityFormWrapper mt-3`}>
+            <div className={`activityFormWrapper mt-3 scroll`}>
                 {activities.length === 0 ? (
                     <p>No activities available.</p>
                 ) : (
                     activities.map((activity, index) => (
                         <div key={index} className="documentReviewWrapper">
                             <h6>{activity.creator?.name || "Creator name"}</h6>
-                            <p class="mb-2">{activity.comment || "N/A"}</p>
+                            <p class="mb-2">{activity.comment ? activity.comment.replace(/<[^>]*>/g, '') : "N/A"}</p>
                             <div className="d-flex flex-wrap gap-4 mb-2">
                                 <div className="documentWrapper">
                                     <p className="mb-0">Added Attachment</p>
                                     <h2 className="mb-1">
                                         {activity.activityFile?.link?.href ? (
-                                            <a href={`https://gaurs.giksindia.com${activity.activityFile.link.href.replace('&download=true', '')}`}>
+                                            <a href={`https://gaurs.giksindia.com${activity.activityFile.link.href.replace('&download=true', '')}`} target='_blank'>
                                                 {activity.activityFile.name || "No attachment"}
                                             </a>
                                         ) : (
@@ -285,13 +193,27 @@ export default function Activity() {
                                 <span className="timestamp">
                                     <CalendarIcon color="#898989" />
                                     <span>
-                                        {activity.dateCreated || "N/A"}
+                                        {/* {activity.dateCreated || "N/A"} */}
+                                        {activity.dateCreated
+                                            ? new Date(activity.dateCreated).toLocaleDateString('en-US', {
+                                                month: 'numeric',
+                                                day: 'numeric',
+                                                year: '2-digit',
+                                            })
+                                            : "N/A"}
                                     </span>
                                 </span>
                                 <span className="timestamp">
                                     <CalendarIcon color="#898989" />
                                     <span>
-                                        {activity.dateCreated || "N/A"}
+                                        {/* {activity.dateCreated || "N/A"} */}
+                                        {activity.dateCreated
+                                            ? new Date(activity.dateCreated).toLocaleTimeString('en-US', {
+                                                hour: 'numeric',
+                                                minute: '2-digit',
+                                                hour12: true,
+                                            })
+                                            : "N/A"}
                                     </span>
                                 </span>
                             </div>

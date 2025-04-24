@@ -141,37 +141,56 @@ useEffect(() => {
 
 
 
-
 const postData = async () => {
-    try {
-      const plainText = value.replace(/<[^>]+>/g, ''); // remove HTML tags
-      const formattedDate = new Date(dateValue).toISOString().split('T')[0];
+  try {
+    const plainText = value.replace(/<[^>]+>/g, ''); // Remove HTML tags
+    const formattedDate = new Date(dateValue).toISOString().split('T')[0];
 
-      const response = await fetch('https://gaurs.giksindia.com/o/c/projecttodoses/', {
-        method: 'POST',
-        headers: {
-          'Authorization': 'Basic ' + btoa('admin@gaurs.giksindia.com:Giks@123'),
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          createToDos: plainText,
-          relatedTo: selectedDepartment,
-          assignTo: selectedUser,
-          dueDate: formattedDate,
-        }),
+    const response = await fetch('https://gaurs.giksindia.com/o/c/projecttodoses/', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Basic ' + btoa('admin@gaurs.giksindia.com:Giks@123'),
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        createToDos: plainText,
+        relatedTo: selectedDepartment,
+        assignTo: selectedUser,
+        dueDate: formattedDate,
+      }),
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      console.log('To-do created:', data);
+
+      // Show toast message
+      Liferay.Util.openToast({
+        message: 'Activity submitted successfully.',
+        type: 'success',
       });
+      value = '';
+      dateValue = '';
+      selectedDepartment = '';
+      selectedUser = '';
+    } else {
+      const errorText = await response.text();
+      console.error('Error creating to-do:', errorText);
 
-      if (response.ok) {
-        const data = await response.json();
-        console.log('To-do created:', data);
-      } else {
-        const errorText = await response.text();
-        console.error('Error creating to-do:', errorText);
-      }
-    } catch (error) {
-      console.error('Error posting data:', error);
+      Liferay.Util.openToast({
+        message: 'Failed to submit activity.',
+        type: 'danger',
+      });
     }
-  };
+  } catch (error) {
+    console.error('Error posting data:', error);
+    Liferay.Util.openToast({
+      message: 'An error occurred while posting data.',
+      type: 'danger',
+    });
+  }
+};
+
 
 
 
@@ -712,11 +731,16 @@ onChange={(e) => setSelectedDepartment(e.target.value)} // Set selected departme
 
                 </div>
                 </div>
-                <div class="d-flex flex-column" style={{width: '45%'}}>
-                  <label>Please Select the due Date</label>
-                  {/* <DatePicker value={dateValue} onChange={setDateValue} range dateSeparator=' to '/> */}
-                  <DatePicker placeholder='Please select' onChange={setDateValue} range dateSeparator=' to '/>
-                </div>
+        <div class="d-flex flex-column" style={{ width: '45%' }}>
+                    <label>Please Select the due Date</label>
+                    {/* Single Date Picker */}
+                    <DatePicker
+                      placeholder="Please select"
+                      selected={dateValue}  // Bind the selected date
+                      onChange={setDateValue}  // Handle the date change
+                      dateFormat="yyyy-MM-dd"  // Optional: Format the date if needed
+                    />
+                  </div>
                 <div className='submit-btn-box'>
                     <button type="button" className="commonButton btn mt-3 submit-btn" onClick={postData}>Submit </button>
                 </div>
