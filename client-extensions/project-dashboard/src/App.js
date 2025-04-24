@@ -164,15 +164,17 @@ const postData = async () => {
       const data = await response.json();
       console.log('To-do created:', data);
 
-      // Show toast message
+      // ✅ Show success toast
       Liferay.Util.openToast({
         message: 'Activity submitted successfully.',
         type: 'success',
       });
-      value = '';
-      dateValue = '';
-      selectedDepartment = '';
-      selectedUser = '';
+
+      // ✅ Clear React state (which clears the UI inputs)
+      setValue('');
+       setDateValue([null, null]);
+      setSelectedDepartment('');
+      setSelectedUser('');
     } else {
       const errorText = await response.text();
       console.error('Error creating to-do:', errorText);
@@ -185,7 +187,7 @@ const postData = async () => {
   } catch (error) {
     console.error('Error posting data:', error);
     Liferay.Util.openToast({
-      message: 'An error occurred while posting data.',
+      message: 'An unexpected error occurred.',
       type: 'danger',
     });
   }
