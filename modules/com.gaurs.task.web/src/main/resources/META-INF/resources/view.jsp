@@ -1,1 +1,499 @@
 <%@ include file="/init.jsp" %>
+<%@ include file="/js/common-js.jsp" %>
+
+
+   <div class="form-content">
+       <div class="container-fluid">
+           <div class="row info">
+               <div class="col-md-2">
+                   <div class="form-group">
+                       <label for="priorityFilter">Priority</label>
+                       <div class="select-wrapper">
+                           <select id="priorityFilter" class="form-control" onchange="searchTask();"></select>
+                       </div>
+                   </div>
+               </div>
+               <div class="col-md-2">
+                   <div class="form-group">
+                       <label for="statusFilter">Ticket Status</label>
+                       <div class="select-wrapper">
+                           <select id="statusFilter" class="form-control" onchange="searchTask();"></select>
+                       </div>
+                   </div>
+               </div>
+              <div class="col-md-2">
+                  <div class="form-group pr-0">
+                      <label for="assignedToFilter">Assigned By</label>
+                      <div class="select-wrapper">
+                          <select id="assignedToFilter" class="form-control"
+                          onchange="searchTask();"></select>
+                      </div>
+                  </div>
+              </div>
+           </div>
+            
+        
+
+     <div class="form-detail">
+        <div class="container-fluid">
+           <div class="row">
+               <div class="col-md-12">
+                   <div class="d-flex align-items-center justify-content-between dashboard-header">
+                       <div>
+                           <h4 class="page-title"><strong>Task</strong></h4>
+                       </div>
+
+                       <div class="dropdown">
+                           <span class="dropdown-icon">
+                               <div class="custom-dropdown">
+                                   <svg width="14" height="15" viewBox="0 0 14 15" fill="none"
+                                       xmlns="http://www.w3.org/2000/svg">
+                                       <path
+                                           d="M13.375 5.375H0.625M10.5417 1.125V2.54167M3.45833 1.125V2.54167M11.25 7.5H9.83333M7.70833 7.5H6.29167M4.16667 7.5H2.75M11.25 9.625H9.83333M7.70833 9.625H6.29167M4.16667 9.625H2.75M11.25 11.75H9.83333M7.70833 11.75H6.29167M4.16667 11.75H2.75M11.1083 13.875H2.89167C2.09826 13.875 1.70152 13.875 1.3985 13.7206C1.13195 13.5848 0.915205 13.368 0.779417 13.1015C0.625001 12.7985 0.625 12.4017 0.625 11.6083V4.80833C0.625 4.01492 0.625001 3.61822 0.779417 3.31518C0.915205 3.04861 1.13195 2.83189 1.3985 2.69608C1.70152 2.54167 2.09826 2.54167 2.89167 2.54167H11.1083C11.9017 2.54167 12.2984 2.54167 12.6015 2.69608C12.8681 2.83189 13.0848 3.04861 13.2206 3.31518C13.375 3.61822 13.375 4.01492 13.375 4.80833V11.6083C13.375 12.4017 13.375 12.7985 13.2206 13.1015C13.0848 13.368 12.8681 13.5848 12.6015 13.7206C12.2984 13.875 11.9017 13.875 11.1083 13.875Z"
+                                           stroke="black" stroke-linecap="round" />
+                                   </svg>
+                                   <select id="status" class="date-selector">
+                                       <option value="" selected disabled>Please Select</option>
+                                       <option value="this_month">This Month</option>
+                                       <option value="last_month">Last Month</option>
+                                       <option value="last_three_months">Last Three Months</option>
+                                       <option value="last_Six_months">Last Six Months</option>
+                                       <option value="last_One_Year">Last One Year</option>
+                                   </select>
+
+                               </div>
+
+                           </span>
+                       </div>
+
+                   </div>
+
+                   <div id="dataTable">
+                       <!-- here data will append -->
+                   </div>
+               </div>
+           </div>
+         </div>
+        </div>
+
+
+        <!-- div for pagination -->
+        <div id="wrapper">
+            <div id="entryCount" class="entry-count"></div>
+            <div id="pagination">
+            </div>
+        </div>
+    </div>
+</div>
+
+        <!-- Style for cards and pagination -->
+        <style>
+            .filter-container {
+                display: flex;
+                gap: 34px;
+                align-items: center;
+                margin-top: 15px;
+                flex-wrap: wrap;
+            }
+
+            .filter-group {
+                display: flex;
+                flex-direction: column;
+            }
+
+            label {
+                font-weight: bold;
+                margin-bottom: 5px;
+            }
+
+            select {
+                width: 156px;
+                margin: 5px 0px 6px 1px;
+                border: none;
+                display: inline-flex;
+                align-items: center;
+                padding: 5px 10px;
+                white-space: nowrap;
+            }
+
+            .page-title {
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 16.8px;
+                padding-top: 25px;
+            }
+
+            .page-title {
+                position: relative;
+            }
+
+            .date-filter {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 16px;
+                border: 1px solid var(--gray-400);
+                border-radius: 8px;
+                background: var(--white);
+                cursor: pointer;
+                font-size: 14px;
+                font-weight: 500;
+                transition: 0.3s;
+                position: relative;
+            }
+
+            .dropdown-menu {
+                display: none;
+                position: absolute;
+                top: 110%;
+                left: 0;
+                background: var(--white);
+                border: 1px solid var(--gray-400);
+                border-radius: 8px;
+                width: 150px;
+                box-shadow: 0px 4px 8px var(--black);
+                z-index: 10;
+            }
+
+            .dropdown-menu ul {
+                list-style: none;
+                margin: 0;
+                padding: 8px 0;
+            }
+
+            .dropdown-menu ul li {
+                padding: 10px 16px;
+                cursor: pointer;
+                font-size: 14px;
+            }
+
+            .task-card {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                background: var(--white);
+                padding: 16px;
+                box-shadow: 0px 0px 23px 4px rgba(0, 0, 0, 0.1);
+                border-left: 8px solid var(--warning);
+                margin-top: 15px;
+            }
+
+            .task-left {
+                padding-right: 20px;
+                max-width: 700px;
+            }
+
+            .user-info {
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+
+            .user-name {
+                font-weight: bold;
+            }
+
+            .user-id {
+                color: gray;
+                margin-left: 10px;
+            }
+
+            .department {
+                margin-left: 10px;
+            }
+
+            .task-title {
+                font-weight: bold;
+                font-size: 16px;
+            }
+
+            .priority {
+                font-size: 14px;
+                padding: 2px 6px;
+                border-radius: 4px;
+            }
+
+            .priority.low {
+                color: var(--primary);
+                border: none;
+            }
+
+            .priority.normal {
+                color: var(--white);;
+                border: none;
+            }
+
+            .priority.high {
+                color: var(--warning);
+                border: none;
+            }
+
+            .task-right {
+                align-items: flex-end;
+                margin-right: 0px;
+                flex: 1;
+                max-width: 366px;
+            }
+
+            .dates {
+                font-size: 14px;
+                margin-bottom: 10px;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .task-right .dates input {
+                border: none;
+            }
+
+            .task-right .dates .form-control {
+                padding: 0 20px 0 0;
+            }
+
+            .controls {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                align-items: center;
+            }
+
+            label {
+                font-size: 14px;
+            }
+
+            .dropdown {
+                padding: 6px 10px;
+                border-radius: 4px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+
+            .priority-dropdown {
+                background-color: var(--primary);
+                color: var(--white);
+                padding: 4px 6px 6px 2px;
+                margin: 10px 9px
+            }
+
+            .status-dropdown {
+                background-color: var(--warning);
+                color: var(--white);
+                padding: 7px 0px 7px 2px;
+                margin: 10px 0px;
+                width: 137px;
+            }
+
+            .ticket-status-label {
+                margin: 10px;
+            }
+
+            .assigned-dropdown {
+                background-color: var(--warning);
+                color: var(--white);
+                width: 364px;
+            }
+
+            .due-date {
+                margin-left: 95px
+            }
+
+            .dropdown-wrapper {
+                position: relative;
+                display: inline-block;
+                width: 147px;
+            }
+
+            .dropdown-text {
+                display: flex;
+                align-items: center;
+                padding: 0px 4px 0px 10px;
+                background-color: var(--white);
+                border: 1px solid var(--gray-500);
+                border-radius: 4px;
+                cursor: pointer;
+            }
+
+            .dropdown-icon svg {
+                margin-left: 10px;
+                width: 14px;
+                height: 16px;
+            }
+
+            /* .date-selector:focus {
+                  border-color: #aaa;
+              } */
+
+            /* .date-selector {
+                  border: none;
+                  padding: 1px 2px 1px 2px;
+                  width: 116px;
+                  margin: 5px 1px 5px 2px;
+
+              } */
+
+            .date-selector:focus {
+                outline: none;
+            }
+
+            .priority-dropdown:focus {
+                outline: none;
+            }
+
+            .status-dropdown:focus {
+                outline: none;
+            }
+
+            .assigned-dropdown:focus {
+                outline: none;
+            }
+
+            .due-date svg {
+                height: 15px;
+                width: 14px;
+                line-height: normal;
+            }
+
+            .select-box {
+                background-color: var(--warning);
+                color:var(--white);
+                font-size: 16px;
+                padding: 8px;
+                border: none;
+                border-radius: 5px;
+                padding: 3px 6px 6px 2px;
+                width: 150px;
+                margin: 10px 9px;
+            }
+
+            .select-box:focus {
+                outline: none;
+            }
+
+            option {
+                background-color: var(--white);
+                color: var(--black);
+            }
+
+            .normal-option {
+                color: var(--black);
+            }
+
+            .task-card.low {
+                border-left: 8px solid var(--primary);
+            }
+
+            .task-card.normal {
+                border-left: 8px solid var(--gray-100);
+            }
+
+            /* .task-card.open {
+                border-left: 8px solid #00BAFF;
+            } */
+
+            input[type="date"] {
+                appearance: none !important;
+                padding-right: 9px;
+                text-align: right;
+                width: 112px;
+                position: relative;
+                top: 1px;
+                height: 23px;
+            }
+
+            .due-date {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .custom-dropdown {
+                margin-left: 5px;
+                border-radius: 8px;
+                border: 1px solid var(--white);
+                padding: 4px;
+                background-color: var(--white);
+            }
+
+            .recent-ticket-list {
+                text-align: center;
+                padding: 98px 40px;
+            }
+
+
+            /*For Pagination*/
+            #pagination {
+                display: flex;
+                justify-content: center;
+                /* Center pagination */
+                align-items: center;
+                /* Add some space above the pagination */
+                margin-right: 15px;
+
+            }
+
+            #pagination button {
+                border: 1px solid var(--gray-500);
+                border-radius: 6px;
+                padding: 5px 12px;
+                margin: 0 2px;
+                font-size: 13px;
+                background-color:var(--white);
+                color: var(--gray-200);
+                /* Dark text for better readability */
+                cursor: pointer;
+                transition: background-color 0.3s ease, transform 0.3s ease;
+            }
+
+            #pagination button:hover {
+                background-color: #f1f1f1;
+                /* Light gray background on hover */
+                transform: translateY(-2px);
+                /* Slight lift effect on hover */
+            }
+
+            #pagination button:disabled {
+                background-color: var(--gray-400);
+                color: var(--gray-500);
+                cursor: not-allowed;
+                border-color: var(--gray-300);
+            }
+
+            #pagination button:active {
+                background-color: var(--gray-500);
+                /* Darker background on click */
+                transform: translateY(0);
+                /* Remove lift effect */
+            }
+
+            #entryCount {
+                font-size: 14px;
+                color: #333;
+                font-weight: bold;
+                margin-left: 18px;
+            }
+
+            #wrapper {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 10px;
+            }
+
+            #pagination {
+                display: flex;
+                gap: 10px;
+
+            }
+
+            button svg {
+                width: 19px;
+                height: 19px;
+            }
+
+            .info {
+                display: flex;
+                justify-content: space-between;
+                padding: 0px 9px 0px 10px;
+            }
+            .ticket-status{
+                margin-left: 10px;
+            }
+        </style>
