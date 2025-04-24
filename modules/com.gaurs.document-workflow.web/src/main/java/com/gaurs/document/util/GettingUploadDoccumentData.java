@@ -125,6 +125,8 @@ public class GettingUploadDoccumentData {
             System.out.println("currentUser"+currentUser);
             String userDepartment = getCustomField(currentUser, "Department");
             System.out.println("--currentUser--userDepartment-------"+userDepartment);
+            String consultantType = getCustomField(currentUser, "Consultant Type");
+            System.out.println("--currentUser--consultantType-------"+consultantType);
             boolean isGaurAdmin = isGaurAdmin(currentUser);
             System.out.println("--currentUser--isGaurAdmin-------"+isGaurAdmin);
 
@@ -135,7 +137,7 @@ public class GettingUploadDoccumentData {
             System.out.println("Found 'Gaurs' folder: " + workflowFolder.getFolderId());
 
             // Start recursive traversal (Initially, residentialFolder and projectFolder will be empty)
-            traverseAndFetchPendingDocs(jsonArray, themeDisplay, groupId, workflowFolder, "Gaurs", "", "", userDepartment, isGaurAdmin);
+            traverseAndFetchPendingDocs(jsonArray, themeDisplay, groupId, workflowFolder, "Gaurs", "", "", userDepartment, isGaurAdmin,consultantType);
 
 
             if (jsonArray.length() == 0) {
@@ -154,7 +156,7 @@ public class GettingUploadDoccumentData {
         return jsonArray;
     }
 
-    private static void traverseAndFetchPendingDocs(JSONArray jsonArray, ThemeDisplay themeDisplay, long groupId, DLFolder folder, String parentPath, String residentialFolder, String projectFolder,String userDepartment, boolean isGaurAdmin) {
+    private static void traverseAndFetchPendingDocs(JSONArray jsonArray, ThemeDisplay themeDisplay, long groupId, DLFolder folder, String parentPath, String residentialFolder, String projectFolder,String userDepartment, boolean isGaurAdmin, String consultantType) {
         try {
             // Get all subfolders of the current folder
             List<DLFolder> subFolders = DLFolderLocalServiceUtil.getFolders(groupId, folder.getFolderId());
@@ -175,7 +177,7 @@ public class GettingUploadDoccumentData {
                 System.out.println("Checking Folder: " + currentPath + " | Residential: " + residentialFolder + " | Project: " + projectFolder);
 
                 // Recursively fetch documents from subfolders
-                traverseAndFetchPendingDocs(jsonArray, themeDisplay, groupId, subFolder, currentPath, residentialFolder, projectFolder,userDepartment,isGaurAdmin);
+                traverseAndFetchPendingDocs(jsonArray, themeDisplay, groupId, subFolder, currentPath, residentialFolder, projectFolder,userDepartment,isGaurAdmin,consultantType);
             }
 
             // Get all files in the current folder
@@ -189,10 +191,20 @@ public class GettingUploadDoccumentData {
 
             	User uploaderUser = UserLocalServiceUtil.getUser(latestFileVersion.getUserId());
             	String uploaderDepartment = getCustomField(uploaderUser, "Department");
+            	String uploaderConsultantType = getCustomField(uploaderUser, "Consultant Type");
             	System.out.println("------uploaderDepartment-"+uploaderDepartment);
+            	System.out.println("--uploaderUser--uploaderConsultantType-------"+uploaderConsultantType);
 
             	if (docStatus == WorkflowConstants.STATUS_PENDING &&
-            	    (isGaurAdmin || (uploaderDepartment != null && uploaderDepartment.equalsIgnoreCase(userDepartment)))) {
+            		    (isGaurAdmin || (
+            		        uploaderDepartment != null &&
+            		        uploaderDepartment.equalsIgnoreCase(userDepartment) &&
+            		        (
+            		            (uploaderConsultantType.equalsIgnoreCase("Internal Consultant") && consultantType.equalsIgnoreCase("Internal Consultant")) ||
+            		            (uploaderConsultantType.equalsIgnoreCase("External Consultant") && consultantType.equalsIgnoreCase("External Consultant"))
+            		        )
+            		    ))) {
+
             	    FileEntry liferayFileEntry = DLAppLocalServiceUtil.getFileEntry(fileEntry.getFileEntryId());
 
             	    FileVersion latestFileVersionInterface = liferayFileEntry.getLatestFileVersion();
