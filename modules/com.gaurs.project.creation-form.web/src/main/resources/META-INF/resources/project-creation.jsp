@@ -1,3 +1,5 @@
+<%@page import="com.liferay.portal.kernel.util.WebKeys"%>
+<%@page import="com.liferay.portal.kernel.theme.ThemeDisplay"%>
 <%@page import="com.liferay.portal.kernel.util.Validator"%>
 <portlet:resourceURL var ="saveProjectCreationFormDetailUrl" id="/save/project/creation/form/detail"></portlet:resourceURL>
 <portlet:resourceURL var ="projectCategoryGettingUrl" id="/project/category/get"></portlet:resourceURL>
@@ -8,7 +10,10 @@
 <link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css">
 <!-- DataTables CDN -->
 <script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script> 
-
+<%
+ThemeDisplay themeDisplay1 = (ThemeDisplay)request.getAttribute(WebKeys.THEME_DISPLAY);
+String userName = themeDisplay1.getUser().getFullName();
+%>
 <fieldset class="wizard-fieldset show" id="ProjectCreationFieldset">	
  <section class="project-creation-section">
         <div class="project-creation-info" id="project-creation">
@@ -233,11 +238,23 @@ function fetchProjectsDataInTable() {
     });
 
     function addProjectToTable(project, table, hideDownload) {
+    	var userName = '<%= userName %>';
         var title = project.projectTitle ? String(project.projectTitle) : "Not Available";
         var category = project.projectCategory ? String(project.projectCategory) : "Not Available";
         var projectExpectedDeliveryDate = project.projectExpectedDeliveryDate ? formatDate(project.projectExpectedDeliveryDate) : "Not Available";
         var projectId = project.id ? String(project.id) : "Not Available";
         var dateCreated = project.dateCreated ? formatDate(project.dateCreated) : "Not Available";
+        
+        
+        var projectUrl = '';
+        if (userName === 'Gaurs Admin' || userName === 'Kaushik Modi') {
+            projectUrl = '/group/admin-portal/project-dashboard?projectTitle=' + encodeURIComponent(title) +
+                         '&projectCategory=' + encodeURIComponent(category);
+        } else {
+            projectUrl = '/group/guest/project-dashboard?projectTitle=' + encodeURIComponent(title) +
+                         '&projectCategory=' + encodeURIComponent(category);
+        }
+
 
         var downloadButton = hideDownload 
             ? '' 
@@ -245,7 +262,7 @@ function fetchProjectsDataInTable() {
 
         var rowNode = table.row.add([
             projectId,
-            '<a href="/group/guest/project-dashboard?projectTitle=' + encodeURIComponent(title) + '&projectCategory=' + encodeURIComponent(category) + '" target="_blank">' + title + '</a>',
+            '<a href="' + projectUrl + '">' + title + '</a>',  // no target="_blank"
             category,
             dateCreated,
             projectExpectedDeliveryDate,
