@@ -8,7 +8,7 @@ export default function Activity() {
     const [activities, setActivities] = useState([]);
     const [loading, setLoading] = useState(false);
     const [comment, setComment] = useState('');
-    const [informConsultant, setInformConsultant] = useState(false);
+     const [informConsultant, setInformConsultant] = useState(false);
     const [file, setFile] = useState([]);
     const [showDocument, setShowDocument] = useState(null);
     const [fileCount, setFileCount] = useState(0);
@@ -37,76 +37,73 @@ export default function Activity() {
     }, []);
 
     const handleFileUpload = (e) => {
-
-        const files = e.target.files[0];
-        console.log("Selected File:", files); // Should be a File object
-        console.log("Selected File Name:", files?.name);
-        // setFile(files);
-        if (files.length > 0) {
-            console.log("setting files length " + files.length);
-            setFile(Array.from(files));
-            setFileCount(files.length);
+        const selectedFile = e.target.files[0]; // only one file
+        console.log("Selected File:", selectedFile);
+        if (selectedFile) {
+          setFile(selectedFile);
+          console.log("Inside file submit - File name:", selectedFile.name);
+          setFileCount(1);
         } else {
-            setFile([]);
-            setFileCount(0);
+          setFile(null);
+          setFileCount(0);
         }
-    };
-
+      };
     const handleSubmit = async () => {
         console.log("inside handle submit with values - Comment- " + comment + " Inform consultant - " + informConsultant + " and file " + file);
         try {
             let response;
-
             if (file) {
-                console.log("Inside file submit - File name:", file.name); //
-                const formData = new FormData();
-                formData.append("file", file);
-                // formData.append("file", file.name);
-                formData.append('comment', comment);
-                formData.append('informConsultant', informConsultant ? 'true' : 'false');
-
-                console.log("Sending FormData:");
-                for (let [key, val] of formData.entries()) {
-                    console.log(`${key}: ${val}`);
-                }
-
-                response = await fetch(`https://gaurs.giksindia.com/o/c/projectactivities/`, {
+                console.log("Inside file submit - File name:", file.name);
+            
+                const formdata = new FormData();
+                formdata.append("file", file);
+                formdata.append("title", file.name); // required
+                formdata.append("fileName", file.name); // optional
+            
+                const requestOptions = {
                     method: "POST",
                     headers: {
-                        'Authorization': 'Basic ' + btoa('admin@gaurs.giksindia.com:Giks@123'),
+                        "Authorization": "Basic YWRtaW5AZ2F1cnMuZ2lrc2luZGlhLmNvbTpHaWtzQDEyMw==",
                     },
-                    body: formData,
-                });
-            } else {
-                console.log("sending without files");
-                // JSON mode (no file)
-                const body = {
-                    comment,
-                    informConsultant: informConsultant ? 'true' : 'false', // string required
+                    body: formdata,
+                    credentials: "include",
+                    redirect: "follow"
                 };
-
-                console.log("Sending JSON body:", body);
-
-                response = await fetch(`https://gaurs.giksindia.com/o/c/projectactivities/`, {
-                    method: "POST",
+            
+                response = await fetch("https://gaurs.giksindia.com/o/headless-delivery/v1.0/document-folders/96351/documents", requestOptions);
+            }
+                const result = await response.json();
+                console.log("Response of API:", result.id);
+                 if(result!=null&&result.id>0){
+                    let fileEntryId=result.id;
+                    const raw = JSON.stringify({
+                        "activityFile": fileEntryId,
+                        "comment": comment,
+                        "informConsultant": informConsultant,
+                      });
+                 }else{
+                    const raw = JSON.stringify({
+                        "comment": comment,
+                        "informConsultant": informConsultant,
+                      });
+                 }
+                
+                 response = await fetch("https://gaurs.giksindia.com/o/c/projectactivities/", {
+                    method: 'POST',
                     headers: {
-                        'Authorization': 'Basic ' + btoa('admin@gaurs.giksindia.com:Giks@123'),
-                        'Content-Type': 'application/json',
+                      'Authorization': 'Basic ' + btoa('admin@gaurs.giksindia.com:Giks@123'),
+                      'Content-Type': 'application/json',
                     },
-                    body: JSON.stringify(body),
-                });
-            }
-
-            if (!response.ok) {
-                throw new Error(`Upload failed: ${response.statusText}`);
-                console.log("Error");
-            }
-
-            const result = await response.json();
-            Liferay.Util.openToast({
-                message: 'Activity submitted successfully.',
-                type: 'success',
-            });
+                    body: raw,
+                  });
+                  if(response.status==200){
+                    Liferay.Util.openToast({
+                        message: 'Activity submitted successfully.',
+                        type: 'success',
+                    });
+                  }
+                
+            
             fetchActivities();
             setComment('');
             setInformConsultant(false);
@@ -205,7 +202,7 @@ export default function Activity() {
     return (
         <div className="activity-review-wrapper">
             <h4>Activity / History</h4>
-            <ReactQuill theme='snow' value={comment} onChange={(e) => setComment(e.target.value)} />
+            <ReactQuill theme='snow' value={comment} onChange={setComment} />
             <form>
                 <div className="d-flex">
                     <div className="radio-box">
@@ -231,7 +228,7 @@ export default function Activity() {
                             </label>
                         </div>
                     </div>
-                    <div class="enhanced-file-upload ml-4"><h2>Upload File</h2><div class="right"><input type="file" classnamename="enhanced-file-input" id="activityFile" hidden multiple onChange={handleFileUpload} /><label class="custom-upload" for="activityFile"><span><svg class="mr-2" width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13H9C9.55 13 10 12.55 10 12V6.99997H11.59C12.48 6.99997 12.93 5.91997 12.3 5.28997L7.71 0.699971C7.32 0.309971 6.69 0.309971 6.3 0.699971L1.71 5.28997C1.08 5.91997 1.52 6.99997 2.41 6.99997H4V12C4 12.55 4.45 13 5 13ZM1 15H13C13.55 15 14 15.45 14 16C14 16.55 13.55 17 13 17H1C0.45 17 0 16.55 0 16C0 15.45 0.45 15 1 15Z" fill="#333"></path></svg>Upload</span><span class="file-length">{fileCount > 0 ? `${fileCount} file${fileCount > 1 ? 's' : ''} uploaded` : ''}</span></label></div></div>
+                    <div class="enhanced-file-upload ml-4"><h2>Upload File</h2><div class="right"><input type="file" className="enhanced-file-input" id="activityFile" hidden multiple onChange={handleFileUpload} /><label class="custom-upload" for="activityFile"><span><svg class="mr-2" width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13H9C9.55 13 10 12.55 10 12V6.99997H11.59C12.48 6.99997 12.93 5.91997 12.3 5.28997L7.71 0.699971C7.32 0.309971 6.69 0.309971 6.3 0.699971L1.71 5.28997C1.08 5.91997 1.52 6.99997 2.41 6.99997H4V12C4 12.55 4.45 13 5 13ZM1 15H13C13.55 15 14 15.45 14 16C14 16.55 13.55 17 13 17H1C0.45 17 0 16.55 0 16C0 15.45 0.45 15 1 15Z" fill="#333"></path></svg>Upload</span><span class="file-length">{fileCount > 0 ? `${fileCount} file${fileCount > 1 ? 's' : ''} uploaded` : ''}</span></label></div></div>
                 </div>
 
                 {/* <input

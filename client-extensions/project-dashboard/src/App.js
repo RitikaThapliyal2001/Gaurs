@@ -141,37 +141,61 @@ useEffect(() => {
 
 
 
-
 const postData = async () => {
-    try {
-      const plainText = value.replace(/<[^>]+>/g, ''); // remove HTML tags
-      const formattedDate = new Date(dateValue).toISOString().split('T')[0];
+  try {
+    const plainText = value.replace(/<[^>]+>/g, ''); // Remove HTML tags
+    const formattedDate = new Date(dateValue).toISOString().split('T')[0];
 
-      const response = await fetch('https://gaurs.giksindia.com/o/c/projecttodoses/', {
-        method: 'POST',
-        headers: {
-          'Authorization': 'Basic ' + btoa('admin@gaurs.giksindia.com:Giks@123'),
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          createToDos: plainText,
-          relatedTo: selectedDepartment,
-          assignTo: selectedUser,
-          dueDate: formattedDate,
-        }),
+    const response = await fetch('https://gaurs.giksindia.com/o/c/projecttodoses/', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Basic ' + btoa('admin@gaurs.giksindia.com:Giks@123'),
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        createToDos: plainText,
+        relatedTo: selectedDepartment,
+        assignTo: selectedUser,
+        dueDate: formattedDate,
+      }),
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      console.log('To-do created:', data);
+
+      // Show toast message
+      Liferay.Util.openToast({
+        message: 'Activity submitted successfully.',
+        type: 'success',
       });
 
-      if (response.ok) {
-        const data = await response.json();
-        console.log('To-do created:', data);
-      } else {
-        const errorText = await response.text();
-        console.error('Error creating to-do:', errorText);
-      }
-    } catch (error) {
-      console.error('Error posting data:', error);
+      // Refresh activity list
+      fetchActivities();
+
+      // Reset fields
+      if (typeof createToDos === 'function') createToDos('');
+      if (typeof relatedTo === 'function') relatedTo('');
+      if (typeof assignTo === 'function') assignTo('');
+      if (typeof dueDate === 'function') dueDate('');
+    } else {
+      const errorText = await response.text();
+      console.error('Error creating to-do:', errorText);
+
+      Liferay.Util.openToast({
+        message: 'Failed to submit activity.',
+        type: 'danger',
+      });
     }
-  };
+  } catch (error) {
+    console.error('Error posting data:', error);
+    Liferay.Util.openToast({
+      message: 'An error occurred while posting data.',
+      type: 'danger',
+    });
+  }
+};
+
 
 
 
