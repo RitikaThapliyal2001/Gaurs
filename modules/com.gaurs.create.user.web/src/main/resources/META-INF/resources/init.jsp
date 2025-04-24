@@ -9,6 +9,26 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 
 <liferay-theme:defineObjects />
 
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css">
+
+<!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<!-- jQuery (load first) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap Bundle (includes Popper, required for modal) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
+
+<!-- Select2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <portlet:defineObjects />
 <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true" style="display: none;">
 	<div class="modal-dialog modal-lg">
@@ -49,14 +69,11 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 							<div class="form-group">
 								<label for="edit-role">Role</label>
 								<div class="select-wrapper">
-									<select class="form-control select2"
-										id="edit-role" name="edit-role" required>
-										<option selected disabled>Select Role</option>
-										<!-- <option value="Admin">Admin</option>
-										<option value="Manager">Manager</option>
-										<option value="User">User</option>
-										<option value="Guest">Guest</option> -->
+									<div class="select-wrapper">
+									<select class="form-control select2" multiple="multiple"
+									 id="edit-role" name="edit-role" required>
 									</select> 
+						</div>
 									<span id="edit-role-validation" class="hide error-text">Role cannot be empty</span>
 								</div>
 							</div>
@@ -64,11 +81,16 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 						<div class="col-md-4">
 							<div class="form-group">
 							<label for="edit-department">Department</label>
-							<input type="text" class="form-control" placeholder="Department" id="edit-department" name="edit-department" required>
+							<div class="select-wrapper">
+							<select class="form-control select2"
+								id="edit-department" name="edit-department" required>
+								<option selected disabled>Select Department</option>
+							</select> 
+						</div>
 							<span id="edit-department-validation" class="hide error-text">Department cannot be empty</span>
 							</div>
 						</div>
-						<div class="col-md-4">
+						<!-- <div class="col-md-4">
 			             	<div class="form-group"><label for="edit-consultant">Type of Consultant</label>
 				            	<div class="edit-consultant-box select-wrapper">
 					              	<select class="form-control select2" id="edit-consultant" name="edit-consultant" required="">
@@ -79,7 +101,7 @@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 									<span id="edit-consultant-validation" class="hide error-text">Type of consultant cannot be empty</span>
 				              	</div> 
 			               </div>
-			            </div>
+			            </div> -->
 						<input type="hidden" id="original-role-val" name="original-role-val" />
 						<input type="hidden" id="original-email-val" name="original-email-val" />
 						<div class="col-md-6">

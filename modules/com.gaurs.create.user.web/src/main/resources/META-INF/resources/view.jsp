@@ -3,13 +3,10 @@
 <portlet:resourceURL var="challengeVerificationUrl" id="/challenge/verification/url"></portlet:resourceURL>
 <portlet:resourceURL var="userDataInfo" id="/user/Data/Info"></portlet:resourceURL>
 <portlet:resourceURL var="fetchingLiferayRole" id="/fetching/liferay/role"></portlet:resourceURL>
+<portlet:resourceURL var="fetchingDepartments" id="/fetching/departments"></portlet:resourceURL>
 <portlet:resourceURL var="gettingUserList" id="/getting/user/list"></portlet:resourceURL>
 <portlet:resourceURL var="editUserDetails" id="/edit/user/details"></portlet:resourceURL>
 <portlet:resourceURL var="deleteUser" id="/delete/user"></portlet:resourceURL>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-<!-- DataTables CSS -->
-<link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css">
 
 <section class="user-management">
 	<div class="form-content">
@@ -41,37 +38,28 @@
 						<label for="role">Role</label> 
 						<div class="select-wrapper">
 							<select class="form-control select2"
-								id="role" name="role" required>
-								<option selected disabled>Select Role</option>
-								<option value="Admin">Admin</option>
-								<option value="Manager">Manager</option>
-								<option value="User">User</option>
-								<option value="Guest">Guest</option>
+							multiple="multiple"  id="role" name="role" required>
 							</select> 
 						</div>
-						<span id="role-validation" class="hide error-text">Please select a role</span>
+						<!-- <span id="role-validation" class="hide error-text">Please select a role</span> -->
 					</div>
 				</div>
 				<div class="col-md-4">
 					<div class="form-group">
 						<label for="product-name">Department</label>
+						<div class="select-wrapper">
+							<select class="form-control select2"
+								id="department" name="department" required>
+								<option selected disabled>Select Department</option>
+							</select> 
+						</div>
+					<span id="department-validation" class="hide error-text">Please enter your department</span>
+						<!-- <label for="product-name">Department</label>
 						<input type="text" class="form-control" placeholder="Department" id="department" name="department"
-							required>
-						<span id="department-validation" class="hide error-text">Please enter your department</span>
+							required> -->
+						
 					</div>
 				</div>
-				<div class="col-md-4">
-		             <div class="form-group pr-0"><label for="consultant">Type of Consultant</label>
-			              <div class="consultant-box select-wrapper">
-			              	<select class="form-control select2" id="consultant" name="consultant" required="">
-								<option selected disabled>Select Consultant</option>
-								<option value="Internal Consultant">Internal Consultant</option>
-								<option value="External Consultant">External Consultant</option>
-							</select>  
-							<span id="consultant-validation" class="hide error-text">Please enter the type of consultant</span>
-			              </div> 
-	             	</div>
-	            </div>
 				<div class="col-md-4">
 					<div class="form-group">
 						<label for="password">Password</label> 
@@ -96,7 +84,7 @@
 						<span id="confirm-password-validation" class="hide error-text">Passwords do not match</span>
 					</div>
 				</div>
-				<div class="col-md-4"></div>
+				<!-- <div class="col-md-4"></div> -->
 				<div class="col-md-4">
 					<div class="form-group pr-0">
 						<label for="captchaImage">Captcha</label>
@@ -158,6 +146,7 @@ var deleteRowReference = null;
 $(document).ready(function() {
 	settingCaptcha();
 	fetchingRole("");
+	fetchingDepartments("");
 	new DataTable('#user-list-table', {
 	        columnDefs: [
 	            {
@@ -233,14 +222,19 @@ function validatingCaptcha() {
 	});
 }
 function addingUser() {
+	debugger;
 	firstName = $("#first-name").val();
 	lastName = $("#last-name").val();
 	email = $("#email").val();
-	role = $("#role").val();
 	password = $("#password").val();
 	confirmPassword = $("#confirm-password").val();
 	department = $("#department").val();
-	consultant = $("#consultant").val();
+	  var subCategory = $("#role").select2('data');
+	  var selectedSubCategories = [];
+	  $(subCategory).each(function(i){
+		  selectedSubCategories.push(subCategory[i].text);
+	  });
+	  var subCategoryValues=selectedSubCategories.toString();
 	$.ajax({
 		type : "POST",
 		url : "${userDataInfo}",
@@ -248,14 +242,14 @@ function addingUser() {
 			"<portlet:namespace/>firstName" : firstName,
 			"<portlet:namespace/>lastName" : lastName,
 			"<portlet:namespace/>email" : email,
-			"<portlet:namespace/>role" : role,
 			"<portlet:namespace/>password" : password,
 			"<portlet:namespace/>confirmPassword" : confirmPassword,
 			"<portlet:namespace/>department" : department,
-			"<portlet:namespace/>consultant" : consultant,
+			"<portlet:namespace/>roleVal" : subCategoryValues,
 		},
 		async : false,
 		success : function(registrationStatus) {
+			debugger;
 			if (registrationStatus != null) {
 				var response=registrationStatus.response;
 				console.log("Response of User :"+response);
@@ -273,6 +267,8 @@ function addingUser() {
 					$("#department").val("");
 					$("#captcha-solved-text").val("");
 					$("#consultant").val("");
+					$("#role").empty();
+					fetchingRole("");
 				}else if(response=="1"){
 					$("#email-validation").removeClass("hide");
 					$("#email-validation").text("Email ID already exists");
@@ -292,22 +288,56 @@ function fetchingRole(type) {
 		},
 		async : false,
 		success : function(data) {
+			debugger;
 			var response = data.APP_DATA;
-			if(type=="edit"){
+			if (type == "edit") {
 				$("#edit-role").empty();
-				$("#edit-role").append('<option value="" selected>Select Role</option>'); // Add default option
 				$.each(response, function(index, entry) {
-					var option = '<option value="' + entry.roles + '">'
-							+ entry.roles + '</option>';
+					var option = '<option value="' + entry.roles + '">' + entry.roles + '</option>';
 					$("#edit-role").append(option);
 				});
-			}else{
+			} else {
 				$("#role").empty();
-				$("#role").append('<option value="" selected>Select Role</option>'); // Add default option
 				$.each(response, function(index, entry) {
-					var option = '<option value="' + entry.roles + '">'
-							+ entry.roles + '</option>';
+					var option = '<option value="' + entry.roles + '">' + entry.roles + '</option>';
 					$("#role").append(option);
+				});
+			}
+			$('#role').select2({
+				allowClear: true
+			});
+		},
+		error : function(data) {
+			console.error("Error fetching roles", data);
+		},
+	});
+}
+
+function fetchingDepartments(type) {
+	$.ajax({
+		type : "POST",
+		url : "${fetchingDepartments}",
+		data : {
+			"<portlet:namespace/>trigger" : "departmentFetchingInitiated",
+		},
+		async : false,
+		success : function(data) {
+			debugger;
+			var response = data.APP_DATA;
+			if(type=="edit"){
+				$("#edit-department").empty();
+				$.each(response, function(index, entry) {
+					var option = '<option value="' + entry.department + '">'
+							+ entry.department + '</option>';
+					$("#edit-department").append(option);
+				});
+			}else{
+				$("#department").empty();
+				$("#department").append('<option value="" selected>Select Departments</option>'); // Add default option
+				$.each(response, function(index, entry) {
+					var option = '<option value="' + entry.department + '">'
+							+ entry.department + '</option>';
+					$("#department").append(option);
 				});
 			}
 			
@@ -319,6 +349,7 @@ function fetchingRole(type) {
 }
 submit = true;
 function fieldValidation() {
+	debugger;
 	submit = true;
 	firstName = $("#first-name").val();
 	if (!firstName) {
@@ -350,15 +381,7 @@ function fieldValidation() {
 	} else {
 		$("#department-validation").addClass("hide");
 	}
-	
-	consultant = $("#consultant").val();
-	if (!consultant) {
-		$("#consultant-validation").removeClass("hide")
-		submit = false;
-	} else {
-		$("#consultant-validation").addClass("hide");
-	}
-	
+		
 	email = $("#email").val();
 	if (!email) {
 		$("#email-validation").removeClass("hide");
@@ -406,14 +429,19 @@ function gettingUserList() {
 		    var reversedArray = response.reverse();
 
 		    $.each(reversedArray, function (index, user) {
-		        var roles = "";
-		        if (Array.isArray(user.role)) {
-		            roles = user.role.map(function (r) {
-		                return r.name;
-		            }).join(", ");
-		        }
-
+		    	debugger;
+		    	let roles = "";
+		    	if (Array.isArray(user.role)) {
+		    	  roles = user.role
+		    	    .filter(r => r.name !== "User")
+		    	    .map(r => r.name)
+		    	    .join(", ");
+		    	}
 		        // Add row to DataTable
+		        if (roles.includes("Site Content Reviewer")) {
+				  roles = roles.replace("Site Content Reviewer", "Gaur User");
+				}
+
 		        var rowNode = table.row.add([
 		            counter,
 		            user.name,
@@ -440,6 +468,7 @@ function gettingUserList() {
 }
 async function editRow(button, userId) {
 	fetchingRole("edit");
+	fetchingDepartments("edit");
     var row = $(button).closest("tr");
     var fullName = row.find("td:eq(1)").text().trim();
     var firstName = fullName.split(" ")[0];
@@ -454,7 +483,7 @@ async function editRow(button, userId) {
     $("#original-email-val").val(email);
     $('#edit-user-id').val(userId);
     $('#edit-email').val(email);
-    $('#edit-department').val(department);
+    $('#edit-department').val(department); 
     $('#edit-consultant').val(consultant);
     //$('#edit-role').val(role);
     $('#edit-password').val('');
@@ -462,7 +491,11 @@ async function editRow(button, userId) {
     $('#editUserModal').modal('show');
     var roleArray = role.split(',').map(item => item.trim());
     $('#edit-role').val(roleArray).trigger('change');
-
+    $('#editUserModal').on('shown.bs.modal', function () {
+        $('#edit-role').select2({
+            dropdownParent: $('#editUserModal')
+        });
+    });
 }
 function editUser(){
 		submitEdit = true;
