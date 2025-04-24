@@ -246,6 +246,8 @@
 	.fc .fc-toolbar{
 		margin-top: 10px!important;
 	}
+	 .fc-daygrid-event .fc-event-time {
+    display: none !important;
 </style>
 
 
@@ -797,12 +799,58 @@
     });
 
 
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
+        const currentUserName = Liferay.ThemeDisplay.getUserName(); // Get current user name
+
         var calendarEl = document.getElementById('calendar');
         var calendar = new FullCalendar.Calendar(calendarEl, {
-          initialView: 'dayGridMonth'
+          initialView: 'dayGridMonth',
+
+          events: function (info, successCallback, failureCallback) {
+            const start = info.startStr;
+            const end = info.endStr;
+
+
+            fetch("https://gaurs.giksindia.com/o/c/projecttodoses/", {
+              method: "GET",
+              headers: {
+                Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@123"),
+                "Content-Type": "application/json",
+                Accept: "application/json"
+              }
+            })
+              .then(response => response.json())
+              .then(data => {
+
+                const filteredEvents = data.items
+                  .filter(event =>
+                    event.assignTo?.toLowerCase().trim() === currentUserName.toLowerCase().trim()
+                  )
+                  .map(event => ({
+                    id: event.id,
+                    title: event.createToDos.replace(/\n/g, ' '), // Replace newlines with a space
+                    start: event.dateCreated,
+                    end: event.dueDate
+                  }));
+
+
+                if (filteredEvents.length === 0) {
+                  console.log("No events found for this user.");
+                }
+
+                successCallback(filteredEvents);
+              })
+              .catch(error => {
+                failureCallback(error);
+              });
+          },
+
+          eventDidMount: function (info) {
+            // Show full title on hover as a tooltip
+            info.el.setAttribute('title', info.event.title);
+          }
         });
+
         calendar.render();
       });
-
 </script>

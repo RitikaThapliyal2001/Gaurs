@@ -119,7 +119,7 @@ const UserAccounts = () => {
           : "N/A",
       sortable: true,
     },
-	{
+    {
 	  name: "Role",
 	  cell: (row) => {
 	    const roles = row.role
@@ -127,7 +127,7 @@ const UserAccounts = () => {
 	      .map((r) => r.trim())
 	      .filter((r) => r !== "Site Content Reviewer");
 	
-	    return roles?.join(", ") || "";
+	    return roles?.length > 0 ? roles.join(", ") : "Gaur User";
 	  },
 	  sortable: false,
 	},
