@@ -8,7 +8,7 @@ export default function Activity() {
     const [activities, setActivities] = useState([]);
     const [loading, setLoading] = useState(false);
     const [comment, setComment] = useState('');
-     const [informConsultant, setInformConsultant] = useState(false);
+    const [informConsultant, setInformConsultant] = useState(false);
     const [file, setFile] = useState([]);
     const [showDocument, setShowDocument] = useState(null);
     const [fileCount, setFileCount] = useState(0);
@@ -40,26 +40,26 @@ export default function Activity() {
         const selectedFile = e.target.files[0]; // only one file
         console.log("Selected File:", selectedFile);
         if (selectedFile) {
-          setFile(selectedFile);
-          console.log("Inside file submit - File name:", selectedFile.name);
-          setFileCount(1);
+            setFile(selectedFile);
+            console.log("Inside file submit - File name:", selectedFile.name);
+            setFileCount(1);
         } else {
-          setFile(null);
-          setFileCount(0);
+            setFile(null);
+            setFileCount(0);
         }
-      };
+    };
     const handleSubmit = async () => {
         console.log("inside handle submit with values - Comment- " + comment + " Inform consultant - " + informConsultant + " and file " + file);
         try {
             let response;
             if (file) {
                 console.log("Inside file submit - File name:", file.name);
-            
+
                 const formdata = new FormData();
                 formdata.append("file", file);
                 formdata.append("title", file.name); // required
                 formdata.append("fileName", file.name); // optional
-            
+
                 const requestOptions = {
                     method: "POST",
                     headers: {
@@ -69,44 +69,45 @@ export default function Activity() {
                     credentials: "include",
                     redirect: "follow"
                 };
-            
+
                 response = await fetch("https://gaurs.giksindia.com/o/headless-delivery/v1.0/document-folders/96351/documents", requestOptions);
             }
-                const result = await response.json();
-                console.log("Response of API:", result.id);
-                 if(result!=null&&result.id>0){
-                    let fileEntryId=result.id;
-                    const raw = JSON.stringify({
-                        "activityFile": fileEntryId,
-                        "comment": comment,
-                        "informConsultant": informConsultant,
-                      });
-                 }else{
-                    const raw = JSON.stringify({
-                        "comment": comment,
-                        "informConsultant": informConsultant,
-                      });
-                 }
-                
-                 response = await fetch("https://gaurs.giksindia.com/o/c/projectactivities/", {
-                    method: 'POST',
-                    headers: {
-                      'Authorization': 'Basic ' + btoa('admin@gaurs.giksindia.com:Giks@123'),
-                      'Content-Type': 'application/json',
-                    },
-                    body: raw,
-                  });
-                  if(response.status==200){
-                    Liferay.Util.openToast({
-                        message: 'Activity submitted successfully.',
-                        type: 'success',
-                    });
-                  }
-                
-            
+            const result = await response.json();
+            console.log("Response of API:", result.id);
+            let raw;
+            if (result != null && result.id > 0) {
+                let fileEntryId = result.id;
+                raw = JSON.stringify({
+                    "activityFile": fileEntryId,
+                    "comment": comment,
+                    "informConsultant": informConsultant,
+                });
+            } else {
+                raw = JSON.stringify({
+                    "comment": comment,
+                    "informConsultant": informConsultant,
+                });
+            }
+
+            response = await fetch("https://gaurs.giksindia.com/o/c/projectactivities/", {
+                method: 'POST',
+                headers: {
+                    "x-csrf-token": Liferay.authToken,
+                    'Content-Type': 'application/json',
+                },
+                body: raw,
+            });
+            if (response.status == 200) {
+                Liferay.Util.openToast({
+                    message: 'Activity submitted successfully.',
+                    type: 'success',
+                });
+            }
+
+
             fetchActivities();
             setComment('');
-            setInformConsultant(false);
+            setInformConsultant("");
             setFile(null);
             setFileCount(0);
         } catch (err) {
@@ -118,86 +119,6 @@ export default function Activity() {
         }
     };
 
-
-    // const handlePreviewDocument = (doc) => {
-    //     setShowDocument(doc);
-    // };
-    // const isPreviewable = (fileName) => {
-    //     const previewableExtensions = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'];
-    //     const ext = fileName?.split('.').pop()?.toLowerCase();
-    //     return previewableExtensions.includes(ext);
-    // };
-    // DT Initializtion
-    // const columns = [
-    //     {
-    //         name: 'S. No',
-    //         selector: (row, index) => index + 1,
-    //         sortable: true,
-    //     },
-    //     {
-    //         name: 'Comment',
-    //         selector: row => row.comment || '-',
-    //         sortable: true,
-    //     },
-    //     {
-    //         name: 'Consultant Informed',
-    //         selector: row => (row.informConsultant ? 'Yes' : 'No'),
-    //         sortable: true,
-    //     },
-    //     {
-    //         name: 'File Preview',
-    //         cell: row => {
-    //             const previewUrl = row.file?.link?.href
-    //                 ? `https://gaurs.giksindia.com${row.file.link.href.replace('&download=true', '')}`
-    //                 : null;
-
-    //             return previewUrl ? (
-    //                 <a href={previewUrl} target="_blank" rel="noopener noreferrer">
-    //                     {row.file.name}
-    //                 </a>
-    //             ) : '-';
-    //         },
-    //     },
-    //     {
-    //         name: 'Creator Name',
-    //         selector: row => row.creator?.name || '-',
-    //         sortable: true,
-    //     },
-    //     {
-    //         name: 'Created Date',
-    //         selector: row => new Date(row.dateCreated).toLocaleDateString(),
-    //         sortable: true,
-    //     },
-    //     {
-    //         name: 'Created Time',
-    //         selector: row => new Date(row.dateCreated).toLocaleTimeString([], {
-    //             hour: '2-digit',
-    //             minute: '2-digit',
-    //         }),
-    //         sortable: true,
-    //     },
-    // {
-    //     name: 'Action',
-    //     style: {
-    //         flexGrow: '1',
-    //     },
-    //     cell: (row) => (
-    //         <div style={{ display: 'flex' }}>
-    //             <button
-    //                 type="button"
-    //                 className="view-here"
-    //                 onClick={() => handlePreviewDocument(row)}
-    //                 data-bs-toggle="modal"
-    //                 data-bs-target="#documentModal">
-    //                 Preview Document
-    //             </button>
-    //         </div>
-    //         ),
-    //     ignoreRowClick: true,
-    //     allowOverflow: true,
-    //     button: true,
-    // },
-    // ];
 
     return (
         <div className="activity-review-wrapper">
@@ -212,8 +133,8 @@ export default function Activity() {
                                 <input
                                     type="radio"
                                     name="informConsultant"
-                                    // checked={informConsultant === true}
-                                    onChange={() => setInformConsultant(true)}
+                                    checked={informConsultant === "yes"}
+                                    onChange={(e) => setInformConsultant(e.target.value)}
                                 />
                                 Yes
                             </label>
@@ -221,8 +142,8 @@ export default function Activity() {
                                 <input
                                     type="radio"
                                     name="informConsultant"
-                                    // checked={informConsultant === false}
-                                    onChange={() => setInformConsultant(false)}
+                                    checked={informConsultant === "no"}
+                                    onChange={(e) => setInformConsultant(e.target.value)}
                                 />
                                 No
                             </label>
@@ -246,30 +167,20 @@ export default function Activity() {
                     </button>
                 </div>
             </form>
-
-            {/* <DataTable
-                columns={columns}
-                data={activities}
-                progressPending={loading}
-                pagination
-                highlightOnHover
-                striped
-                className="mt-4"
-            /> */}
-            <div className={`activityFormWrapper mt-3`}>
+            <div className={`activityFormWrapper mt-3 scroll`}>
                 {activities.length === 0 ? (
                     <p>No activities available.</p>
                 ) : (
                     activities.map((activity, index) => (
                         <div key={index} className="documentReviewWrapper">
                             <h6>{activity.creator?.name || "Creator name"}</h6>
-                            <p class="mb-2">{activity.comment || "N/A"}</p>
+                            <p class="mb-2">{activity.comment ? activity.comment.replace(/<[^>]*>/g, '') : "N/A"}</p>
                             <div className="d-flex flex-wrap gap-4 mb-2">
                                 <div className="documentWrapper">
                                     <p className="mb-0">Added Attachment</p>
                                     <h2 className="mb-1">
                                         {activity.activityFile?.link?.href ? (
-                                            <a href={`https://gaurs.giksindia.com${activity.activityFile.link.href.replace('&download=true', '')}`}>
+                                            <a href={`https://gaurs.giksindia.com${activity.activityFile.link.href.replace('&download=true', '')}`} target='_blank'>
                                                 {activity.activityFile.name || "No attachment"}
                                             </a>
                                         ) : (
@@ -282,13 +193,27 @@ export default function Activity() {
                                 <span className="timestamp">
                                     <CalendarIcon color="#898989" />
                                     <span>
-                                        {activity.dateCreated || "N/A"}
+                                        {/* {activity.dateCreated || "N/A"} */}
+                                        {activity.dateCreated
+                                            ? new Date(activity.dateCreated).toLocaleDateString('en-US', {
+                                                month: 'numeric',
+                                                day: 'numeric',
+                                                year: '2-digit',
+                                            })
+                                            : "N/A"}
                                     </span>
                                 </span>
                                 <span className="timestamp">
                                     <CalendarIcon color="#898989" />
                                     <span>
-                                        {activity.dateCreated || "N/A"}
+                                        {/* {activity.dateCreated || "N/A"} */}
+                                        {activity.dateCreated
+                                            ? new Date(activity.dateCreated).toLocaleTimeString('en-US', {
+                                                hour: 'numeric',
+                                                minute: '2-digit',
+                                                hour12: true,
+                                            })
+                                            : "N/A"}
                                     </span>
                                 </span>
                             </div>

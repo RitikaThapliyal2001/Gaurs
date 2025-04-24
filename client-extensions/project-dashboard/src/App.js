@@ -169,15 +169,10 @@ const postData = async () => {
         message: 'Activity submitted successfully.',
         type: 'success',
       });
-
-      // Refresh activity list
-      fetchActivities();
-
-      // Reset fields
-      if (typeof createToDos === 'function') createToDos('');
-      if (typeof relatedTo === 'function') relatedTo('');
-      if (typeof assignTo === 'function') assignTo('');
-      if (typeof dueDate === 'function') dueDate('');
+      value = '';
+      dateValue = '';
+      selectedDepartment = '';
+      selectedUser = '';
     } else {
       const errorText = await response.text();
       console.error('Error creating to-do:', errorText);
@@ -736,11 +731,16 @@ onChange={(e) => setSelectedDepartment(e.target.value)} // Set selected departme
 
                 </div>
                 </div>
-                <div class="d-flex flex-column" style={{width: '45%'}}>
-                  <label>Please Select the due Date</label>
-                  {/* <DatePicker value={dateValue} onChange={setDateValue} range dateSeparator=' to '/> */}
-                  <DatePicker placeholder='Please select' onChange={setDateValue} range dateSeparator=' to '/>
-                </div>
+        <div class="d-flex flex-column" style={{ width: '45%' }}>
+                    <label>Please Select the due Date</label>
+                    {/* Single Date Picker */}
+                    <DatePicker
+                      placeholder="Please select"
+                      selected={dateValue}  // Bind the selected date
+                      onChange={setDateValue}  // Handle the date change
+                      dateFormat="yyyy-MM-dd"  // Optional: Format the date if needed
+                    />
+                  </div>
                 <div className='submit-btn-box'>
                     <button type="button" className="commonButton btn mt-3 submit-btn" onClick={postData}>Submit </button>
                 </div>
