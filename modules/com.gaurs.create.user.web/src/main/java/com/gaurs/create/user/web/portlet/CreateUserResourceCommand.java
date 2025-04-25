@@ -71,6 +71,7 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 		 */
 		   List<Long> roleIdList = new ArrayList<>();
 	        try {
+	        	Role commonRole = null;
 	            String[] roles = roleVal.split(",");
 	            for (String roleName : roles) {
 	                Role role1;
@@ -78,12 +79,20 @@ public class CreateUserResourceCommand implements MVCResourceCommand {
 	                	System.out.println("Manager");
 	                	 role1 = RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), "Project Manager");
 	                }else if ("Gaur Employee".equals(roleName)) {
+	                	 try {
+	                		 commonRole = RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), "Gaur Employee");
+	                		 roleIdList.add(commonRole.getRoleId());
+	     				} catch (Exception e) {
+	     				}
 	                    role1 = RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), RoleConstants.SITE_CONTENT_REVIEWER);
 	                } else {
 	                    role1 = RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), roleName.trim());
 	                }
 	                roleIdList.add(role1.getRoleId());
 	            }
+	            //For Granting Permission
+	           
+	            
 	        } catch (PortalException e) {
 	            _log.error("Failed to fetch roles", e);
 	        }

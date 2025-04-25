@@ -211,7 +211,7 @@ import 'react-data-table-component-extensions/dist/index.css';
 	      message: 'An error occurred while uploading.',
 	      type: 'danger',
 	    });
-    throw new Error(`Upload failed: ${response.statusText}`);
+    return;
     }
 
     const result = await response.json();
@@ -456,6 +456,7 @@ console.log("-handleSubmitEdit");
 	      message: 'An error occurred while uploading.',
 	      type: 'danger',
 	    });
+      return;
     }
   } catch (error) {
     console.error('Upload error:', error);
