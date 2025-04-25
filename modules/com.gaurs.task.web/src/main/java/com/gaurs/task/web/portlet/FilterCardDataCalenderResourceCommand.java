@@ -5,7 +5,9 @@ import com.gaurs.task.web.constants.ComGaursTaskWebPortletKeys;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
+import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.WebKeys;
@@ -15,6 +17,7 @@ import java.io.PrintWriter;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -47,6 +50,7 @@ public class FilterCardDataCalenderResourceCommand implements MVCResourceCommand
 	        String startDateStr = ParamUtil.getString(resourceRequest, "startDate", "");
 	        String endDateStr = ParamUtil.getString(resourceRequest, "endDate", "");
 	        String assignedTo = themeDisplay.getUser().getFullName();
+	        long userId = themeDisplay.getUser().getUserId();
 
 	        Date startDate = parseDate(startDateStr);
 	        Date endDate = parseDate(endDateStr);
@@ -55,7 +59,7 @@ public class FilterCardDataCalenderResourceCommand implements MVCResourceCommand
 	        JSONArray allTickets = commonUtilService.getApi(resourceRequest, commonUtilService.constantsUtil("projectToDoUser"));
 	        
 	        // Filter tickets based on assignedTo
-		    JSONArray filterTicketsByAssigned = filterTicketsByAssignedTo(allTickets, assignedTo);
+		    JSONArray filterTicketsByAssigned = filterTicketsByAssignedTo(allTickets, assignedTo,userId);
 
 	        // Filter tickets based on date range
 	        JSONArray filteredTickets = filterTicketsByDate(filterTicketsByAssigned, startDate, endDate);
@@ -137,22 +141,36 @@ public class FilterCardDataCalenderResourceCommand implements MVCResourceCommand
 
 	 
 		// Method to filter tickets based on assignedTo
-		private JSONArray filterTicketsByAssignedTo(JSONArray allTickets, String assignedTo) {
-		    JSONArray filteredTickets = JSONFactoryUtil.createJSONArray();
+	    private JSONArray filterTicketsByAssignedTo(JSONArray allTickets, String assignedTo, long userId) {
+	        JSONArray filteredTickets = JSONFactoryUtil.createJSONArray();
 
-		    for (int i = 0; i < allTickets.length(); i++) {
-		        JSONObject ticket = allTickets.getJSONObject(i);
-		        String ticketAssignedTo = ticket.getString("assignTo", ""); 
-		        String ticketStatus = ticket.getString("toDoStatus", "");   
+	        // Check if user has "Gaur Admin" role
+	        boolean isGaurAdmin = false;
+	        List<Role> userRoles = RoleLocalServiceUtil.getUserRoles(userId);
+	        for (Role role : userRoles) {
+	            if ("Gaur Admin".equalsIgnoreCase(role.getName())) {
+	                isGaurAdmin = true;
+	                break;
+	            }
+	        }
 
-		        // Condition: Match assignedTo & Exclude Resolved Tickets
-		        if (assignedTo.equals(ticketAssignedTo) && !ticketStatus.equalsIgnoreCase("Resolved")) {
-		            filteredTickets.put(ticket);
-		        }
-		    }
+	        for (int i = 0; i < allTickets.length(); i++) {
+	            JSONObject ticket = allTickets.getJSONObject(i);
+	            String ticketAssignedTo = ticket.getString("assignTo", ""); 
+	            String ticketStatus = ticket.getString("toDoStatus", "");
 
-		    return filteredTickets;
-		}
+	            // If Gaur Admin, include all tickets
+	            if (isGaurAdmin) {
+	                filteredTickets.put(ticket);
+	            } 
+	            // Else include only if assigned and not Resolved
+	            else if (assignedTo.equals(ticketAssignedTo) && !ticketStatus.equalsIgnoreCase("Resolved")) {
+	                filteredTickets.put(ticket);
+	            }
+	        }
+
+	        return filteredTickets;
+	    }
 
 			
 	    @Reference

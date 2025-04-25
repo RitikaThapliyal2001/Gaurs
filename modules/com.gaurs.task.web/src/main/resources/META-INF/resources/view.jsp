@@ -15,7 +15,7 @@
                </div>
                <div class="col-md-2">
                    <div class="form-group">
-                       <label for="statusFilter">Ticket Status</label>
+                       <label for="statusFilter">Task Status</label>
                        <div class="select-wrapper">
                            <select id="statusFilter" class="form-control" onchange="searchTask();"></select>
                        </div>

@@ -17,11 +17,12 @@ $(document).ready(function () {
     
     function fetchToDoDataInCard() {
     	debugger;
-        const currentUserName = Liferay.ThemeDisplay.getUserName();
-
         $.ajax({
             type: "POST",
             url: "${ToDoDataGettingUrl}",
+            data: {
+                "<portlet:namespace/>page": currentPage,
+            },
             success: function (response) {
             	debugger;
             	var parsedData = response.data || [];
@@ -286,16 +287,16 @@ $(document).ready(function () {
              },
              success: function (response) {
              	debugger;
-             	var parsedData = response.data || [];
+             	  var parsedData = JSON.parse(response);
              	
              	  console.log(parsedData);
 
                  $("#dataTable").empty();
                  let startEntry = (currentPage1 - 1) * 5 + 1; // Assuming 5 entries per page
-                 let endEntry = startEntry + parsedData.length - 1;
-                 let totalEntries = response.totalCount || 0;
+                 let endEntry = startEntry + parsedData.jsonAray.length - 1;
+                 let totalEntries = parsedData.totalCount || 0;
 
-                 if (parsedData.length === 0) {
+                 if (parsedData.jsonAray.length === 0) {
                 	 startEntry=0;
                      // No data found case
                  	$("#dataTable").append(`<div class="recent-ticket-list text-center">
@@ -309,7 +310,7 @@ $(document).ready(function () {
                          </div>`); 
                  } else {
 
-                 	$.each(parsedData, function (index, entry) {
+                 	$.each(parsedData.jsonAray, function (index, entry) {
                  	    var onlyDate = "Not Available";
                  	    var createDate = "Not Available"; 
                  	    if (entry.dueDate) {
@@ -380,7 +381,7 @@ $(document).ready(function () {
 
 
                  }
-                 totalPages1 = response.totalPages || 0;  // Set the total pages from the backend
+                 totalPages1 = parsedData.totalPages || 0;  // Set the total pages from the backend
 
                  $("#entryCount").empty();
                  $("#entryCount").html("<p>Showing " + startEntry + " to " + endEntry + " of " + totalEntries + " entries</p>");
@@ -444,11 +445,13 @@ $(document).ready(function () {
      let totalPages2 = 1;
      
      $(document).on("change", "#status", function () {
+    	 debugger;
     	    currentPage2 = 1;
     	    filterTaskCalenderGetting();
     	});
 
      function filterTaskCalenderGetting() {
+    	 debugger;
             let dateRange = $("#status").val(); // Get selected date range
     	    let startDate = "";
     	    let endDate = "";
@@ -485,16 +488,16 @@ $(document).ready(function () {
              },
              success: function (response) {
               	debugger;
-              	var parsedData = response.data || [];
+                var parsedData = JSON.parse(response);
               	
               	  console.log(parsedData);
 
                   $("#dataTable").empty();
                   let startEntry = (currentPage2 - 1) * 5 + 1; // Assuming 5 entries per page
-                  let endEntry = startEntry + parsedData.length - 1;
-                  let totalEntries = response.totalCount || 0;
+                  let endEntry = startEntry +  parsedData.jsonAray.length - 1;
+                  let totalEntries = parsedData.totalEntries || 0;
 
-                  if (parsedData.length === 0) {
+                  if (parsedData.jsonAray.length === 0) {
                  	 startEntry=0;
                       // No data found case
                   	$("#dataTable").append(`<div class="recent-ticket-list text-center">
@@ -508,7 +511,7 @@ $(document).ready(function () {
                           </div>`); 
                   } else {
 
-                  	$.each(parsedData, function (index, entry) {
+                  	$.each(parsedData.jsonAray, function (index, entry) {
                   	    var onlyDate = "Not Available";
                   	    var createDate = "Not Available"; 
                   	    if (entry.dueDate) {
@@ -579,7 +582,7 @@ $(document).ready(function () {
 
 
                   }
-                  totalPages2 = response.totalPages || 0;  // Set the total pages from the backend
+                  totalPages2 = parsedData.totalPages || 0;  // Set the total pages from the backend
 
                   $("#entryCount").empty();
                   $("#entryCount").html("<p>Showing " + startEntry + " to " + endEntry + " of " + totalEntries + " entries</p>");
