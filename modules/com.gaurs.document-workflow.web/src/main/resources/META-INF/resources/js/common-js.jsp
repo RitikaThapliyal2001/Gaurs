@@ -140,9 +140,12 @@ function fetchUploadedFiles() {
 var deleteRowReference = null;
 var deleteId = null;
 
+var approveRowReference = null;
+var approveId = null;
+
 
 $(document).on("click", ".hidePopup", function () {
-    $("#editModal").modal("hide");
+    $("#approveModal").modal("hide");
     $("#deleteModal").modal("hide");
 });
 
@@ -204,11 +207,8 @@ function fetchUploadedPendingFiles() {
 
                 	    var actions = 
                 	        '<div class="dt-actions">' +
-                	            '<button class="dt-action-btn edit" title="Approve" onclick="updateDocumentStatus(' + file.fileEntryId + ', \'approve\')">' +
-                	                '<i class="fas fa-check"></i>' +
-                	            '</button>' +
+                	            '<button class="dt-action-btn edit" title="Approve" style="margin-left: 8px;" onclick="approveRow(this, ' + file.fileEntryId+ ')"><i class="fas fa-check"></i></button>' +
                 	            '<button class="dt-action-btn delete" title="Reject" style="margin-left: 8px;" onclick="deleteRow(this, ' + file.fileEntryId+ ')"><i class="fas fa-times"></i></button>' +
-                	          
                 	        '</div>';
 
 
@@ -239,11 +239,21 @@ function deleteRow(button, id) {
    /*  showModal('deleteModal'); */
     $('#deleteModal').modal('show');
 }
+function approveRow(button, id) {
+	approveId = id;
+	approveRowReference = $(button).closest("tr");
+   /*  showModal('deleteModal'); */
+    $('#approveModal').modal('show');
+}
 
 
 $(document).on("click", "#confirmDeleteButton", function () {
     if (deleteId === null || deleteRowReference === null) return;
     updateDocumentStatus(deleteId,"reject");
+});
+$(document).on("click", "#confirmApproveButton", function () {
+    if (approveId === null || approveRowReference === null) return;
+    updateDocumentStatus(approveId,"approve");
 });
 
 	

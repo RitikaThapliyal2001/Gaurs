@@ -16,6 +16,7 @@ import java.io.PrintWriter;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -209,7 +210,13 @@ public class FilterDashboardCalenderBasedResourceCommand implements MVCResourceC
 
         try {
             start = sdf.parse(startDate);
-            end = sdf.parse(endDate);
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(sdf.parse(endDate));
+            cal.set(Calendar.HOUR_OF_DAY, 23);
+            cal.set(Calendar.MINUTE, 59);
+            cal.set(Calendar.SECOND, 59);
+            cal.set(Calendar.MILLISECOND, 999);
+            end = cal.getTime();
         } catch (ParseException e) {
             e.printStackTrace();
             return 0; // Return 0 if date parsing fails

@@ -94,4 +94,35 @@
 		</div>
 	</div>
 </div>
+
+		<!-- Approve modal -->
+<div class="modal fade" id="approveModal" tabindex="-1" aria-labelledby="approveUserModalLabel" aria-hidden="true" style="display: none;">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<img src="<%=themeDisplay.getCompanyLogo() %>" alt="Logo" height="48" width="120">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+			<div class="modal-body">
+				<div class="form-content">
+					<div class="row">
+						<div class="col-md-12">
+							 <h3>Confirm approval</h3>
+						</div>
+						<div class="col-md-12">
+							 <p>Are you sure you want to approve this document?</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn close-btn hidePopup" data-bs-dismiss="modal">Cancel</button>
+				<button type="button" class="btn update-btn hidePopup" id="confirmApproveButton">Approve</button>
+			</div>
+		</div>
+	</div>
+</div>
 <%}%>
