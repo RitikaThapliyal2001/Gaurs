@@ -222,7 +222,6 @@ function validatingCaptcha() {
 	});
 }
 function addingUser() {
-	debugger;
 	firstName = $("#first-name").val();
 	lastName = $("#last-name").val();
 	email = $("#email").val();
@@ -249,7 +248,6 @@ function addingUser() {
 		},
 		async : false,
 		success : function(registrationStatus) {
-			debugger;
 			if (registrationStatus != null) {
 				var response=registrationStatus.response;
 				console.log("Response of User :"+response);
@@ -288,7 +286,6 @@ function fetchingRole(type) {
 		},
 		async : false,
 		success : function(data) {
-			debugger;
 			var response = data.APP_DATA;
 			if (type == "edit") {
 				$("#edit-role").empty();
@@ -322,7 +319,6 @@ function fetchingDepartments(type) {
 		},
 		async : false,
 		success : function(data) {
-			debugger;
 			var response = data.APP_DATA;
 			if(type=="edit"){
 				$("#edit-department").empty();
@@ -349,7 +345,6 @@ function fetchingDepartments(type) {
 }
 submit = true;
 function fieldValidation() {
-	debugger;
 	submit = true;
 	firstName = $("#first-name").val();
 	if (!firstName) {
@@ -429,7 +424,6 @@ function gettingUserList() {
 		    var reversedArray = response.reverse();
 
 		    $.each(reversedArray, function (index, user) {
-		    	debugger;
 		    	let roles = "";
 		    	if (Array.isArray(user.role)) {
 		    	  roles = user.role
@@ -440,6 +434,9 @@ function gettingUserList() {
 		        // Add row to DataTable
 		        if (roles.includes("Site Content Reviewer")) {
 				  roles = roles.replace("Site Content Reviewer", "Gaur User");
+				}
+		        if (roles.includes("Gaur Employee")) {
+		        	  roles = roles.replace(",Gaur Employee", "").trim();
 				}
 
 		        var rowNode = table.row.add([
@@ -498,6 +495,7 @@ async function editRow(button, userId) {
     });
 }
 function editUser(){
+	debugger;
 		submitEdit = true;
 		userId=$('#edit-user-id').val();
 		editFirstName= $('#edit-first-name').val();
@@ -505,6 +503,12 @@ function editUser(){
 		editEmail= $('#edit-email').val();
 		editDepartment=  $('#edit-department').val();
 		editRole=$('#edit-role').val();
+		var subCategory = $("#edit-role").select2('data');
+		var selectedSubCategories = [];
+		$(subCategory).each(function(i){
+			  selectedSubCategories.push(subCategory[i].text);
+		});
+		var editRole=selectedSubCategories.toString();
 		editConsultant=$('#edit-consultant').val();
 	     editPassword= $('#edit-password').val();
 	     editConfirmPass=$('#edit-confirm-password').val();
@@ -557,13 +561,6 @@ function editUser(){
             	 submitEdit = false;
             }else{
             	$("#edit-role-validation").addClass("hide");
-            }
-            
-            if(!editConsultant){
-            	 $("#edit-consultant-validation").removeClass("hide");
-            	 submitEdit = false;
-            }else{
-            	$("#edit-consultant-validation").addClass("hide");
             }
             
             if(!editEmail){

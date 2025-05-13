@@ -10,6 +10,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.model.role.RoleConstants;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCResourceCommand;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
@@ -17,9 +18,13 @@ import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.portal.kernel.util.Validator;
+import com.liferay.portal.kernel.util.WebKeys;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
@@ -36,6 +41,8 @@ public class EditUserDetailResourceCommand implements MVCResourceCommand {
 	@Override
 	public synchronized boolean serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse)
 			throws PortletException {
+		
+		ThemeDisplay themeDisplay = (ThemeDisplay) resourceRequest.getAttribute(WebKeys.THEME_DISPLAY);
 		boolean sendEmailNotification=false;
 		boolean sendPasswordNotification=false;
 		String userId = ParamUtil.getString(resourceRequest, "userId");
@@ -48,6 +55,7 @@ public class EditUserDetailResourceCommand implements MVCResourceCommand {
 		String originalRole = ParamUtil.getString(resourceRequest, "originalRole");
 		String editConsultant = ParamUtil.getString(resourceRequest, "editConsultant");
 		User updatePassword = null;
+		System.out.println("Hello--------------------------"+newRole);
 		if (Validator.isNotNull(newConfirmPassword)) {
 			try {
 				updatePassword = UserLocalServiceUtil.updatePassword(Long.valueOf(userId), newConfirmPassword,
@@ -104,35 +112,63 @@ public class EditUserDetailResourceCommand implements MVCResourceCommand {
 		 * 
 		 */
 		Role roleOri = null;
-		try {
-			roleOri = RoleLocalServiceUtil.getRole(updatePassword.getCompanyId(), originalRole);
-		} catch (PortalException e) {
-			_log.error(e);
-		}
-
-		if (Validator.isNotNull(roleOri)) {
+		String[] val=originalRole.split(",");
+		for(String ori:val) {
 			try {
-				RoleLocalServiceUtil.deleteUserRole(Long.valueOf(userId), roleOri.getRoleId());
-			} catch (PortalException e) {
-				_log.error(e);
+				roleOri = RoleLocalServiceUtil.getRole(updatePassword.getCompanyId(), ori);
+			}catch (Exception e) {
+			}
+			
+			if (Validator.isNotNull(roleOri)) {
+				try {
+					RoleLocalServiceUtil.deleteUserRole(Long.valueOf(userId), roleOri.getRoleId());
+				} catch (PortalException e) {
+					_log.error(e);
+				}
 			}
 		}
 		/*
 		 * Getting New Role Id For Setting New Role
 		 * 
 		 */
+		List<Long> roleIdList = new ArrayList<>();
 		Role newAssignRole = null;
-		try {
-			newAssignRole = RoleLocalServiceUtil.getRole(updatePassword.getCompanyId(), newRole);
-		} catch (PortalException e) {
-			_log.error(e);
+		String[] newRoles=newRole.split(",");
+		for(String editRoles:newRoles) {
+			  if("Manager".equals(editRoles)) {
+				  try {
+					  newAssignRole = RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), "Project Manager");
+				} catch (PortalException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+				  
+              }else if ("Gaur Employee".equals(editRoles)) {
+            	  try {
+            		  newAssignRole = RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), RoleConstants.SITE_CONTENT_REVIEWER);
+				} catch (PortalException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+            	  
+              } else {
+            	  try {
+            		  newAssignRole = RoleLocalServiceUtil.getRole(themeDisplay.getCompanyId(), editRoles.trim());
+				} catch (PortalException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+              }
+			  roleIdList.add(newAssignRole.getRoleId());
+			}
+		long[] roleIds = null ;
+		if(roleIdList.size()>0) {
+			 roleIds = roleIdList.stream().mapToLong(Long::longValue).toArray();
 		}
-
-		if (Validator.isNotNull(newAssignRole)) {
-			long[] roleId = { newAssignRole.getRoleId() };
-			updatePassword.setRoleIds(roleId);
+		if (Validator.isNotNull(roleIds)) {
+			updatePassword.setRoleIds(roleIds);
 			try {
-				RoleLocalServiceUtil.setUserRoles(Long.valueOf(userId), roleId);
+				RoleLocalServiceUtil.setUserRoles(Long.valueOf(userId), roleIds);
 			} catch (NumberFormatException | PortalException e) {
 				_log.error(e);
 			}

@@ -12,17 +12,38 @@ export default function Activity() {
     const [file, setFile] = useState([]);
     const [showDocument, setShowDocument] = useState(null);
     const [fileCount, setFileCount] = useState(0);
-
+    let url = new URL(window.location.href);
+    let params = new URLSearchParams(url.search);
+    let projectTitle = params.get("projectTitle");
+    let projectCategory = params.get("projectCategory");
     const fetchActivities = async () => {
         setLoading(true);
+        
+        console.log("project----" + projectTitle);
+        console.log("projectCategory----" + projectCategory);
+        const currentUserName = Liferay.ThemeDisplay.getUserName();
+        console.log("currentUserName-----" + currentUserName);
+      
+        
+            const filter = `creator eq '${currentUserName}' and projectName eq '${projectTitle}' and productCategory eq '${projectCategory}'`;
+
+            const encodedFilter = filter;
+            
+            const currentUserNameEncoded = encodeURIComponent(currentUserName);
+            const projectTitleEncoded = encodeURIComponent(projectTitle);
+            const projectCategoryEncoded = encodeURIComponent(projectCategory);
+
+            const url = `https://gaurs.giksindia.com/o/c/projectactivities/?filter=creator eq '${currentUserNameEncoded}' and projectName eq '${projectTitleEncoded}' and productCategory eq '${projectCategoryEncoded}'&pageSize=-1&sort=dateCreated`;
+
+            console.log("Url-----------------"+url);
+
         try {
-            const response = await axios.get('https://gaurs.giksindia.com/o/c/projectactivities/',
-                {
-                    headers: {
-                        Authorization: "Basic " + btoa("admin@gaurs.giksindia.com:Giks@123"),
-                    },
-                }
-            );
+            const response = await axios.get(url, {
+                headers: {
+                    "x-csrf-token": Liferay.authToken,
+                    "Content-Type": "application/json",
+                },
+            });
             console.log('Fetched activities:', response.data); // Add this
             setActivities(response.data.items || []);
         } catch (error) {
@@ -51,7 +72,10 @@ export default function Activity() {
     const handleSubmit = async () => {
         console.log("inside handle submit with values - Comment- " + comment + " Inform consultant - " + informConsultant + " and file " + file);
         try {
+
             let response;
+            let result;
+            let raw;
             if (file) {
                 console.log("Inside file submit - File name:", file.name);
 
@@ -63,7 +87,8 @@ export default function Activity() {
                 const requestOptions = {
                     method: "POST",
                     headers: {
-                        "Authorization": "Basic YWRtaW5AZ2F1cnMuZ2lrc2luZGlhLmNvbTpHaWtzQDEyMw==",
+                        "x-csrf-token": Liferay.authToken,
+                       // 'Content-Type': 'application/json',
                     },
                     body: formdata,
                     credentials: "include",
@@ -71,40 +96,61 @@ export default function Activity() {
                 };
 
                 response = await fetch("https://gaurs.giksindia.com/o/headless-delivery/v1.0/document-folders/96351/documents", requestOptions);
-            }
-            const result = await response.json();
-            console.log("Response of API:", result.id);
-            let raw;
-            if (result != null && result.id > 0) {
-                let fileEntryId = result.id;
-                raw = JSON.stringify({
-                    "activityFile": fileEntryId,
-                    "comment": comment,
-                    "informConsultant": informConsultant,
-                });
+                result = await response.json();
+                if (result && result.id) {
+                    console.log("Response of API:", result.id);
+                }
+
+                if (result != null && response.status == 409) {
+                    Liferay.Util.openToast({
+                        message: 'File Name Already Exist(Please Change Name of File)',
+                        type: 'danger',
+                    });
+                } else if (response.status == 200) {
+                    let jsonRaw = JSON.stringify({
+                        "activityFile": result.id,
+                        "comment": comment,
+                        "informConsultant": informConsultant,
+                        "projectName": projectTitle,
+                        "productCategory": projectCategory,
+                    });
+                    response = await fetch("https://gaurs.giksindia.com/o/c/projectactivities/", {
+                        method: 'POST',
+                        headers: {
+                            "x-csrf-token": Liferay.authToken,
+                            'Content-Type': 'application/json',
+                        },
+                        body: jsonRaw,
+                    });
+                    if (response.status == 200) {
+                        Liferay.Util.openToast({
+                            message: 'Activity submitted successfully.',
+                            type: 'success',
+                        });
+                    }
+                }
             } else {
-                raw = JSON.stringify({
+                let Objraw = JSON.stringify({
                     "comment": comment,
                     "informConsultant": informConsultant,
+                    "projectName": projectTitle,
+                    "productCategory": projectCategory,
                 });
-            }
-
-            response = await fetch("https://gaurs.giksindia.com/o/c/projectactivities/", {
-                method: 'POST',
-                headers: {
-                    "x-csrf-token": Liferay.authToken,
-                    'Content-Type': 'application/json',
-                },
-                body: raw,
-            });
-            if (response.status == 200) {
-                Liferay.Util.openToast({
-                    message: 'Activity submitted successfully.',
-                    type: 'success',
+                response = await fetch("https://gaurs.giksindia.com/o/c/projectactivities/", {
+                    method: 'POST',
+                    headers: {
+                        "x-csrf-token": Liferay.authToken,
+                        'Content-Type': 'application/json',
+                    },
+                    body: Objraw,
                 });
+                if (response.status == 200) {
+                    Liferay.Util.openToast({
+                        message: 'Activity submitted successfully.',
+                        type: 'success',
+                    });
+                }
             }
-
-
             fetchActivities();
             setComment('');
             setInformConsultant("");
@@ -119,7 +165,6 @@ export default function Activity() {
         }
     };
 
-
     return (
         <div className="activity-review-wrapper">
             <h4>Activity / History</h4>
@@ -132,7 +177,7 @@ export default function Activity() {
                             <label>
                                 <input
                                     type="radio"
-                                    name="informConsultant"
+                                    name="informConsultant" value="yes"
                                     checked={informConsultant === "yes"}
                                     onChange={(e) => setInformConsultant(e.target.value)}
                                 />
@@ -141,7 +186,7 @@ export default function Activity() {
                             <label className="ms-3">
                                 <input
                                     type="radio"
-                                    name="informConsultant"
+                                    name="informConsultant" value="no"
                                     checked={informConsultant === "no"}
                                     onChange={(e) => setInformConsultant(e.target.value)}
                                 />
@@ -149,7 +194,7 @@ export default function Activity() {
                             </label>
                         </div>
                     </div>
-                    <div class="enhanced-file-upload ml-4"><h2>Upload File</h2><div class="right"><input type="file" className="enhanced-file-input" id="activityFile" hidden multiple onChange={handleFileUpload} /><label class="custom-upload" for="activityFile"><span><svg class="mr-2" width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13H9C9.55 13 10 12.55 10 12V6.99997H11.59C12.48 6.99997 12.93 5.91997 12.3 5.28997L7.71 0.699971C7.32 0.309971 6.69 0.309971 6.3 0.699971L1.71 5.28997C1.08 5.91997 1.52 6.99997 2.41 6.99997H4V12C4 12.55 4.45 13 5 13ZM1 15H13C13.55 15 14 15.45 14 16C14 16.55 13.55 17 13 17H1C0.45 17 0 16.55 0 16C0 15.45 0.45 15 1 15Z" fill="#333"></path></svg>Upload</span><span class="file-length">{fileCount > 0 ? `${fileCount} file${fileCount > 1 ? 's' : ''} uploaded` : ''}</span></label></div></div>
+                    <div class="enhanced-file-upload ml-4"><h2>Upload File</h2><div class="right"><input type="file" className="enhanced-file-input" id="activityFile" hidden onChange={handleFileUpload} /><label class="custom-upload" for="activityFile"><span><svg class="mr-2" width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13H9C9.55 13 10 12.55 10 12V6.99997H11.59C12.48 6.99997 12.93 5.91997 12.3 5.28997L7.71 0.699971C7.32 0.309971 6.69 0.309971 6.3 0.699971L1.71 5.28997C1.08 5.91997 1.52 6.99997 2.41 6.99997H4V12C4 12.55 4.45 13 5 13ZM1 15H13C13.55 15 14 15.45 14 16C14 16.55 13.55 17 13 17H1C0.45 17 0 16.55 0 16C0 15.45 0.45 15 1 15Z" fill="#333"></path></svg>Upload</span><span class="file-length">{fileCount > 0 ? `${fileCount} file${fileCount > 1 ? 's' : ''} uploaded` : ''}</span></label></div></div>
                 </div>
 
                 {/* <input
