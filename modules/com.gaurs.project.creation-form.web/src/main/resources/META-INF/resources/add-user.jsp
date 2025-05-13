@@ -5,34 +5,40 @@
 	<section class="project-category">
 		<div class="form-content">
 			<div class="container-fluid">
-				<div class="row">
-					<div class="col-md-4">
-						<div class="form-group">
-							<label for="first-name">User Name</label> <input type="text"
-								class="form-control" id="user-name" name="user-name"
-								placeholder="User Name"> <span class="error-text"
-								id="userNameError"></span> <span class="error-text"
-								id="errorCategory"></span>
+					<div class="row">
+						<div class="col-md-4">
+							<div class="form-group position-relative">
+								<label for="first-name">User Name</label> 
+								<input type="text" class="form-control" id="user-name"
+								name="user-name" placeholder="User Name" autocomplete="off"
+								aria-autocomplete="list" aria-haspopup="true"
+								aria-expanded="false"> <span class="error-text"
+									id="userNameError"></span>
+								<ul id="username-suggestions"
+									class="list-group position-absolute w-100"
+									style="z-index: 999; max-height: 150px; overflow-y: auto; background-color: white; border: 1px solid #ccc; padding-left: 0; list-style: none; margin-top: 5px; display: none;"
+									aria-labelledby="user-name">
+								</ul>
+							</div>
 						</div>
-					</div>
-					<div class="col-md-4">
-						<div class="form-group">
-							<label for="first-name">Email Address</label> <input type="text"
-								class="form-control" id="user-email" name="user-email"
-								placeholder="Email Address"> <span class="error-text"
-								id="emailError"></span>
+						<div class="col-md-4">
+							<div class="form-group">
+								<label for="first-name">Email Address</label> <input type="text"
+									class="form-control" id="user-email" name="user-email"
+									placeholder="Email Address"> <span class="error-text"
+									id="emailError"></span>
+							</div>
 						</div>
-					</div>
-					<div class="col-md-4">
-						<div class="form-group mt-2 pt-2 pr-0">
-							<button type="button"
-								onclick="saveTheDataOfAddUser();fetchUserDataInTable();"
-								class="submit-btn">Add User</button>
+						<div class="col-md-4">
+							<div class="form-group mt-2 pt-2 pr-0">
+								<button type="button"
+									onclick="saveTheDataOfAddUser();fetchUserDataInTable();"
+									class="submit-btn">Add User</button>
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-			<div class="container-fluid">
+				<div class="container-fluid">
 				<div class="user-table data-table-box">
 					<table id="user-list-table" class="dt-table display">
 						<thead>
@@ -49,12 +55,12 @@
 				</div>
 			</div>
 		</div>
+		
 	</section>
 	<%@ include file="/creation-wizard-button.jsp"%>
 </fieldset>
 <script>
 /*save the data of user detail in the click of Add User button*/
-
 	function saveTheDataOfAddUser() {
 		userName = $("#user-name").val();
 		userEmail = $("#user-email").val();
@@ -173,7 +179,102 @@
                  error : function(data) {
                  },
          });
-}
- 
+    }
+	
+	let allUsers = []; // This will store both name and email
+	// When page loads
+	document.addEventListener('DOMContentLoaded', function() {
+	    const inputField = document.getElementById('user-name');
+	    const dropdown = document.getElementById('username-suggestions');
+	    
+	    // Fetch usernames when input gets focus
+	    inputField.addEventListener('focus', function() {
+	        if (allUsers.length === 0) {
+	            fetchUsers();
+	        } else {
+	            showSuggestions(allUsers);
+	        }
+	    });
+	    
+	    // When user types in the input field
+	    inputField.addEventListener('input', function() {
+	        const inputValue = this.value.toLowerCase();
+	        const filteredUsers = allUsers.filter(user => 
+	            user.name.toLowerCase().includes(inputValue)
+	        );
+	        showSuggestions(filteredUsers);
+	    });
+	    
+	    // Close dropdown when clicking outside
+	    document.addEventListener('click', function(e) {
+	        if (!e.target.closest('#user-name, #username-suggestions')) {
+	            dropdown.style.display = 'none';
+	            inputField.setAttribute('aria-expanded', 'false');
+	        }
+	    });
+	});
 
+	// Fetch users from API
+	async function fetchUsers() {
+	    try {
+	        const response = await fetch('http://localhost:8080/o/headless-admin-user/v1.0/user-accounts', {
+	            headers: {
+	                'Accept': 'application/json',
+	                'Authorization': 'Basic ' + btoa('test@liferay.com:test')
+	            }
+	        });
+
+	        const data = await response.json();
+	        allUsers = data.items.map(user => ({
+	            name: user.name || '',
+	            email: user.emailAddress || ''
+	        }));
+	        showSuggestions(allUsers); // Show all names initially
+
+	    } catch (err) {
+	        console.error('Error:', err);
+	        showError();
+	    }
+	}
+
+	// Show suggestions in dropdown
+	function showSuggestions(users) {
+	    const dropdown = document.getElementById('username-suggestions');
+	    const inputField = document.getElementById('user-name');
+	    
+	    dropdown.innerHTML = ''; // Clear previous suggestions
+	    
+	    if (users.length > 0) {
+	        users.forEach(user => {
+	            const li = document.createElement('li');
+	            li.className = 'list-group-item suggestion-item';
+	            li.textContent = user.name;
+	            li.style.cursor = 'pointer';
+	            li.onclick = function() {
+	                inputField.value = user.name;
+	                // Autofill the email field
+	                document.getElementById('user-email').value = user.email;
+	                dropdown.style.display = 'none';
+	                inputField.setAttribute('aria-expanded', 'false');
+	            };
+	            dropdown.appendChild(li);
+	        });
+	        dropdown.style.display = 'block';
+	        inputField.setAttribute('aria-expanded', 'true');
+	    } else {
+	        const li = document.createElement('li');
+	        li.className = 'list-group-item';
+	        li.textContent = 'No matches found';
+	        dropdown.appendChild(li);
+	        dropdown.style.display = 'block';
+	        inputField.setAttribute('aria-expanded', 'true');
+	    }
+	}
+
+	// Show error message
+	function showError() {
+	    const dropdown = document.getElementById('username-suggestions');
+	    dropdown.innerHTML = '<li class="list-group-item">Error loading suggestions</li>';
+	    dropdown.style.display = 'block';
+	}
 </script>
