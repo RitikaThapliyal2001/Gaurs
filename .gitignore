@@ -24,4 +24,4 @@
 /plugins-sdk/dependencies/**/*.jar
 /plugins-sdk/dist
 /plugins-sdk/lib
-test-results
+test-resultsnho-website/modules/com.nho.service.bridge/src/main/resources/*.json
